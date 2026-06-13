@@ -1,75 +1,142 @@
-# 100-Year Projection
+# 100-year-projection
 
-> A self-growing markdown knowledge base designed to last a century.
+> **A self-growing markdown knowledge base designed to outlive its creator.**
+> *Open source. Plain text. AI-assisted. Human-curated. Forever.*
 
-A complete, opinionated scaffolding for a personal knowledge base that:
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Markdown](https://img.shields.io/badge/format-Markdown-blue.svg)]()
+[![Lifespan](https://img.shields.io/badge/lifespan-100%2B_years-green.svg)]()
+[![Maintained by](https://img.shields.io/badge/maintained_by-AI_%2B_Human-purple.svg)]()
 
-- **Outlives you** — pure markdown + git + multi-redundant storage, readable in 2126 the same way as today
-- **Self-maintains** — an LLM agent (Hermes, Claude Code, etc.) does the heavy lifting of ingestion, cross-linking, and consistency
-- **Compounds** — every source you ingest spawns 5-15 interlinked pages, growing the knowledge graph without effort
-- **Stays lean** — automatic weekly lint, monthly prune of stale low-value pages, hard cap of 200 lines per page
+---
 
-Inspired by [Andrej Karpathy's "LLM Wiki" gist](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) (2025), generalised for century-scale personal use.
+## In one breath
 
-## Quick start (5 minutes)
+A 100-year-projection is a **plain-text knowledge base** that grows itself. A human curates what matters; an AI agent (running locally) maintains structure, cross-links, and consistency. The repository is the documentation; the documentation is the human's second brain; the second brain is intended to outlive us.
 
-```bash
-# 1. Clone
-git clone https://github.com/yourname/100-year-projection.git ~/wiki
-cd ~/wiki
+---
 
-# 2. Add a daily-wiki raw source — say anything to your LLM agent:
-#    "ingest https://example.com/article-you-want-to-remember"
-#    "new idea: cold shower at the end of a hot shower, not the start"
-#    "ingest https://youtu.be/xxxxx"
+## Why this exists
 
-# 3. The agent will:
-#    - Save the raw source to raw/
-#    - Create or update entity/ concept/ pages
-#    - Cross-link them
-#    - Update index.md, log.md
-#    - Git-commit on Sunday (auto via .cron/weekly-snapshot.sh)
+Knowledge dies in three predictable ways:
 
-# 4. Open the wiki in Obsidian (see OBSIDIAN_SETUP.md)
+1. **It is trapped in proprietary formats** (Notion, Evernote, Confluence) that get acquired, deprecated, or paywalled.
+2. **It is scattered across SaaS dashboards** that require logins, subscriptions, and the platform's continued existence to access.
+3. **It is written for the moment**, with no schema, no links, no metadata, no plan for retrieval a decade later.
+
+We are building the antidote. **Plain markdown files**, stored as a directory tree under version control, with a schema that a human can read in 5 minutes and an AI agent can extend indefinitely.
+
+This is a project that takes the question *"what will my notes look like in 2126?"* seriously. The answer is: **a folder of `.md` files, readable by `cat`**, and **forensically valuable to historians of human cognition**.
+
+---
+
+## How it works — in three layers
+
+```
+┌──────────────────────────────────────────┐
+│  Layer 1  raw/         (immutable)       │  ← The sources, forever
+├──────────────────────────────────────────┤
+│  Layer 2  entities/    (agent-owned)     │  ← People, products, ideas
+│           concepts/                       │
+│           comparisons/                    │
+│           queries/                         │
+│           life-events/                    │
+├──────────────────────────────────────────┤
+│  Layer 3  SCHEMA.md    (conventions)     │  ← The rules, in plain English
+└──────────────────────────────────────────┘
 ```
 
-## What's in the box
+- **Layer 1** captures every source — URL, transcript, image, voice memo. The agent reads but never modifies. SHA-256 checksums detect drift.
+- **Layer 2** is the wiki itself. The agent creates pages, draws cross-links, archives stale content, and splits overgrown pages. The human reviews, edits, and corrects.
+- **Layer 3** is the constitution. It defines the 9 life domains, the lifetime-KB special fields (time-stamping, mood, sensitivity, importance), and the page-thresholds that prevent noise.
 
-| File | Purpose |
+The result: **every claim is traceable to a source, every page links to at least two others, and every personal note carries the emotional and situational context that makes it irreplaceable**.
+
+---
+
+## The role of AI
+
+We treat AI as **an executor, a librarian, and a connector** — not a source of truth.
+
+- **AI does**: retrieve, summarise, cross-link, deduplicate, lint, archive, format, and remind.
+- **Human does**: decide what matters, correct the AI's mistakes, and carry the lived experience that no model can fabricate.
+
+This is the same division of labour that has built every cathedral, every scientific paper, and every well-run library in human history. The human is the curator; the AI is the maintainer.
+
+In the words of the project's philosophical antecedent, Andrej Karpathy: an LLM is a *compressed view of the internet*. We do not trust the compression. We trust the **raw source** (Layer 1) and we use the AI to help us navigate the gap.
+
+---
+
+## Project status
+
+This project is in **active early-life** (Year 0 of the 100-year horizon).
+
+- ✅ Schema, maintenance policy, intake guide, backup strategy, Obsidian connection guide
+- ✅ 9-domain taxonomy covering personal growth, health, finance, career, relationships, hobbies, tech, life events, and meta
+- ✅ Lifetime-KB special fields that capture *when* and *how* you encountered each piece of knowledge
+- ✅ Weekly auto-commit, monthly auto-lint, quarterly backup verification
+- ✅ Reusable ingest pipeline (video URL → audio → STT → wiki pages) for YouTube, Douyin, and more
+- 🛠 Roadmap items (see [VISION.md](VISION.md))
+
+---
+
+## Roadmap — the 100-year horizon
+
+| Decade | Milestone |
 |---|---|
-| `README.md` | This file |
-| `SCHEMA.md` | 9-domain taxonomy, frontmatter rules, page thresholds, self-grow rules |
-| `MAINTENANCE.md` | Daily operations, lint policy, prune policy |
-| `INTAKE_GUIDE.md` | 7 ways to feed the wiki (URL, YouTube, image, voice, idea, PDF, meeting) |
-| `BACKUP.md` | git + rclone + OneDrive + external HDD strategy |
-| `OBSIDIAN_SETUP.md` | Connect Obsidian as a viewer over the markdown folder |
-| `MOC.md` | Map of Content — master navigation for 50+ page wikis |
-| `index.md` | Auto-populated catalog of all pages |
-| `log.md` | Chronological action log |
-| `entities/_TEMPLATE.md` | Template for entity pages (people, orgs, products) |
-| `concepts/_TEMPLATE.md` | Template for concept pages (ideas, methods) |
-| `.cron/weekly-snapshot.sh` | Sunday 23:00 auto-commit |
-| `.cron/lint-weekly.sh` | Sunday 22:00 auto health check |
-| `scripts/ingest-url.sh` | One-shot video/audio ingest (yt-dlp + faster-whisper) |
-| `LICENSE` | MIT |
-| `CONTRIBUTING.md` | How to extend the framework |
+| **2026** | Framework, templates, ingest pipeline, Obsidian viewer |
+| **2030** | First 1,000 pages, first 10 user case studies, semantic search via local LLM |
+| **2040** | First 10,000 pages, "decade-in-review" auto-generated, multilingual support |
+| **2060** | First 100,000 pages, AI agents contribute independently, format migration verified |
+| **2126** | First century complete. The repository is the de facto **intergenerational memory format**. |
 
-## The 9 life domains
+We are not building this for next quarter. We are building this for the next century.
 
-Every page is tagged with at least one of these (see SCHEMA.md for the full taxonomy):
+---
 
-`self-growth` · `health` · `finance` · `career` · `relationships` · `hobbies` · `tech` · `life-events` · `meta`
+## The maintainer
 
-## Why "100-Year Projection"?
+> *I am a single human in Macau who runs an AI services business. I built this for myself because nothing else would last. Then I realised it might be useful for every other human who has ever lost a half-remembered thought, an important video, or a 2-year-old note they cannot find. So I open-sourced it. If even one other person in the next century uses this format to remember their life, this project will have succeeded.*
+>
+> — *the maintainer, 2026*
 
-A knowledge base named for 100 years is constrained to:
-- **Format that lasts** — markdown, not a SaaS database
-- **Storage that lasts** — git + multiple cloud mirrors + offline cold storage
-- **Tools that last** — `cat`, `vim`, `git`, `rclone` will exist long after Notion, Evernote, and any current AI app
-- **Conventions that last** — SCHEMA.md is the single source of truth, the rest is just files
+The maintainer uses AI daily. The AI is treated as a colleague, not a replacement. The human is responsible for the schema, the curation, and the editorial voice. The AI is responsible for the volume, the linking, and the maintenance.
 
-If a future-you (in 2126) can open this folder and read everything, the project succeeded.
+---
+
+## Contributing
+
+This is an open-source project, and contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for the covenant we ask of contributors, and [MANIFESTO.md](MANIFESTO.md) for the five principles that guide the project.
+
+**Especially valued**:
+- Schema extensions for new domains (spirituality, civic life, citizenship, regional traditions)
+- Ingest pipeline improvements (more platforms, better STT, better OCR)
+- Cross-platform viewers (mobile, terminal, web)
+- Translations of the documentation into other languages
+- Case studies of personal use
+
+---
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+[MIT](LICENSE) — meaning: use it, fork it, modify it, sell products on top of it, retire and have your children inherit it. We only ask that you keep the schema and documentation under the same license.
+
+---
+
+## A note from 2126
+
+> *Dear reader,*
+>
+> *If you are reading this in 2126, you have outlived every search engine, every note app, every cloud platform we used in 2026. You probably do not know what most of those names mean. That is fine. The point of this project was never to depend on a particular tool.*
+>
+> *The point was to leave behind a directory of plain text, readable by any tool that can read text. As long as something can read `cat *.md`, this project lives.*
+>
+> *If you are a human in 2126 reading these words, please know: someone in 2026 cared enough about the future of human knowledge to write it down, in a format that could outlast them. They did not know you. But they hoped for you.*
+>
+> *Welcome to the project. You are now its maintainer.*
+>
+> *— with respect, from a human in 2026*
+
+---
+
+*Read [VISION.md](VISION.md) for the 100-year roadmap. Read [MANIFESTO.md](MANIFESTO.md) for the five principles. Read [SCHEMA.md](SCHEMA.md) to understand how the wiki works.*
