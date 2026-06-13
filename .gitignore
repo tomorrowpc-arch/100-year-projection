@@ -1,0 +1,23 @@
+# OS / editor / IDE junk
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Obsidian config (lives only on the viewing device, not in version control)
+.obsidian/
+
+# rclone temp / partial files
+*.tmp
+*.partial
+
+# Local-only secrets
+.rclone-remote-*
+.env.local
+
+# Personal content
+# (Keep the framework separate from your personal wiki — the framework
+#  is what's shared. Clone the framework into ~/wiki, then add your
+#  personal content to ~/wiki without ever committing it to this repo.)
