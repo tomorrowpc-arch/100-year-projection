@@ -1,163 +1,164 @@
+[English](README.md) | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md)
+
 # 100-Year Projection
 
-> **一個由 AI 協助維護、面向未來百年思考的開源知識系統。**
+> 一個由 AI 協助維護、面向未來百年思考的開源知識系統。
 
-🌐 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Markdown](https://img.shields.io/badge/format-Markdown-blue.svg)]()
+[![AI-assisted](https://img.shields.io/badge/maintenance-AI--assisted-purple.svg)]()
+[![Lifespan: 100%2B years](https://img.shields.io/badge/lifespan-100%2B_years-green.svg)]()
+[![Trilingual](https://img.shields.io/badge/i18n-EN%20%C2%B7%20zh--CN%20%C2%B7%20zh--TW-orange.svg)]()
 
----
-
-## 100-Year Projection 是什麼？
-
-**100-Year Projection** 是一個開源知識基礎設施項目，用於**收集、整理、審查和長期保存那些可能影響未來 100 年的重要訊號**。
-
-它是一個*活的、自我生長的、由機器輔助的知識庫*——不是靜態的 wiki，不是論壇，也不是個人博客。這個項目探討一個具體的問題：
-
-> *AI 怎樣才能幫助維護一個公共的、耐用的、跨代際仍然有用的知識系統？*
+> *我們不預言未來。我們為思考未來搭建框架。*
 
 ---
 
-## 願景
+## 項目概述
 
-21 世紀人類面對著複合性的複雜——氣候、AI、生物技術、地緣政治、能源轉型、文明的尺度風險。要負責任地思考下一個世紀，我們需要以**訊號**而非頭條、以**軌跡**而非事件、以**十年**而非新聞週期來思考。
+**100-Year Projection** 是一個開源知識基礎設施項目，用於收集、整理、審查和長期保存那些可能影響未來 100 年的重要訊號。
 
-**100-Year Projection** 是為這種思考構建基礎設施的一次嚴肅嘗試——一個由人類持續策展、被設計為可以超越任何單一工具、任何單一組織、任何單一世代的人類知識語料庫。
+這個項目探索如何讓 AI 成為開源維護者的長期研究夥伴：協助資訊攝取、內容摘要、分類體系維護、交叉連結、一致性檢查和週期性修剪。
 
----
-
-## AI 的角色
-
-本項目將 AI 視為人類策展知識系統的**維護夥伴**，而非神諭。AI 協助的具體工作包括：
-
-- **資訊攝取**——從原始資料（文章、影片、論文、訪談）中抽取實體、概念與結構
-- **內容摘要**——將長篇內容壓縮為可導航的摘要
-- **分類體系維護**——根據 schema 建議標籤、交叉連結與一致性檢查
-- **交叉連結**——將孤立的事實構建成可導航的知識圖譜
-- **一致性檢查**——標記矛盾、過時主張與失效上下文
-- **長期維護**——執行定期的 lint、prune 與歸檔任務
+本項目的目標不是準確預言未來，而是建立一個透明、可擴展、可由社群共同維護的框架，幫助人類更好地思考未來。
 
 > **AI 負責輔助維護系統，人類負責判斷、倫理和意義。**
 
 ---
 
-## 架構
+## 為什麼是 100 年？
 
-項目交付一個**純文字優先**的知識圖譜：
+絕大多數知識系統的設計壽命都只有一個季度、一個產品週期或一輪融資。**100-Year Projection** 的設計目標是超越其維護者本身的生命週期。
+
+它建立在一個簡單的前提之上：**如果你在 50 年後讀不懂這個檔案，那麼這個系統已經失敗了。** 因此：
+
+- **純 Markdown** — 不依賴任何專有格式，不綁定任何資料庫
+- **版本控制** — 每次改動都永久保存在 git 歷史中
+- **AI 輔助** — 維護者的長期研究夥伴，而非替代者
+- **社群共有** — 開放治理、透明貢獻、公開路線圖
+- **壽命優先** — 設計壽命超越維護者本人、維護者所屬的機構，以及底層平台
+
+---
+
+## 核心特性
+
+- **AI 輔助擷取** — 貼上 URL、音訊、圖片或文字，系統自動擷取、交叉連結並建立索引
+- **複利式知識增長** — 1 個來源 → 5–15 個 wiki 頁面，自動交叉連結
+- **自我維護** — 自動化 lint、剪枝與每週快照
+- **壽命優先設計** — 純文字 + git + OneDrive / 多雲端備份
+- **三語支援** — English · 简体中文 · 繁體中文
+- **相容 Obsidian** — 開箱即用，可直接作為 Obsidian vault
+- **開放治理** — 公開的 schema、公開的貢獻指南、公開的路線圖
+- **AI Agent 友善** — 設計上既支援人類操作，也支援 Agent 操作（Claude Code、Hermes、OpenClaw 等）
+
+---
+
+## 快速開始
+
+```bash
+# 複製框架
+git clone https://github.com/your-org/100-year-projection.git
+cd 100-year-projection
+
+# 方案 A：從框架建立一個新的 wiki
+mkdir ~/my-wiki
+cp -r entities/_TEMPLATE.md entities/
+cp -r concepts/_TEMPLATE.md concepts/
+cp docs/SCHEMA.md ~/my-wiki/SCHEMA.md
+cd ~/my-wiki && git init
+
+# 方案 B：把框架塞進已有的資料夾
+cp -r 100-year-projection/{entities,concepts,.cron,scripts} ~/my-wiki/
+cp 100-year-projection/docs/SCHEMA.md ~/my-wiki/
+```
+
+完整範例請見 [`examples/sample-wiki/`](examples/sample-wiki/)。
+
+---
+
+## 文件
+
+| | English | 简体中文 | 繁體中文 |
+|---|---|---|---|
+| **Schema 與規則** | [docs/SCHEMA.md](docs/SCHEMA.md) | [docs/SCHEMA.zh-CN.md](docs/SCHEMA.zh-CN.md) | [docs/SCHEMA.zh-TW.md](docs/SCHEMA.zh-TW.md) |
+| **如何擷取來源** | [docs/INTAKE_GUIDE.md](docs/INTAKE_GUIDE.md) | [docs/INTAKE_GUIDE.zh-CN.md](docs/INTAKE_GUIDE.zh-CN.md) | [docs/INTAKE_GUIDE.zh-TW.md](docs/INTAKE_GUIDE.zh-TW.md) |
+| **日常維運** | [MAINTENANCE.md](MAINTENANCE.md) | — | — |
+| **備份策略** | [BACKUP.md](BACKUP.md) | — | — |
+| **Obsidian 檢視器** | [OBSIDIAN_SETUP.md](OBSIDIAN_SETUP.md) | — | — |
+
+---
+
+## 倉庫結構
 
 ```
 100-year-projection/
-├── README.md                # 本文件
-├── CONTRIBUTING.md          # 如何貢獻
-├── CODE_OF_CONDUCT.md       # 社群規範
-├── LICENSE                  # MIT
-├── docs/
-│   ├── SCHEMA.md            # 領域分類 + 8 條自生長規則
-│   ├── INTAKE_GUIDE.md      # 7 種資料攝取方式
-│   ├── MAINTENANCE.md       # lint + prune 策略
-│   ├── BACKUP.md            # git + rclone + OneDrive
-│   └── OBSIDIAN_SETUP.md    # 將 Obsidian 作為檢視器連接
-├── MOC.md                   # 內容地圖（自動生成）
-├── index.md                 # 頁面目錄（自動生成）
-├── log.md                   # 時序操作日誌
-├── entities/                # 人物、組織、產品、地點
-├── concepts/                # 思想、方法、框架
-├── comparisons/             # 並排對比分析
-├── queries/                 # 實質性答覆
-├── life-events/             # 里程碑、決定、記憶
-│   ├── milestones/
-│   └── people/
-├── _meta/                   # 內容地圖
-├── _archive/                # 已歸檔頁面（永不刪除）
-├── raw/                     # 不可變原始資料
-│   ├── articles/
-│   ├── papers/
-│   ├── transcripts/
-│   ├── assets/
-│   └── videos/
-├── .cron/                   # 定時維護腳本
-└── scripts/                 # 一次性工具（攝取等）
+├── README.md, README.zh-CN.md, README.zh-TW.md
+├── CONTRIBUTING.md（三語）
+├── LICENSE（MIT）
+├── docs/                                # 核心文件
+│   ├── SCHEMA.md（三語）                # schema 與規則
+│   ├── INTAKE_GUIDE.md（三語）          # 如何擷取
+│   ├── MAINTENANCE.md                   # 日常維運
+│   ├── BACKUP.md                        # 備份策略
+│   └── OBSIDIAN_SETUP.md                # Obsidian 檢視器
+├── entities/_TEMPLATE.md                # 實體頁模板
+├── concepts/_TEMPLATE.md                # 概念頁模板
+├── examples/sample-wiki/                # 完整範例
+├── .cron/                               # 自動化維護腳本
+└── scripts/                             # 一次性工具腳本
 ```
 
-整套系統是**純 Markdown + YAML frontmatter**。無資料庫，無專有格式，無 SaaS 鎖定。在下一個 100 年裡，你仍然可以用 `cat`、`vim`、`nano` 或任何文字編輯器閱讀它。
+---
+
+## 參與貢獻
+
+我們歡迎任何形式的貢獻：bug 報告、schema 建議、翻譯、範例、案例研究。請先閱讀 [CONTRIBUTING.md](CONTRIBUTING.md)。
+
+- **行為準則** — 保持善意，假設對方出於好意，先把東西做出來
+- **翻譯政策** — 維護三語版本（EN / zh-CN / zh-TW）；歡迎社群貢獻其他語言版本
+- **Schema 變更** — 大規模的分類體系調整請先開 issue 討論
+- **範例** — 歡迎在 `examples/` 中分享你已填好的 wiki（請勿包含個人資料）
 
 ---
 
-## 自生長機制
+## 路線圖
 
-與靜態 wiki 不同，每一個被攝取的源會自動觸發**5-15 個交叉連結的頁面**。複合效應意味著知識圖譜會越用越*密*，而不是越用越*疏*。
-
-8 條自生長規則詳見 [docs/SCHEMA.md](docs/SCHEMA.md)。簡版：
-
-1. **攝取觸發**——向 AI agent 發送任何資料
-2. **頁面閾值**——只在 2+ 源出現的實體建立頁面
-3. **交叉連結**——每個新頁面至少連結 2+ 現有頁面
-4. **標籤分類法**——所有標籤來自一個明確定義的分類
-5. **更新策略**——矛盾被標記，而非默默覆蓋
-6. **元資料**——每頁有元資料用於搜尋與過期檢測
-7. **頁面大小**——超過 200 行的頁面拆分為子主題
-8. **Lint**——每週定時健康檢查
+- [x] 9 大域分類體系 + 4 項長壽知識庫專屬欄位
+- [x] 三語 README 與文件（EN / zh-CN / zh-TW）
+- [x] 自動化 lint 與每週快照腳本
+- [x] 完整範例（`examples/sample-wiki/`）
+- [ ] PR 自動 lint 的 GitHub Action
+- [ ] 擴展至 EN / zh-CN / zh-TW 以外的多語言支援
+- [ ] 一流的 AI Agent 整合（Claude Code、Hermes、OpenClaw）
+- [ ] 公開的 schema 註冊中心 / 版本化發布
 
 ---
 
-## 為百年而設計
+## 維護者
 
-這是一個 100 年的項目。架構反映了這一點：
+本項目由個人維護，而非公司。維護者將 AI 作為研究夥伴用於鷹架搭建、寫作與審閱——但所有對外決策都由人類做出。
 
-- **永遠純文字**——Markdown + YAML，2076 年仍然可讀
-- **無供應商鎖定**——git + rclone + 任何雲；你可以隨時遷移服務商
-- **多重冗餘備份**——本地 git + OneDrive +（可選）離線硬碟
-- **格式遷移路徑**——如果 Markdown 真的過時（極不可能），一個腳本就能把內容遷移到任何新格式
-- **約定穩定性**——`docs/SCHEMA.md` 是分類體系與規則的唯一真實來源
-
----
-
-## 100-Year Projection 不是什麼
-
-- ❌ 不是預測工具（我們不聲稱能預測未來）
-- ❌ 不是個人博客或內容農場
-- ❌ 不是單一作者意見項目
-- ❌ 不是 SaaS 產品
-- ❌ 不是人類判斷的替代品
+我們相信：
+- 開放的知識是公共物品
+- AI 應**增強**判斷力，而非替代判斷
+- 100 年期的工件應該能被 100 年前的電腦讀取（即一個文字編輯器）
 
 ---
 
-## 誰應該使用這個項目？
+## 授權條款
 
-- **研究者、未來學家、政策分析師**——需要耐久的參考資料
-- **工程師與創業者**——思考長週期技術押注
-- **教育者**——構建跨越數十年的課程體系
-- **社群與機構**——需要保存制度性知識
-- **任何人**——曾經因為儲存工具停運而丟失過一個好想法、好連結或有意義的洞察
-
----
-
-## 貢獻
-
-我們歡迎以下貢獻：
-
-- **新領域**——先在 `docs/SCHEMA.md` 的分類法中新增，再使用
-- **被攝取的源**——文章、論文、影片、訪談（透過 PR 或 issue）
-- **工具**——更好的攝取腳本、lint 規則、檢視器整合
-- **翻譯**——見 [CONTRIBUTING.md](CONTRIBUTING.md) 的 i18n 工作流
-- **討論**——開 issue 討論分類、範圍或方法
-
-完整指南見 [CONTRIBUTING.md](CONTRIBUTING.md)，社群規範見 [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)。
-
----
-
-## 授權
-
-MIT —— 見 [LICENSE](LICENSE)。可使用，可 fork，可構建，可發佈。請保留歸屬。
+[MIT](LICENSE) — 任何用途皆可，包括商業用途。如能署名，將不勝感激。
 
 ---
 
 ## 致謝
 
-- **Andrej Karpathy**——本項目改編自他提出的 [LLM Wiki 模式](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f)
-- **開源知識管理社群**——Zettelkasten、Evergreen Notes、PARA、Johnny Decimal——數十年的先驅實踐
-- **所有貢獻者**——見 contributors 標籤
+本項目站在巨人的肩膀上：
 
----
+- **Andrej Karpathy** — 2025 年發布的「自生長知識庫」gist 啟發了本項目的 schema
+- **Niklas Luhmann** — 卡片盒筆記法（1920s–1990s），證明了一個普通人類僅靠索引卡和良好的連結系統，產出會超過整個研究所
+- **Tiago Forte** — 《Building a Second Brain》（2022），讓現代的「第二大腦」理念廣為人知
+- **維基百科社群** — 跨越世紀的開源知識項目，證明了這個模型在規模上是可行的
+- **開源運動** — 提供了授權條款、規範與基礎設施——我們所有人都站在其上
 
-*本 README 為繁體中文。其他語言版本：[English](README.md) · [简体中文](README.zh-CN.md)*
-
-*最後更新：2026-06-14*
+以耐心鑄就，為下一個 100 年。

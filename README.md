@@ -1,163 +1,164 @@
+[English](README.md) | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md)
+
 # 100-Year Projection
 
-> **An AI-assisted open knowledge system for long-horizon thinking.**
+> An AI-assisted open knowledge system for long-horizon thinking.
 
-🌐 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Markdown](https://img.shields.io/badge/format-Markdown-blue.svg)]()
+[![AI-assisted](https://img.shields.io/badge/maintenance-AI--assisted-purple.svg)]()
+[![Lifespan: 100%2B years](https://img.shields.io/badge/lifespan-100%2B_years-green.svg)]()
+[![Trilingual](https://img.shields.io/badge/i18n-EN%20%C2%B7%20zh--CN%20%C2%B7%20zh--TW-orange.svg)]()
 
----
-
-## What is 100-Year Projection?
-
-**100-Year Projection** is an open-source knowledge infrastructure project designed to **collect, organize, review, and preserve signals that may shape the next 100 years**.
-
-It is a *living, self-growing, machine-assisted knowledge base* — not a static wiki, not a forum, not a personal blog. The project explores a specific question:
-
-> *How can AI help maintain a public, durable knowledge system that remains useful across generations?*
+> *We do not predict the future. We build the framework for thinking about it.*
 
 ---
 
-## The Vision
+## Overview
 
-The 21st century presents humanity with compounding complexity — climate, AI, biotechnology, geopolitics, energy transitions, civilisational-scale risks. To think responsibly about the next century, we need to think in **signals**, not headlines; in **trajectories**, not events; in **decades**, not news cycles.
+**100-Year Projection** is an open-source knowledge infrastructure project designed to collect, organize, review, and preserve signals that may shape the next 100 years.
 
-**100-Year Projection** is a serious attempt to build the infrastructure for that kind of thinking — a corpus of human knowledge, continuously curated, designed to outlive any one tool, organisation, or generation.
+This project explores how AI can help maintain public knowledge systems: assisting with ingestion, summarization, taxonomy management, cross-linking, consistency checks, and long-term maintenance.
 
----
-
-## The Role of AI
-
-This project treats AI not as an oracle, but as a **maintenance partner** for a human-curated knowledge system. Specifically, AI assists with:
-
-- **Ingestion** — extracting entities, concepts, and structure from raw sources (articles, videos, papers, interviews)
-- **Summarization** — compressing long-form content into navigable summaries
-- **Taxonomy management** — suggesting tags, cross-links, and consistency checks against the schema
-- **Cross-linking** — building a navigable knowledge graph from isolated facts
-- **Consistency checks** — flagging contradictions, stale claims, and outdated context
-- **Long-term maintenance** — running scheduled lint, prune, and archival jobs
+The goal is not to predict the future with certainty. The goal is to build a transparent, extensible, and community-maintained framework that helps humans think better about the future.
 
 > **AI helps maintain the system. Humans remain responsible for judgment, ethics, and meaning.**
 
 ---
 
-## Architecture
+## Why 100 years?
 
-The project ships a **plain-text-first** knowledge graph:
+Most knowledge systems are designed for the next quarter, the next product cycle, or the next funding round. **100-Year Projection** is designed to outlast its maintainers.
+
+It is built on a simple premise: **if you cannot read the file in 50 years, the system has already failed.** Therefore:
+
+- **Plain Markdown** — no proprietary formats, no database lock-in
+- **Version-controlled** — every change is in git history, forever
+- **AI-assisted** — the maintainer's long-term research partner, not a replacement
+- **Community-owned** — open governance, transparent contribution, public roadmap
+- **Lifespan-first** — designed to outlast the maintainers, the maintainers' institutions, and the underlying platforms
+
+---
+
+## Features
+
+- **AI-assisted ingestion** — paste a URL, audio, image, or text; the system ingests, cross-links, and indexes
+- **Compounding knowledge** — 1 source → 5-15 wiki pages, automatically cross-linked
+- **Self-maintaining** — automated lint, prune, and weekly snapshots
+- **Lifespan-first design** — plain text + git + OneDrive / multi-cloud backup
+- **Trilingual** — English · 简体中文 · 繁體中文
+- **Obsidian-compatible** — works as an Obsidian vault out of the box
+- **Open governance** — public schema, public contribution guidelines, public roadmap
+- **AI-agent friendly** — designed to be operated by humans *and* agents (Claude Code, Hermes, OpenClaw, etc.)
+
+---
+
+## Quick Start
+
+```bash
+# Clone the framework
+git clone https://github.com/your-org/100-year-projection.git
+cd 100-year-projection
+
+# Option A: Start a fresh wiki from the framework
+mkdir ~/my-wiki
+cp -r entities/_TEMPLATE.md entities/
+cp -r concepts/_TEMPLATE.md concepts/
+cp docs/SCHEMA.md ~/my-wiki/SCHEMA.md
+cd ~/my-wiki && git init
+
+# Option B: Drop into an existing folder
+cp -r 100-year-projection/{entities,concepts,.cron,scripts} ~/my-wiki/
+cp 100-year-projection/docs/SCHEMA.md ~/my-wiki/
+```
+
+For a worked example, see [`examples/sample-wiki/`](examples/sample-wiki/).
+
+---
+
+## Documentation
+
+| | English | 简体中文 | 繁體中文 |
+|---|---|---|---|
+| **Schema & rules** | [docs/SCHEMA.md](docs/SCHEMA.md) | [docs/SCHEMA.zh-CN.md](docs/SCHEMA.zh-CN.md) | [docs/SCHEMA.zh-TW.md](docs/SCHEMA.zh-TW.md) |
+| **How to ingest sources** | [docs/INTAKE_GUIDE.md](docs/INTAKE_GUIDE.md) | [docs/INTAKE_GUIDE.zh-CN.md](docs/INTAKE_GUIDE.zh-CN.md) | [docs/INTAKE_GUIDE.zh-TW.md](docs/INTAKE_GUIDE.zh-TW.md) |
+| **Daily operations** | [MAINTENANCE.md](MAINTENANCE.md) | — | — |
+| **Backup strategy** | [BACKUP.md](BACKUP.md) | — | — |
+| **Obsidian viewer** | [OBSIDIAN_SETUP.md](OBSIDIAN_SETUP.md) | — | — |
+
+---
+
+## Repository Structure
 
 ```
 100-year-projection/
-├── README.md                # this file
-├── CONTRIBUTING.md          # how to contribute
-├── CODE_OF_CONDUCT.md       # community norms
-├── LICENSE                  # MIT
-├── docs/
-│   ├── SCHEMA.md            # domain taxonomy + 8 self-grow rules
-│   ├── INTAKE_GUIDE.md      # 7 ways to ingest sources
-│   ├── MAINTENANCE.md       # lint + prune policy
-│   ├── BACKUP.md            # git + rclone + OneDrive
-│   └── OBSIDIAN_SETUP.md    # connect Obsidian as a viewer
-├── MOC.md                   # map of content (auto-populated)
-├── index.md                 # page catalog (auto-populated)
-├── log.md                   # chronological action log
-├── entities/                # people, organisations, products, places
-├── concepts/                # ideas, methods, frameworks
-├── comparisons/             # side-by-side analyses
-├── queries/                 # substantial answers
-├── life-events/             # milestones, decisions, memories
-│   ├── milestones/
-│   └── people/
-├── _meta/                   # maps of content
-├── _archive/                # archived pages (never deleted)
-├── raw/                     # immutable source material
-│   ├── articles/
-│   ├── papers/
-│   ├── transcripts/
-│   ├── assets/
-│   └── videos/
-├── .cron/                   # scheduled maintenance scripts
-└── scripts/                 # one-shot tools (ingest, etc.)
+├── README.md, README.zh-CN.md, README.zh-TW.md
+├── CONTRIBUTING.md (trilingual)
+├── LICENSE (MIT)
+├── docs/                                # canonical documentation
+│   ├── SCHEMA.md (trilingual)           # the schema & rules
+│   ├── INTAKE_GUIDE.md (trilingual)     # how to ingest
+│   ├── MAINTENANCE.md                   # daily operations
+│   ├── BACKUP.md                        # backup strategy
+│   └── OBSIDIAN_SETUP.md                # Obsidian viewer
+├── entities/_TEMPLATE.md                # entity page template
+├── concepts/_TEMPLATE.md                # concept page template
+├── examples/sample-wiki/                # worked example
+├── .cron/                               # automated maintenance scripts
+└── scripts/                             # one-shot utility scripts
 ```
-
-The whole thing is **plain markdown + YAML frontmatter**. No databases, no proprietary formats, no SaaS lock-in. Readable in `cat`, `vim`, `nano`, or any text editor for the next 100 years.
-
----
-
-## The Self-Growing Mechanism
-
-Unlike static wikis, every ingested source triggers **5-15 cross-linked pages** automatically. The compounding effect means the knowledge graph grows *denser* with use, not sparser.
-
-The 8 self-grow rules are documented in [docs/SCHEMA.md](docs/SCHEMA.md). The short version:
-
-1. **Ingest trigger** — send any source to the AI agent
-2. **Page threshold** — only create pages for entities in 2+ sources
-3. **Cross-link** — every new page links to 2+ existing pages
-4. **Tag taxonomy** — all tags come from a defined taxonomy
-5. **Update policy** — contradictions are flagged, not silently overwritten
-6. **Frontmatter** — every page has metadata for search and stale detection
-7. **Page size** — pages > 200 lines are split into sub-topics
-8. **Lint** — weekly scheduled health checks
-
----
-
-## Longevity by Design
-
-This is a 100-year project. The architecture reflects that:
-
-- **Plain text forever** — markdown + YAML, readable in 2076 and beyond
-- **No vendor lock-in** — git + rclone + any cloud; you can move providers anytime
-- **Multi-redundant backup** — local git + OneDrive + (optional) offline HDD
-- **Format migration path** — if markdown ever becomes obsolete (extremely unlikely), one script can lift the content
-- **Convention drift** — `docs/SCHEMA.md` is the single source of truth for taxonomy and rules
-
----
-
-## What 100-Year Projection is NOT
-
-- ❌ Not a forecasting tool (we don't claim to predict the future)
-- ❌ Not a personal blog or content farm
-- ❌ Not a single-author opinion project
-- ❌ Not a SaaS product
-- ❌ Not a replacement for human judgment
-
----
-
-## Who is this for?
-
-- **Researchers, futurists, and policy analysts** who need durable reference material
-- **Engineers and founders** thinking about long-horizon technology bets
-- **Educators** building curricula that span decades
-- **Communities and institutions** that need to preserve institutional knowledge
-- **Anyone** who has ever lost a brilliant idea, a useful link, or a meaningful insight because the tool they stored it in shut down
 
 ---
 
 ## Contributing
 
-We welcome contributions of:
+We welcome contributions in all forms: bug reports, schema proposals, translations, examples, and case studies. Please read [CONTRIBUTING.md](CONTRIBUTING.md) first.
 
-- **New domains** — add to the taxonomy in `docs/SCHEMA.md` first, then use them
-- **Ingested sources** — articles, papers, videos, interviews (via PR or issue)
-- **Tooling** — better ingest scripts, lint rules, viewer integrations
-- **Translations** — see [CONTRIBUTING.md](CONTRIBUTING.md) for the i18n workflow
-- **Discussion** — open issues to debate taxonomy, scope, or approach
+- **Code of conduct** — be kind, assume good faith, and ship
+- **Translation policy** — trilingual (EN/zh-CN/zh-TW) maintained; community translations into other languages welcome
+- **Schema changes** — please open an issue first for major taxonomy changes
+- **Examples** — share your populated wikis in `examples/` (no personal data)
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for the full guide and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) for community norms.
+---
+
+## Roadmap
+
+- [x] Schema with 9-domain taxonomy + 4 lifetime-KB special fields
+- [x] Trilingual README + docs (EN / zh-CN / zh-TW)
+- [x] Automated lint + weekly snapshot scripts
+- [x] Worked example (`examples/sample-wiki/`)
+- [ ] GitHub Action for auto-lint on PR
+- [ ] Multi-language support beyond EN / zh-CN / zh-TW
+- [ ] First-class AI-agent integration (Claude Code, Hermes, OpenClaw)
+- [ ] Public schema registry / versioned releases
+
+---
+
+## Maintainers
+
+This project is maintained by an individual, not a company. The maintainer uses AI as a research partner to scaffold, write, and review contributions — but every public-facing decision is human.
+
+We believe:
+- Open knowledge is a public good
+- AI should *augment* judgment, not replace it
+- A 100-year artifact should be readable by a 100-year-old computer (i.e., a text editor)
 
 ---
 
 ## License
 
-MIT — see [LICENSE](LICENSE). Use it, fork it, build on it, ship it. Just preserve the attribution.
+[MIT](LICENSE) — free for any use, including commercial. Attribution appreciated.
 
 ---
 
 ## Acknowledgments
 
-- **Andrej Karpathy** — for the original [LLM Wiki pattern](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) that this project adapts
-- **The open-source knowledge-management community** — Zettelkasten, Evergreen Notes, PARA, Johnny Decimal — for decades of prior art
-- **All contributors** — see the contributors tab
+This project stands on the shoulders of:
 
----
+- **Andrej Karpathy** — the original 2025 "self-growing knowledge base" gist that inspired this schema
+- **Niklas Luhmann** — the Zettelkasten method (1920s–1990s) that proved a single human could out-produce a research institute using only index cards and a good linking system
+- **Tiago Forte** — *Building a Second Brain* (2022), for popularising the modern second-brain framing
+- **The Wikipedia community** — a century-spanning open knowledge project that proved the model works at scale
+- **The open-source movement** — for the licences, the norms, and the infrastructure we all stand on
 
-*This README is in English. For other languages: [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)*
-
-*Last revised: 2026-06-14*
+Built with patience, for the next 100 years.
