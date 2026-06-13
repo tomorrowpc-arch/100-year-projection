@@ -1,102 +1,187 @@
-# 贡献 100-Year Projection
+# 为 100-Year Projection 贡献
 
-[English](CONTRIBUTING.md) | [简体中文](CONTRIBUTING.zh-CN.md) | [繁體中文](CONTRIBUTING.zh-TW.md)
+> **帮助我们构建一个持续百年的知识系统。**
 
-感谢你对改进 100-Year Projection 的关注。本项目是一个由社区共同维护的知识框架，每一份贡献都重要。
+🌐 [English](CONTRIBUTING.md) · [简体中文](CONTRIBUTING.zh-CN.md) · [繁體中文](CONTRIBUTING.zh-TW.md)
+
+---
+
+## 欢迎
+
+100-Year Projection 是一个依赖**社群策展**来保持健康的开源项目。我们欢迎各种形式的贡献——代码、内容、分类体系、翻译、设计与讨论。
+
+本文档是贡献的**权威指南**。如果有不清晰的地方，请开 issue——你想找的答案可能也是别人想找的答案。
+
+---
 
 ## 行为准则
 
-参与本项目即表示你同意遵守 [Code of Conduct](CODE_OF_CONDUCT.md)。保持友善、耐心、有用。
+所有参与者都应遵守 [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)。简言之：保持尊重，假定善意，专注于工作。
 
-## 我可以怎样贡献？
+---
 
-以下列出几种贡献方式（按影响力大致排序）：
+## 如何贡献
 
-### 1. 🌍 翻译（最需要）
+### 1. **建议新领域或新标签**（门槛最低）
 
-框架最重要的两份文档 —— `docs/SCHEMA.md` 与 `docs/INTAKE_GUIDE.md` —— 目前提供英文、简体中文、繁体中文版本。**增加更多语言覆盖是最有价值的贡献。**
+如果你认为我们的分类法缺少某个知识领域：
 
-添加新语言步骤：
+1. 开一个 issue，标题为 `taxonomy: add <name>`。
+2. 解释这个领域、它涵盖的实体类型、给出 3-5 个示例页面名。
+3. 打上 `taxonomy` 标签。维护者会在 1 周内审阅。
 
-1. 将 `docs/SCHEMA.md` 复制为 `docs/SCHEMA.{lang}.md`
-2. 在文档顶部加上语言切换器：
+如果通过，在你的 PR 中编辑 `docs/SCHEMA.md`——把领域加入表格并定义 5-10 个子标签。**永远不要**内联发明标签；总是先加到分类法中。
+
+### 2. **提交资料以供摄取**（最常见）
+
+如果你有适合本项目范围的文章、论文、视频或访谈：
+
+1. 开一个 issue，标题为 `ingest: <short-title>`。
+2. 粘贴 URL 和 1-2 句话说明它为什么重要。
+3. 打上 `ingest` 标签。维护者或 AI agent 会处理。
+
+资料会由驱动本项目的同一套 AI 辅助 pipeline 处理。你将收到一个 PR，包含：
+- `raw/<type>/<date>-<slug>.md`——不可变原始资料
+- 5-15 个新的 entity / concept / query 页面
+- 更新 `MOC.md` 和 `index.md`
+
+### 3. **改进页面**（中等门槛）
+
+如果你发现现有页面有错误、缺失的交叉链接或解释不清：
+
+1. Fork 仓库并创建分支：`git checkout -b fix/<page-slug>`。
+2. 编辑文件，遵守 frontmatter schema。
+3. 本地运行 `bash .cron/lint-weekly.sh` 验证没有新 lint 错误。
+4. 提交一个 PR，清晰描述修改内容。
+
+### 4. **贡献工具**（高门槛）
+
+工具类 PR 欢迎并遵循标准 fork-branch-PR 流程。请：
+- 匹配现有风格（bash + python，最少依赖）。
+- 更新相关文档（`docs/INTAKE_GUIDE.md`、`docs/MAINTENANCE.md`）。
+- 如果可行，添加测试或示例。
+
+### 5. **翻译**（永远需要）
+
+项目以**英文**（主要）、**简体中文**、**繁體中文**三种语言发布。要新增一种语言：
+
+1. 开一个 issue，标题为 `i18n: add <lang-code>`。
+2. 按以下顺序翻译源文件：
+   - `README.md` → `README.<lang-code>.md`
+   - `CONTRIBUTING.md` → `CONTRIBUTING.<lang-code>.md`
+   - `docs/SCHEMA.md` → `docs/SCHEMA.<lang-code>.md`
+   - `docs/INTAKE_GUIDE.md` → `docs/INTAKE_GUIDE.<lang-code>.md`
+3. 把语言切换器加入所有三个 README：
    ```markdown
-   # 100-Year Projection · SCHEMA
-
-   [English](SCHEMA.md) | [简体中文](SCHEMA.zh-CN.md) | [繁體中文](SCHEMA.zh-TW.md) | [{你的语言}](SCHEMA.{lang}.md)
+   🌐 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [<Your Language>](README.<lang-code>.md)
    ```
-3. 翻译正文，所有 YAML 示例保持合法 markdown
-4. 提交 PR
 
-### 2. 🧪 检查规则
+不要与其他 PR 并行翻译——先在 issue 中协调以避免冲突。
 
-`.cron/lint-weekly.sh` 脚本检测问题（孤立页面、断链、缺失 frontmatter 等）。欢迎新增检查类别：
+---
 
-- "我总是忘记把概念 X 链接到实体 Y" → 添加自定义检查
-- "领域 Z 的页面总是超过 200 行" → 添加大小警告
-- "我想检测当我的 MOOD 字段为空" → 添加存在性检查
+## 8 条自生长规则（简版）
 
-请先开 issue 描述问题，我们可以在你实现前讨论规则设计。
+每项贡献都必须遵守这些规则——完整版见 [docs/SCHEMA.md](docs/SCHEMA.md)：
 
-### 3. 🛠 摄取管道
+1. **摄取触发**——每个资料必须从 `raw/` 链接
+2. **页面阈值**——只在 2+ 源出现的实体创建页面
+3. **交叉链接**——每个新页面至少链接 2+ 现有页面
+4. **标签分类法**——永远不要发明标签；先加到 `docs/SCHEMA.md`
+5. **更新策略**——标记矛盾，不要默默覆盖
+6. **元数据**——每页都需要 title、created、updated、type、tags、sources
+7. **页面大小**——超过 200 行的页面应拆分
+8. **Lint**——`bash .cron/lint-weekly.sh` 应通过
 
-`scripts/` 目录包含摄取辅助工具。欢迎新增来源类型：
+---
 
-- PDF 论文（arXiv）
-- 播客 RSS 订阅
-- Twitter / X 推文串
-- 哔哩哔哩 / 小红书
-- Slack / Discord 消息导出
-- 邮件摘要
+## 元数据 Schema（速查）
 
-每个摄取管道应：
-- 接受单一 URL 或文件路径作为输入
-- 生成带 sha256 指纹的 `raw/` 制品
-- 打印（或保存）结构化输出，待 entity/concept 抽取
-- 单脚本自包含（≤ 200 行）
+```yaml
+---
+title: 页面标题
+created: 2026-06-14
+updated: 2026-06-14
+type: entity | concept | comparison | query | summary | life-event
+tags: [from taxonomy]
+sources: [raw/articles/source-name.md]
 
-### 4. 📐 Schema 扩展
+# 可选 lifetime 字段：
+encountered_on: YYYY-MM-DD          # 第一次了解这个的时间
+emotional_context: [curious, excited, ...]
+situation: "自由文字 —— 哪里/何时/与谁"
+sensitivity: public | private
+importance: low | medium | high
+confidence: low | medium | high
+contested: true
+contradictions: [other-page-slug]
+---
+```
 
-`docs/SCHEMA.md` 的 9 大领域分类法覆盖了大多数知识。如果你有不适配的领域（例如 **灵性**、**音乐理论**、**语言学习**），可提议新领域：
+---
 
-1. 开 issue 写明提议的领域名和 5-10 个子标签
-2. 附 1-2 个你将在该领域下创建的示例页面
-3. 实现前先讨论 —— 分类法变更会影响所有人
+## Commit 消息风格
 
-### 5. 🐛 Bug 报告与小修复
+```
+<type>: <subject>
 
-错别字、断链、缺失翻译、示例错误 —— 开 issue 或 PR。
+<body 说明做什么 & 为什么，不是怎么做>
+
+<footer 含引用>
+```
+
+类型：`feat`、`fix`、`docs`、`taxonomy`、`ingest`、`i18n`、`tooling`、`lint`、`prune`、`arch`。
+
+示例：
+- `ingest: Karpathy LLM Wiki 模式（5 个新页面）`
+- `taxonomy: 增加 'civilisational-risk' 领域`
+- `i18n: 增加 README 和 SCHEMA 的法语翻译`
+- `fix: 修复 GEO 概念页面中的 [[LLM Wiki]] wikilink`
+
+---
 
 ## Pull Request 流程
 
-1. **Fork** 仓库
-2. **创建特性分支**：`git checkout -b feature/your-feature-name`
-3. **进行修改** —— commit 保持原子化、描述清晰
-4. **本地测试** —— 如果你的修改在 `.cron/` 或 `scripts/`，运行并确认可用
-5. **提交 PR** 时附：
-   - 清晰的标题（例如 "添加 SCHEMA.md 的日文翻译"）
-   - 描述改了什么、为什么改
-   - 如适用附截图或输出
-6. **等待 review** —— 维护者目标在 7 天内回复
+1. 确保你的分支与 `main` 保持同步。
+2. 运行 `bash .cron/lint-weekly.sh`——应报告 0 个严重问题。
+3. 填写 PR 模板（自动生成）：
+   - **做什么**——这个 PR 做什么？
+   - **为什么**——为什么需要这个变更？
+   - **怎么验证**——你如何验证它？
+   - **截图**（如有 UI/查看器变更）
+4. 等待审阅（通常 3-7 天）。
+5. 处理反馈，或解释你为什么不处理。
 
-## 编码规范
+---
 
-- **Shell 脚本**：bash，顶部 `set -euo pipefail`，不使用 `#!/bin/sh`
-- **Python**：标准库 + 最小依赖；优先 `pathlib` 而非 `os.path`
-- **Markdown**：每个文件一个 H1，标题用句首字母大写，代码块带语言标签
-- **YAML frontmatter**：必填字段为 `title`、`created`、`updated`、`type`、`tags`、`sources`
-- **行宽**：软上限 100 字符，硬上限 120 字符
+## 发布流程
 
-## 报告安全问题
+我们采用 6 周发布周期：
 
-**请勿为安全漏洞公开开 issue。** 直接邮件联系维护者（见 `MAINTAINERS.md` 或 GitHub 仓库的 "Security" 标签）。我们目标在 48 小时内回复。
+- **v0.x.y**——schema 变动中，可能有破坏性变更
+- **v1.x**——schema 稳定，工具的公开 API
+- **v2.x+**——多 vault、联邦化、多语言 schema
+
+标签遵循 semver。我们不删除标签。
+
+---
+
+## 社群
+
+- **GitHub Issues**——bug 报告、功能请求、分类法讨论
+- **GitHub Discussions**——开放式问题、分享使用、认识其他人
+- **Pull Requests**——所有代码/内容贡献
+
+如遇安全问题，参见 [SECURITY.md](SECURITY.md)（发布后）。
+
+---
 
 ## 致谢
 
-贡献者会列在 GitHub contributors 图中。重大贡献（完整翻译、重要检查规则、关键 schema 扩展）会在发布说明中特别提及。
+所有贡献者都会列在 contributors 标签中，并在发布说明中致谢。重要贡献会在 commit 历史中获得 `co-author` 署名。
 
-## 有问题？
+---
 
-在 GitHub Discussions 开讨论，或开标记为 `question` 的 issue。
+*本 CONTRIBUTING 为简体中文。其他语言版本：[English](CONTRIBUTING.md) · [繁體中文](CONTRIBUTING.zh-TW.md)*
 
-感谢你帮助 100-Year Projection 比我们所有人都长寿。
+*最后更新：2026-06-14*
