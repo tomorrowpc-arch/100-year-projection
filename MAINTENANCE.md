@@ -25,7 +25,7 @@
 | **Monthly** | Review lint findings | `~/.hermes/logs/wiki-lint.log` |
 | **Quarterly** | Backup verification | Check rclone to OneDrive is current |
 | **Yearly (Jan 1)** | Rotate `log.md` if >500 entries | Manual or scripted |
-| **Every 5 years** | Format migration check | Read SCHEMA.md, confirm plain-text still readable |
+| **Every 5 years** | Format migration check | Read docs/SCHEMA.md, confirm plain-text still readable |
 | **On demand** | `/lint` in your agent | Full health check (also auto-runs weekly) |
 | **On demand** | `/prune` in your agent | Archive stale `importance: low` pages |
 
@@ -39,7 +39,7 @@
 | Orphan page (no inbound `[[wikilink]]`) | medium | no — human review |
 | Broken `[[wikilink]]` (target page missing) | high | no |
 | Missing frontmatter field | high | no |
-| Tag not in SCHEMA.md taxonomy | medium | no |
+| Tag not in docs/SCHEMA.md taxonomy | medium | no |
 | Stale > 180 days + `importance: low\|medium` | low | auto-archive candidate |
 | Page > 200 lines | medium | split into sub-topics |
 | `contested: true` or `confidence: low` | review | human review queue |
@@ -58,11 +58,11 @@ Pages meeting **all** of these are moved to `_archive/`:
 
 | You want to... | Edit |
 |---|---|
-| Add a new tag | `SCHEMA.md` — domain taxonomy table. Add FIRST, then use. |
-| Add a new domain | `SCHEMA.md` — add a row to domain taxonomy. |
+| Add a new tag | `docs/SCHEMA.md` — domain taxonomy table. Add FIRST, then use. |
+| Add a new domain | `docs/SCHEMA.md` — add a row to domain taxonomy. |
 | Archive a stale page | Move to `_archive/`. Remove from `index.md`. Update links. Log it. |
 | Split a long page | Create sub-topic page, move 50% of content, cross-link. |
-| Update SCHEMA.md rules | Edit rules, then bump "Last revised" date. |
+| Update docs/SCHEMA.md rules | Edit rules, then bump "Last revised" date. |
 
 ## Emergency recovery
 
@@ -72,17 +72,17 @@ Pages meeting **all** of these are moved to `_archive/`:
 | Lost local copy | Pull from OneDrive mirror |
 | Lost OneDrive mirror | Pull from git remote (or last external HDD backup) |
 | Wiki is corrupted | `git log` to find last good state, then `git reset --hard <commit>` |
-| Schema rules out of date | Read `SCHEMA.md` and update. The wiki does NOT enforce rules — you/your agent do. |
+| Schema rules out of date | Read `docs/SCHEMA.md` and update. The wiki does NOT enforce rules — you/your agent do. |
 
 ## File-system layout (one-page reference)
 
 ```
 ~/wiki/
-├── SCHEMA.md           ← rules (read first)
+├── docs/SCHEMA.md           ← rules (read first)
 ├── index.md            ← all pages catalog
 ├── log.md              ← chronological action log
 ├── MAINTENANCE.md      ← this file
-├── INTAKE_GUIDE.md     ← how to ingest sources
+├── docs/INTAKE_GUIDE.md     ← how to ingest sources
 ├── BACKUP.md           ← OneDrive + git backup strategy
 ├── MOC.md              ← map of content (master index)
 ├── raw/                ← Layer 1: immutable sources

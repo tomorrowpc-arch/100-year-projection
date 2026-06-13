@@ -97,7 +97,7 @@ SORT updated DESC
 Enhances the built-in graph view — shows clusters, filters, colors by tag.
 
 ### Templater (optional)
-Auto-fill frontmatter when creating a new page. Use the SCHEMA.md spec as
+Auto-fill frontmatter when creating a new page. Use the docs/SCHEMA.md spec as
 a template.
 
 ## Troubleshooting
