@@ -1,164 +1,165 @@
-[English](README.md) | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md)
-
 # 100-Year Projection
 
-> 一個由 AI 協助維護、面向未來百年思考的開源知識系統。
-
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Markdown](https://img.shields.io/badge/format-Markdown-blue.svg)]()
-[![AI-assisted](https://img.shields.io/badge/maintenance-AI--assisted-purple.svg)]()
-[![Lifespan: 100%2B years](https://img.shields.io/badge/lifespan-100%2B_years-green.svg)]()
-[![Trilingual](https://img.shields.io/badge/i18n-EN%20%C2%B7%20zh--CN%20%C2%B7%20zh--TW-orange.svg)]()
-
-> *我們不預言未來。我們為思考未來搭建框架。*
+> [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
 
 ---
 
-## 項目概述
+> ## 一個由 AI 協助維護、面向未來百年思考的開源知識系統。
 
 **100-Year Projection** 是一個開源知識基礎設施項目，用於收集、整理、審查和長期保存那些可能影響未來 100 年的重要訊號。
 
-這個項目探索如何讓 AI 成為開源維護者的長期研究夥伴：協助資訊攝取、內容摘要、分類體系維護、交叉連結、一致性檢查和週期性修剪。
+這個項目探索如何讓 AI 成為開源維護者的長期研究夥伴：協助資訊擷取、內容摘要、分類體系維護、交叉連結、一致性檢查和週期性修剪。
 
-本項目的目標不是準確預言未來，而是建立一個透明、可擴展、可由社群共同維護的框架，幫助人類更好地思考未來。
+本項目的目標不是準確預言未來，而是建立一個**透明、可擴展、可由社群共同維護的框架**，幫助人類更好地思考未來。
 
 > **AI 負責輔助維護系統，人類負責判斷、倫理和意義。**
+
+[為什麼是 100 年？](#為什麼是-100-年) · [理念](#理念) · [快速開始](#快速開始) · [架構](#架構) · [貢獻](CONTRIBUTING.zh-TW.md) · [授權條款](LICENSE)
 
 ---
 
 ## 為什麼是 100 年？
 
-絕大多數知識系統的設計壽命都只有一個季度、一個產品週期或一輪融資。**100-Year Projection** 的設計目標是超越其維護者本身的生命週期。
+大多數軟體的半衰期是 5–10 年。大多數知識工作的半衰期是 20 年。一個設計**持續百年**的知識庫必須滿足：
 
-它建立在一個簡單的前提之上：**如果你在 50 年後讀不懂這個檔案，那麼這個系統已經失敗了。** 因此：
+- **格式穩定** — 純 markdown、純文字，無私有格式
+- **廠商無關** — `cat`、`vim`、`nano`，任何文字工具都能讀取
+- **自我維護** — AI 代理長期協助人類館長
+- **社群可擴展** — 任何人都可以 fork、改進、合併
+- **備份冗餘** — git + 雲端 + 離線鏡像，從不依賴單一來源
 
-- **純 Markdown** — 不依賴任何專有格式，不綁定任何資料庫
-- **版本控制** — 每次改動都永久保存在 git 歷史中
-- **AI 輔助** — 維護者的長期研究夥伴，而非替代者
-- **社群共有** — 開放治理、透明貢獻、公開路線圖
-- **壽命優先** — 設計壽命超越維護者本人、維護者所屬的機構，以及底層平台
+今天寫下的 wiki 檔案，在 2126 年應該依然可讀、依然有用。
 
----
+## 理念
 
-## 核心特性
+### 複利效應
+一條優質來源被擷取 → 自動生成 5–15 個 wiki 頁面 → 1+ 新實體、2+ 新概念、3+ 交叉連結、1+ 日誌條目。多年累積，wiki 的增長遠超任何個人能維護的速度。
 
-- **AI 輔助擷取** — 貼上 URL、音訊、圖片或文字，系統自動擷取、交叉連結並建立索引
-- **複利式知識增長** — 1 個來源 → 5–15 個 wiki 頁面，自動交叉連結
-- **自我維護** — 自動化 lint、剪枝與每週快照
-- **壽命優先設計** — 純文字 + git + OneDrive / 多雲端備份
-- **三語支援** — English · 简体中文 · 繁體中文
-- **相容 Obsidian** — 開箱即用，可直接作為 Obsidian vault
-- **開放治理** — 公開的 schema、公開的貢獻指南、公開的路線圖
-- **AI Agent 友善** — 設計上既支援人類操作，也支援 Agent 操作（Claude Code、Hermes、OpenClaw 等）
+### 人機分工
 
----
+| | 人類 | AI |
+|---|---|---|
+| **策展** | 選擇來源、判斷重要性 | — |
+| **方向** | 設定目標、提出問題 | — |
+| **擷取** | 審批 | 提取、摘要 |
+| **交叉連結** | 審核 | 建議、起草 |
+| **分類體系** | 定義 | 維護、標記漂移 |
+| **一致性** | 最終裁決 | 檢測衝突 |
+| **歸檔** | 最終裁決 | 推薦候選 |
+
+### 8 條自生長規則
+完整規則集見 [docs/SCHEMA.zh-TW.md](docs/SCHEMA.zh-TW.md)：
+
+1. **擷取觸發** — 來源 → `raw/`
+2. **頁面閾值** — 2+ 來源 OR 1 個來源的核心
+3. **交叉連結** — 每個頁面 2+ 出站 `[[wikilinks]]`
+4. **標籤分類法** — 在 [docs/SCHEMA.md](docs/SCHEMA.md) 鎖定
+5. **更新策略** — 記錄兩種立場，標記 `contested: true`
+6. **前置元資料** — 每個頁面必備
+7. **頁面長度** — 最多 200 行，超出需拆分
+8. **檢查** — 每週健康檢查
 
 ## 快速開始
 
 ```bash
-# 複製框架
-git clone https://github.com/your-org/100-year-projection.git
+# 1. 複製框架
+git clone https://github.com/tomorrowpc-arch/100-year-projection.git
 cd 100-year-projection
 
-# 方案 A：從框架建立一個新的 wiki
-mkdir ~/my-wiki
-cp -r entities/_TEMPLATE.md entities/
-cp -r concepts/_TEMPLATE.md concepts/
-cp docs/SCHEMA.md ~/my-wiki/SCHEMA.md
-cd ~/my-wiki && git init
+# 2. 初始化你的個人 wiki
+mkdir -p ~/wiki/{raw/{articles,papers,transcripts,assets,videos},entities,concepts,comparisons,queries,life-events/{milestones,people},_meta,_archive,.cron}
+cp -r docs/* ~/wiki/
+cp -r templates/* ~/wiki/
 
-# 方案 B：把框架塞進已有的資料夾
-cp -r 100-year-projection/{entities,concepts,.cron,scripts} ~/my-wiki/
-cp 100-year-projection/docs/SCHEMA.md ~/my-wiki/
+# 3. 根據你的領域客製化 ~/wiki/docs/SCHEMA.md
+
+# 4. 擷取你的第一個來源 — 見 docs/INTAKE_GUIDE.zh-TW.md
+
+# 5. 見證你的 wiki 生長。
 ```
 
-完整範例請見 [`examples/sample-wiki/`](examples/sample-wiki/)。
+## 架構
 
----
+```
+~/wiki/
+├── docs/SCHEMA.md       ← 規則、分類法、終身 KB 特殊欄位
+├── index.md             ← 分段目錄
+├── log.md               ← 時序行動日誌
+├── raw/                 ← 第一層：不可變來源
+│   ├── articles/
+│   ├── papers/
+│   ├── transcripts/
+│   ├── assets/
+│   └── videos/
+├── entities/            ← 第二層：人物、組織、產品、地點
+├── concepts/            ← 第二層：思想、技術、方法
+├── comparisons/         ← 第二層：對比分析
+├── queries/             ← 第二層：值得保留的實質性回答
+├── life-events/         ← 第二層：個人里程碑
+│   ├── milestones/
+│   └── people/
+├── _meta/               ← MOC、主題地圖
+└── _archive/            ← 已取代的頁面
+```
 
-## 文件
-
-| | English | 简体中文 | 繁體中文 |
-|---|---|---|---|
-| **Schema 與規則** | [docs/SCHEMA.md](docs/SCHEMA.md) | [docs/SCHEMA.zh-CN.md](docs/SCHEMA.zh-CN.md) | [docs/SCHEMA.zh-TW.md](docs/SCHEMA.zh-TW.md) |
-| **如何擷取來源** | [docs/INTAKE_GUIDE.md](docs/INTAKE_GUIDE.md) | [docs/INTAKE_GUIDE.zh-CN.md](docs/INTAKE_GUIDE.zh-CN.md) | [docs/INTAKE_GUIDE.zh-TW.md](docs/INTAKE_GUIDE.zh-TW.md) |
-| **日常維運** | [MAINTENANCE.md](MAINTENANCE.md) | — | — |
-| **備份策略** | [BACKUP.md](BACKUP.md) | — | — |
-| **Obsidian 檢視器** | [OBSIDIAN_SETUP.md](OBSIDIAN_SETUP.md) | — | — |
-
----
+完整架構與自生長規則見 [docs/SCHEMA.zh-TW.md](docs/SCHEMA.zh-TW.md)。
 
 ## 倉庫結構
 
+本倉庫僅包含**框架** — 不含任何個人內容。
+
 ```
 100-year-projection/
-├── README.md, README.zh-CN.md, README.zh-TW.md
-├── CONTRIBUTING.md（三語）
-├── LICENSE（MIT）
-├── docs/                                # 核心文件
-│   ├── SCHEMA.md（三語）                # schema 與規則
-│   ├── INTAKE_GUIDE.md（三語）          # 如何擷取
-│   ├── MAINTENANCE.md                   # 日常維運
-│   ├── BACKUP.md                        # 備份策略
-│   └── OBSIDIAN_SETUP.md                # Obsidian 檢視器
-├── entities/_TEMPLATE.md                # 實體頁模板
-├── concepts/_TEMPLATE.md                # 概念頁模板
-├── examples/sample-wiki/                # 完整範例
-├── .cron/                               # 自動化維護腳本
-└── scripts/                             # 一次性工具腳本
+├── README.md                  ← 本檔案（英文）
+├── README.zh-CN.md            ← 简体中文
+├── README.zh-TW.md            ← 繁體中文
+├── LICENSE                    ← MIT
+├── CONTRIBUTING.md
+├── CONTRIBUTING.zh-CN.md
+├── CONTRIBUTING.zh-TW.md
+├── docs/
+│   ├── SCHEMA.md
+│   ├── SCHEMA.zh-CN.md
+│   ├── SCHEMA.zh-TW.md
+│   ├── MAINTENANCE.md
+│   ├── INTAKE_GUIDE.md
+│   ├── INTAKE_GUIDE.zh-CN.md
+│   ├── INTAKE_GUIDE.zh-TW.md
+│   ├── BACKUP.md
+│   └── OBSIDIAN_SETUP.md
+├── templates/
+│   ├── entities/_TEMPLATE.md
+│   └── concepts/_TEMPLATE.md
+├── examples/
+│   ├── entities/example-person.md
+│   ├── entities/example-product.md
+│   ├── concepts/example-idea.md
+│   └── workflows/example-setup.md
+├── .cron/
+│   ├── weekly-snapshot.sh
+│   └── lint-weekly.sh
+└── scripts/
+    ├── README.md
+    └── ingest-url.sh
 ```
 
----
+## 貢獻
 
-## 參與貢獻
-
-我們歡迎任何形式的貢獻：bug 報告、schema 建議、翻譯、範例、案例研究。請先閱讀 [CONTRIBUTING.md](CONTRIBUTING.md)。
-
-- **行為準則** — 保持善意，假設對方出於好意，先把東西做出來
-- **翻譯政策** — 維護三語版本（EN / zh-CN / zh-TW）；歡迎社群貢獻其他語言版本
-- **Schema 變更** — 大規模的分類體系調整請先開 issue 討論
-- **範例** — 歡迎在 `examples/` 中分享你已填好的 wiki（請勿包含個人資料）
-
----
-
-## 路線圖
-
-- [x] 9 大域分類體系 + 4 項長壽知識庫專屬欄位
-- [x] 三語 README 與文件（EN / zh-CN / zh-TW）
-- [x] 自動化 lint 與每週快照腳本
-- [x] 完整範例（`examples/sample-wiki/`）
-- [ ] PR 自動 lint 的 GitHub Action
-- [ ] 擴展至 EN / zh-CN / zh-TW 以外的多語言支援
-- [ ] 一流的 AI Agent 整合（Claude Code、Hermes、OpenClaw）
-- [ ] 公開的 schema 註冊中心 / 版本化發布
-
----
-
-## 維護者
-
-本項目由個人維護，而非公司。維護者將 AI 作為研究夥伴用於鷹架搭建、寫作與審閱——但所有對外決策都由人類做出。
-
-我們相信：
-- 開放的知識是公共物品
-- AI 應**增強**判斷力，而非替代判斷
-- 100 年期的工件應該能被 100 年前的電腦讀取（即一個文字編輯器）
-
----
+詳見 [CONTRIBUTING.zh-TW.md](CONTRIBUTING.zh-TW.md)，了解如何：
+- 提出新領域
+- 建議新檢查規則
+- 改進翻譯
+- 分享範例頁面
+- 報告問題
 
 ## 授權條款
 
-[MIT](LICENSE) — 任何用途皆可，包括商業用途。如能署名，將不勝感激。
-
----
+MIT — 見 [LICENSE](LICENSE)。
 
 ## 致謝
 
-本項目站在巨人的肩膀上：
+靈感來自 [Andrej Karpathy 的 LLM Wiki 模式](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f)。
 
-- **Andrej Karpathy** — 2025 年發布的「自生長知識庫」gist 啟發了本項目的 schema
-- **Niklas Luhmann** — 卡片盒筆記法（1920s–1990s），證明了一個普通人類僅靠索引卡和良好的連結系統，產出會超過整個研究所
-- **Tiago Forte** — 《Building a Second Brain》（2022），讓現代的「第二大腦」理念廣為人知
-- **維基百科社群** — 跨越世紀的開源知識項目，證明了這個模型在規模上是可行的
-- **開源運動** — 提供了授權條款、規範與基礎設施——我們所有人都站在其上
+---
 
-以耐心鑄就，為下一個 100 年。
+*為下一個世紀而建。由人類與 AI 共同維護。*

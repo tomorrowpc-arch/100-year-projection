@@ -1,111 +1,113 @@
-# INTAKE_GUIDE — 100-Year Projection
+# Intake Guide — How to Feed the Wiki
 
-[English](INTAKE_GUIDE.md) | [简体中文](INTAKE_GUIDE.zh-CN.md) | [繁體中文](INTAKE_GUIDE.zh-TW.md)
+> [English](INTAKE_GUIDE.md) · [简体中文](INTAKE_GUIDE.zh-CN.md) · [繁體中文](INTAKE_GUIDE.zh-TW.md)
 
 > All the ways you can save knowledge into your wiki. Pick the one that matches what you have.
 
 ## 📺 YouTube video
 
-**You**: paste the YouTube URL.
-**Your AI agent will**:
+**You**: paste the YouTube URL (full URL or just the ID).
+**The pipeline will**:
 1. Fetch metadata (title, channel, duration, upload date)
 2. Get auto-generated or human transcript
-3. Save to `raw/articles/{video-slug}.md` (metadata + transcript)
+3. Save to `raw/videos/YYYY-MM-DD-{video-slug}.md` (metadata + transcript)
 4. Identify key entities and concepts
 5. Update or create entity/concept pages
-6. Add 2+ wikilinks, bump `index.md`, append to `log.md`
+6. Add 2+ wikilinks, update `index.md`, append to `log.md`
 
-**Example**:
-> "ingest https://youtu.be/xxxxx"
->
-> "this video is about X, the main idea is Y"
+```bash
+# Manual fast-path via yt-dlp (recommended for non-Captions videos)
+yt-dlp --write-auto-sub --sub-langs "en.*,zh-Hant.*,zh-Hans.*" \
+       --convert-subs srt "<VIDEO_URL>" -o "/tmp/video.%(ext)s"
+# Then paste /tmp/video.en.srt to your AI agent for ingestion
+```
 
-## 📄 Web article
+## 📄 Web article (generic)
 
 **You**: paste the URL.
-**Your AI agent will**: same as YouTube flow, save to `raw/articles/`.
+**The pipeline will**: same as YouTube flow, save to `raw/articles/`.
 
-**Example**:
-> "ingest https://blog.example.com/llm-wiki"
->
-> "I read this and think Karpathy's LLM Wiki concept fits me"
+```bash
+# Automated one-shot for any HTML article (works for most blogs, 知乎, 簡書, Medium, etc.)
+bash scripts/ingest-article.sh "https://example.com/some-article"
+PROXY=http://127.0.0.1:10808 bash scripts/ingest-article.sh "https://example.com/article"  # if blocked
+```
+
+**What the script does**: fetches HTML → extracts content via site-specific regex (article/main/div[class*="content"]) → prints plain text + metadata. You copy the output into `raw/articles/YYYY-MM-DD-{slug}.md` with frontmatter, then ask the agent to extract entities/concepts.
+
+## 📱 WeChat 公众号 article
+
+**You**: paste the WeChat 公众号 URL (`https://mp.weixin.qq.com/s/...`).
+**The pipeline will**: same as generic web article, save to `raw/articles/`.
+
+```bash
+# WeChat is the most common case — uses a dedicated extractor for js_content div
+PROXY=http://127.0.0.1:10808 bash scripts/ingest-article.sh "https://mp.weixin.qq.com/s/uQgLUbFNLXmrVyUC89dDRw"
+```
+
+**Why WeChat needs special handling**:
+- `mp.weixin.qq.com` blocks direct curl from most server IPs — **must use a proxy** (e.g. `127.0.0.1:10808`).
+- Content lives inside `<div id="js_content">` — the script auto-detects this.
+- Mobile UA is recommended to avoid desktop-specific anti-bot.
+- The script extracts the title, author, and description from `<meta property="og:*">` tags.
+
+**Custom selector fallback**: if a site doesn't match the built-in extractors, edit `scripts/ingest-article.sh` and add a new regex pattern to the fallback list (around line 65).
 
 ## 🎙️ Voice memo
 
 **You**: send an audio file (mp3, m4a, wav, ogg).
-**Your AI agent will**: speech-to-text → save transcript → extract takeaways.
-
-**Example**:
-> "transcribe this morning's running thoughts" + audio file
-
-**Note**: real-time voice sessions are also supported if your AI agent supports them.
+**The pipeline will**: speech-to-text → save transcript → extract takeaways.
 
 ## 📸 Screenshot / image
 
 **You**: send the image.
-**Your AI agent will**: OCR + describe → save to `raw/assets/` + create/update related page.
-
-**Example**:
-> "save this — it's a menu from a Tokyo cafe" + image
+**The pipeline will**: OCR + describe → save to `raw/assets/` → create/update related page.
 
 ## 💡 Spontaneous thought
 
-**You**: tell your AI agent in chat.
-**Your AI agent will**: classify → file to `concepts/`, `meta/`, or `life-events/`.
-
-**Example**:
-> "new idea: cold shower for the last 30 seconds of a shower, not from the start"
-> "reflection: I used to think X, now I think Y"
-> "milestone: today the TOMO AI site went live"
+**You**: tell the agent in chat.
+**The pipeline will**: classify → file to `concepts/`, `meta/`, or `life-events/`.
 
 ## 🔗 Just a URL (no context)
 
 **You**: paste URL.
-**Your AI agent will**: fetch the content, summarise, ask if you want to add personal context. If you reply with your take, it gets merged.
-
-**Example**:
-> "https://arxiv.org/abs/2503.12345"
-> [Agent: "This paper is about RAG. Key points: X, Y, Z. Ingest?"]
-> "Yes, ingest — focus on method Z"
+**The pipeline will**: fetch the content, summarise, ask if you want to add personal context.
 
 ## 📚 PDF / arXiv paper
 
 **You**: send the file or paste the arXiv URL.
-**Your AI agent will**: extract text → summarise → key concepts → cross-link.
-
-**Example**:
-> "ingest https://arxiv.org/abs/2503.12345" + send PDF
+**The pipeline will**: extract text → summarise → key concepts → cross-link.
 
 ## 🤝 Meeting / interview transcript
 
 **You**: send a text file or paste.
-**Your AI agent will**: identify people mentioned → create/update `entities/people/` → extract decisions → flag as `life-events/milestones/` if significant.
+**The pipeline will**: identify people mentioned → create/update `entities/people/` → extract decisions → flag as `life-events/milestones/` if significant.
 
 ## 🚫 When NOT to create a page
 
 If your input is:
-- A single passing mention ("X company is small") → not enough
-- Pure trivia without 2+ sources → don't bloat
-- A one-time question with no value to recall → just ask, don't file
+- A single passing mention ("X company is small")
+- Pure trivia without 2+ sources
+- A one-time question with no value to recall
 
-You can always ask your AI agent: "is this worth a page?" before ingesting.
+Just ask the question; don't file it.
+
+## 🏷️ Tagging rules (automatic)
+
+- Domain tag is **required** (one of 9 from SCHEMA.md)
+- Sub-tag optional but encouraged
+- New tags are added to SCHEMA.md first
 
 ## 🔁 Re-ingest (drift detection)
 
 If a URL changes or you want to re-process a source:
-- Your AI agent recomputes SHA256 of `raw/` content
+- Recompute SHA256 of `raw/` content
 - If unchanged → skip (idempotent)
-- If changed → flag drift, ask you how to update wiki
+- If changed → flag drift, ask how to update wiki
 
-## 🏷️ Tagging rules (AI agent follows these automatically)
+## 🎯 Priority rules
 
-- Domain tag is **required** (one of 9 from SCHEMA.md)
-- Sub-tag optional but encouraged
-- AI agent will never invent a tag — if needed, adds to SCHEMA.md first
-
-## 🎯 Priority rules when many things compete
-
-When ingesting, your AI agent will:
+When ingesting, the agent will:
 1. First update `index.md` / `log.md` (navigational backbone)
 2. Then create `entity/` pages for new people/orgs/products
 3. Then create `concept/` pages for new ideas
@@ -113,4 +115,13 @@ When ingesting, your AI agent will:
 5. Create `query/` pages only for substantial answers
 6. File as `meta/` for raw ideas/quotes/observations
 
-If more than 10 pages would be touched, your AI agent will **ask first** before bulk-updating.
+If more than 10 pages would be touched, the agent will **ask first** before bulk-updating.
+
+## 🔌 Recommended tooling
+
+- **yt-dlp** + **faster-whisper** for video → transcript
+- **pandoc** for PDF → markdown
+- **surya-ocr** or **tesseract** for image → text
+- **rclone** for OneDrive backup
+
+See [BACKUP.md](BACKUP.md) for backup strategy and [OBSIDIAN_SETUP.md](OBSIDIAN_SETUP.md) for Obsidian connection.

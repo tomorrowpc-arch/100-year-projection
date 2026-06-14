@@ -1,116 +1,120 @@
-# INTAKE_GUIDE — 100-Year Projection
+# 摄取指南 — 如何向 Wiki 输送知识
 
-[English](INTAKE_GUIDE.md) | [简体中文](INTAKE_GUIDE.zh-CN.md) | [繁體中文](INTAKE_GUIDE.zh-TW.md)
+> [English](INTAKE_GUIDE.md) · [简体中文](INTAKE_GUIDE.zh-CN.md) · [繁體中文](INTAKE_GUIDE.zh-TW.md)
 
-> 将知识存入 Wiki 的所有方式。选择最符合你手头材料的方式。
+> 多种向 wiki 保存知识的方式。选择与你手头内容匹配的方式。
 
 ## 📺 YouTube 视频
 
-**你**：粘贴 YouTube URL。
-**你的 AI 代理将**：
+**你**：粘贴 YouTube 链接（完整 URL 或仅 ID）。
+**流程**：
 1. 获取元数据（标题、频道、时长、上传日期）
 2. 获取自动生成或人工字幕
-3. 保存到 `raw/articles/{video-slug}.md`（元数据 + 字幕）
+3. 保存到 `raw/videos/YYYY-MM-DD-{video-slug}.md`（元数据 + 转录稿）
 4. 识别关键实体和概念
-5. 更新或创建 entity/concept 页面
-6. 添加 2+ wikilinks，更新 `index.md`，追加到 `log.md`
+5. 更新或创建实体/概念页面
+6. 添加 2+ wikilink，更新 `index.md`，追加到 `log.md`
 
-**示例**：
-> "摄取 https://youtu.be/xxxxx"
->
-> "这条视频讲 X，主要观点是 Y"
-
-## 📄 网页文章
+## 📄 网页文章（通用）
 
 **你**：粘贴 URL。
-**你的 AI 代理将**：同 YouTube 流程，保存到 `raw/articles/`。
+**流程**：与 YouTube 流程相同，保存到 `raw/articles/`。
 
-**示例**：
-> "摄取 https://blog.example.com/llm-wiki"
->
-> "我读完后觉得 Karpathy 的 LLM Wiki 概念适合我"
+```bash
+# 自动化脚本：任何 HTML 文章皆可（适用于多数博客、知乎、简书、Medium 等）
+bash scripts/ingest-article.sh "https://example.com/some-article"
+PROXY=http://127.0.0.1:10808 bash scripts/ingest-article.sh "https://example.com/article"  # 如果被封锁
+```
+
+**脚本流程**：抓取 HTML → 通过站点特定正则提取（article/main/div[class*="content"]）→ 输出纯文本 + 元数据。复制输出到 `raw/articles/YYYY-MM-DD-{slug}.md`（含 frontmatter），再让 agent 提取实体与概念。
+
+## 📱 微信公众号文章
+
+**你**：粘贴微信公众号 URL（`https://mp.weixin.qq.com/s/...`）。
+**流程**：与通用网页文章相同，保存到 `raw/articles/`。
+
+```bash
+# 微信是最常见场景——使用专用 js_content 提取器
+PROXY=http://127.0.0.1:10808 bash scripts/ingest-article.sh "https://mp.weixin.qq.com/s/uQgLUbFNLXmrVyUC89dDRw"
+```
+
+**为什么微信需要特殊处理**：
+- `mp.weixin.qq.com` 屏蔽大多数服务器 IP 的直接 curl——**必须使用代理**（例如 `127.0.0.1:10808`）。
+- 内容在 `<div id="js_content">` 内——脚本自动识别。
+- 推荐使用移动端 UA 以避开桌面端反爬。
+- 脚本从 `<meta property="og:*">` 标签提取标题、作者、描述。
+
+**自定义选择器回退**：如果某站点无法匹配内置提取器，编辑 `scripts/ingest-article.sh` 在回退列表（约第 65 行）添加新正则模式。
 
 ## 🎙️ 语音备忘录
 
 **你**：发送音频文件（mp3、m4a、wav、ogg）。
-**你的 AI 代理将**：语音转文字 → 保存字幕 → 提取要点。
+**流程**：语音转文字 → 保存转录稿 → 提取要点。
 
-**示例**：
-> "转写今早跑步时的想法" + 音频文件
+## 📸 截图 / 图片
 
-**注意**：如果你的 AI 代理支持实时语音会话，也支持。
-
-## 📸 截图 / 图像
-
-**你**：发送图像。
-**你的 AI 代理将**：OCR + 描述 → 保存到 `raw/assets/` + 创建/更新相关页面。
-
-**示例**：
-> "保存这个 —— 这是东京一家咖啡店的菜单" + 图像
+**你**：发送图片。
+**流程**：OCR + 描述 → 保存到 `raw/assets/` → 创建/更新相关页面。
 
 ## 💡 突发想法
 
-**你**：在聊天中告诉你的 AI 代理。
-**你的 AI 代理将**：分类 → 归档到 `concepts/`、`meta/` 或 `life-events/`。
+**你**：在聊天中告诉 AI。
+**流程**：分类 → 归档到 `concepts/`、`meta/` 或 `life-events/`。
 
-**示例**：
-> "新想法：冷水浴在淋浴最后 30 秒进行，而不是从一开始"
-> "反思：我过去认为 X，现在认为 Y"
-> "里程碑：今天 TOMO AI 站点上线了"
-
-## 🔗 仅有 URL（无上下文）
+## 🔗 仅 URL（无上下文）
 
 **你**：粘贴 URL。
-**你的 AI 代理将**：抓取内容，摘要，询问你是否要加入个人上下文。如果你回复你的看法，将合并。
-
-**示例**：
-> "https://arxiv.org/abs/2503.12345"
-> [代理："这篇论文关于 RAG。关键点：X、Y、Z。要摄取吗？"]
-> "摄取，重点关注方法 Z"
+**流程**：抓取内容，生成摘要，询问是否要添加个人上下文。
 
 ## 📚 PDF / arXiv 论文
 
 **你**：发送文件或粘贴 arXiv URL。
-**你的 AI 代理将**：提取文本 → 摘要 → 关键概念 → 交叉链接。
+**流程**：提取文本 → 摘要 → 关键概念 → 交叉链接。
 
-**示例**：
-> "摄取 https://arxiv.org/abs/2503.12345" + 发送 PDF
-
-## 🤝 会议 / 访谈记录
+## 🤝 会议 / 访谈转录稿
 
 **你**：发送文本文件或粘贴。
-**你的 AI 代理将**：识别提及的人物 → 创建/更新 `entities/people/` → 提取决定 → 如果重要则标记为 `life-events/milestones/`。
+**流程**：识别提到的人物 → 创建/更新 `entities/people/` → 提取决策 → 若重要则标记为 `life-events/milestones/`。
 
-## 🚫 何时不应创建页面
+## 🚫 何时不创建页面
 
 如果你的输入是：
-- 单一顺带提及（"X 公司很小"）→ 不够
-- 纯琐事且无 2+ 来源 → 避免膨胀
-- 一次性问题，无回忆价值 → 直接问，不要归档
+- 单次顺带提及（"X 公司很小"）
+- 纯琐事且无 2+ 来源
+- 无召回价值的一次性问题
 
-你随时可以问 AI 代理："这值得建一个页面吗？"再摄取。
+直接问问题即可，不要归档。
+
+## 🏷️ 标签规则（自动）
+
+- 领域标签**必备**（SCHEMA.md 中 9 个之一）
+- 子标签可选但推荐
+- 新标签先加入 SCHEMA.md
 
 ## 🔁 重新摄取（漂移检测）
 
-如果 URL 变化或你想重新处理一个来源：
-- AI 代理重新计算 `raw/` 内容的 SHA256
-- 如果未变化 → 跳过（幂等）
-- 如果变化 → 标记漂移，询问你如何更新 Wiki
+如果 URL 改变或想重新处理来源：
+- 重新计算 `raw/` 内容的 SHA256
+- 如果未变 → 跳过（幂等）
+- 如果改变 → 标记漂移，询问如何更新 wiki
 
-## 🏷️ 标签规则（AI 代理自动遵循）
+## 🎯 优先级规则
 
-- 领域标签**必填**（SCHEMA.md 中 9 个之一）
-- 子标签可选但鼓励
-- AI 代理绝不发明标签 —— 如需新标签，先加入 SCHEMA.md
-
-## 🎯 多项竞争时的优先级规则
-
-摄取时，AI 代理会：
+摄取时，AI 会：
 1. 先更新 `index.md` / `log.md`（导航骨干）
 2. 然后为新人物/组织/产品创建 `entity/` 页面
-3. 然后为新想法创建 `concept/` 页面
-4. 仅在 2+ 事物被显式比较时创建 `comparison/` 页面
-5. 仅对实质性回答创建 `query/` 页面
-6. 原始想法/引言/观察归档为 `meta/`
+3. 然后为新思想创建 `concept/` 页面
+4. 仅在显式比较 2+ 事物时创建 `comparison/` 页面
+5. 仅对值得保留的实质性回答创建 `query/` 页面
+6. 原始想法/引用/观察归档为 `meta/`
 
-如果会影响 10+ 页面，AI 代理会**先询问**再批量更新。
+如果影响超过 10 个页面，AI 会**先询问**再批量更新。
+
+## 🔌 推荐工具
+
+- **yt-dlp** + **faster-whisper** 用于视频 → 转录稿
+- **pandoc** 用于 PDF → markdown
+- **surya-ocr** 或 **tesseract** 用于图片 → 文字
+- **rclone** 用于 OneDrive 备份
+
+备份策略见 [BACKUP.md](BACKUP.md)，Obsidian 连接见 [OBSIDIAN_SETUP.md](OBSIDIAN_SETUP.md)。

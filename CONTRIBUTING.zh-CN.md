@@ -1,187 +1,118 @@
-# 为 100-Year Projection 贡献
+# 贡献指南
 
-> **帮助我们构建一个持续百年的知识系统。**
+> [English](CONTRIBUTING.md) · [简体中文](CONTRIBUTING.zh-CN.md) · [繁體中文](CONTRIBUTING.zh-TW.md)
 
-🌐 [English](CONTRIBUTING.md) · [简体中文](CONTRIBUTING.zh-CN.md) · [繁體中文](CONTRIBUTING.zh-TW.md)
+感谢您有兴趣让 **100-Year Projection** 变得更好。本文档介绍如何提议变更、提交 issue 和 pull request。
 
----
+## 快速链接
 
-## 欢迎
-
-100-Year Projection 是一个依赖**社群策展**来保持健康的开源项目。我们欢迎各种形式的贡献——代码、内容、分类体系、翻译、设计与讨论。
-
-本文档是贡献的**权威指南**。如果有不清晰的地方，请开 issue——你想找的答案可能也是别人想找的答案。
-
----
+- [行为准则](#行为准则)
+- [提交 issue](#提交-issue)
+- [提议变更](#提议变更)
+- [提交 pull request](#提交-pull-request)
+- [翻译贡献](#翻译贡献)
+- [风格指南](#风格指南)
 
 ## 行为准则
 
-所有参与者都应遵守 [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)。简言之：保持尊重，假定善意，专注于工作。
+参与本项目即表示您同意保持尊重、建设性的态度。我们欢迎所有背景的贡献者。欢迎分歧；不欢迎人身攻击。
 
----
+## 提交 issue
 
-## 如何贡献
+在打开 issue 之前：
 
-### 1. **建议新领域或新标签**（门槛最低）
+1. **搜索已有 issue** —— 你的问题可能已有答案。
+2. **查看文档** —— [SCHEMA.md](docs/SCHEMA.md) 和 [INTAKE_GUIDE.md](docs/INTAKE_GUIDE.md) 涵盖大多数工作流。
 
-如果你认为我们的分类法缺少某个知识领域：
+打开 issue 时，请包含：
 
-1. 开一个 issue，标题为 `taxonomy: add <name>`。
-2. 解释这个领域、它涵盖的实体类型、给出 3-5 个示例页面名。
-3. 打上 `taxonomy` 标签。维护者会在 1 周内审阅。
+- **你想做什么**（一句话）
+- **发生了什么**（一句话）
+- **你期望什么**（一句话）
+- **复现步骤**（编号列表，附文件路径和命令）
+- **环境** —— 操作系统、shell、Hermes 版本、代理设置
 
-如果通过，在你的 PR 中编辑 `docs/SCHEMA.md`——把领域加入表格并定义 5-10 个子标签。**永远不要**内联发明标签；总是先加到分类法中。
+## 提议变更
 
-### 2. **提交资料以供摄取**（最常见）
+对于新领域、新检查规则或分类法变更：
 
-如果你有适合本项目范围的文章、论文、视频或访谈：
+1. **先开 issue** —— 用 1-2 段描述提议
+2. **等待反馈** —— 维护者会在 ~1 周内回复
+3. **起草变更** —— 编辑 `docs/` 中相关的 `.md` 文件
+4. **提交 PR** —— 关联到该 issue
 
-1. 开一个 issue，标题为 `ingest: <short-title>`。
-2. 粘贴 URL 和 1-2 句话说明它为什么重要。
-3. 打上 `ingest` 标签。维护者或 AI agent 会处理。
+## 提交 pull request
 
-资料会由驱动本项目的同一套 AI 辅助 pipeline 处理。你将收到一个 PR，包含：
-- `raw/<type>/<date>-<slug>.md`——不可变原始资料
-- 5-15 个新的 entity / concept / query 页面
-- 更新 `MOC.md` 和 `index.md`
+```bash
+# 1. 在 GitHub 上 fork 仓库
 
-### 3. **改进页面**（中等门槛）
+# 2. 克隆你的 fork
+git clone https://github.com/yourname/100-year-projection.git
+cd 100-year-projection
 
-如果你发现现有页面有错误、缺失的交叉链接或解释不清：
+# 3. 创建特性分支
+git checkout -b feat/your-feature-name
 
-1. Fork 仓库并创建分支：`git checkout -b fix/<page-slug>`。
-2. 编辑文件，遵守 frontmatter schema。
-3. 本地运行 `bash .cron/lint-weekly.sh` 验证没有新 lint 错误。
-4. 提交一个 PR，清晰描述修改内容。
+# 4. 做出修改
+# - 编辑 docs/SCHEMA.md 修改规则/分类法
+# - 编辑 README.md / 中文变体添加新章节
+# - 添加 examples/ 文件展示新模式
 
-### 4. **贡献工具**（高门槛）
+# 5. 本地测试
+bash .cron/lint-weekly.sh   # 应报告 0 个新问题
 
-工具类 PR 欢迎并遵循标准 fork-branch-PR 流程。请：
-- 匹配现有风格（bash + python，最少依赖）。
-- 更新相关文档（`docs/INTAKE_GUIDE.md`、`docs/MAINTENANCE.md`）。
-- 如果可行，添加测试或示例。
+# 6. 提交
+git add -A
+git commit -m "feat: add new domain 'X' with 7 sub-tags"
 
-### 5. **翻译**（永远需要）
-
-项目以**英文**（主要）、**简体中文**、**繁體中文**三种语言发布。要新增一种语言：
-
-1. 开一个 issue，标题为 `i18n: add <lang-code>`。
-2. 按以下顺序翻译源文件：
-   - `README.md` → `README.<lang-code>.md`
-   - `CONTRIBUTING.md` → `CONTRIBUTING.<lang-code>.md`
-   - `docs/SCHEMA.md` → `docs/SCHEMA.<lang-code>.md`
-   - `docs/INTAKE_GUIDE.md` → `docs/INTAKE_GUIDE.<lang-code>.md`
-3. 把语言切换器加入所有三个 README：
-   ```markdown
-   🌐 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [<Your Language>](README.<lang-code>.md)
-   ```
-
-不要与其他 PR 并行翻译——先在 issue 中协调以避免冲突。
-
----
-
-## 8 条自生长规则（简版）
-
-每项贡献都必须遵守这些规则——完整版见 [docs/SCHEMA.md](docs/SCHEMA.md)：
-
-1. **摄取触发**——每个资料必须从 `raw/` 链接
-2. **页面阈值**——只在 2+ 源出现的实体创建页面
-3. **交叉链接**——每个新页面至少链接 2+ 现有页面
-4. **标签分类法**——永远不要发明标签；先加到 `docs/SCHEMA.md`
-5. **更新策略**——标记矛盾，不要默默覆盖
-6. **元数据**——每页都需要 title、created、updated、type、tags、sources
-7. **页面大小**——超过 200 行的页面应拆分
-8. **Lint**——`bash .cron/lint-weekly.sh` 应通过
-
----
-
-## 元数据 Schema（速查）
-
-```yaml
----
-title: 页面标题
-created: 2026-06-14
-updated: 2026-06-14
-type: entity | concept | comparison | query | summary | life-event
-tags: [from taxonomy]
-sources: [raw/articles/source-name.md]
-
-# 可选 lifetime 字段：
-encountered_on: YYYY-MM-DD          # 第一次了解这个的时间
-emotional_context: [curious, excited, ...]
-situation: "自由文字 —— 哪里/何时/与谁"
-sensitivity: public | private
-importance: low | medium | high
-confidence: low | medium | high
-contested: true
-contradictions: [other-page-slug]
----
+# 7. 推送并开 PR
+git push origin feat/your-feature-name
+gh pr create --title "..." --body "..."
 ```
 
----
+PR 标题格式：`<类型>: <简短描述>`
 
-## Commit 消息风格
+- `feat:` — 新功能
+- `fix:` — 错误修复
+- `docs:` — 仅文档
+- `refactor:` — 重构
+- `i18n:` — 翻译
+- `chore:` — 工具、构建
 
-```
-<type>: <subject>
+## 翻译贡献
 
-<body 说明做什么 & 为什么，不是怎么做>
+我们接受 4 个核心文档的翻译（`README`、`CONTRIBUTING`、`SCHEMA`、`INTAKE_GUIDE`）。其他文档可在社区有明确需求时添加。
 
-<footer 含引用>
-```
+步骤：
 
-类型：`feat`、`fix`、`docs`、`taxonomy`、`ingest`、`i18n`、`tooling`、`lint`、`prune`、`arch`。
+1. 将英文文件复制到 `<name>.zh-CN.md` 或 `<name>.zh-TW.md`
+2. 就地翻译 —— 保持章节标题、命令示例、链接目标完全一致
+3. 添加 "Last updated: YYYY-MM-DD" 页脚
+4. 提 PR
 
-示例：
-- `ingest: Karpathy LLM Wiki 模式（5 个新页面）`
-- `taxonomy: 增加 'civilisational-risk' 领域`
-- `i18n: 增加 README 和 SCHEMA 的法语翻译`
-- `fix: 修复 GEO 概念页面中的 [[LLM Wiki]] wikilink`
+对于互为翻译的多语言文档，**结构对等**比文笔更重要 —— 译者应该能并排 diff 两个文件，看到相同的标题、相同的代码块、相同的示例输出。
 
----
+## 风格指南
 
-## Pull Request 流程
+- **语气**：精确、乐观、不浮夸
+- **视角**：第一人称复数（"我们"、"本项目"），不要用第一人称单数
+- **格式**：CommonMark markdown，不用 HTML
+- **代码块**：总是指定语言（` ```bash `、` ```yaml `、` ```python `）
+- **链接**：优先相对链接（`../SCHEMA.md`），少用绝对 URL
+- **长度**：单个文档不超过 400 行；超出要拆分
+- **前置元数据**：可选，但示例文件建议加上
 
-1. 确保你的分支与 `main` 保持同步。
-2. 运行 `bash .cron/lint-weekly.sh`——应报告 0 个严重问题。
-3. 填写 PR 模板（自动生成）：
-   - **做什么**——这个 PR 做什么？
-   - **为什么**——为什么需要这个变更？
-   - **怎么验证**——你如何验证它？
-   - **截图**（如有 UI/查看器变更）
-4. 等待审阅（通常 3-7 天）。
-5. 处理反馈，或解释你为什么不处理。
+## 审查流程
 
----
-
-## 发布流程
-
-我们采用 6 周发布周期：
-
-- **v0.x.y**——schema 变动中，可能有破坏性变更
-- **v1.x**——schema 稳定，工具的公开 API
-- **v2.x+**——多 vault、联邦化、多语言 schema
-
-标签遵循 semver。我们不删除标签。
-
----
-
-## 社群
-
-- **GitHub Issues**——bug 报告、功能请求、分类法讨论
-- **GitHub Discussions**——开放式问题、分享使用、认识其他人
-- **Pull Requests**——所有代码/内容贡献
-
-如遇安全问题，参见 [SECURITY.md](SECURITY.md)（发布后）。
-
----
+- **首次响应**：1 周内
+- **审查轮次**：1-2 轮
+- **合并标准**：通过 lint、至少一个批准 review、无未解决评论
+- **回移植**：错误修复回移植到 `main`；新功能只在 `main` 上线
 
 ## 致谢
 
-所有贡献者都会列在 contributors 标签中，并在发布说明中致谢。重要贡献会在 commit 历史中获得 `co-author` 署名。
+贡献者将列于 [README.md](README.md) 和我们的 CHANGELOG。重大贡献可获得提交权限。
 
----
+## 有问题？
 
-*本 CONTRIBUTING 为简体中文。其他语言版本：[English](CONTRIBUTING.md) · [繁體中文](CONTRIBUTING.zh-TW.md)*
-
-*最后更新：2026-06-14*
+开 issue，或发邮件至 **leo@tomopc.com**（项目维护者）。
