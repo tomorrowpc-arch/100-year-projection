@@ -1,155 +1,168 @@
 #!/usr/bin/env bash
-# Ingest a WeChat MP (公众号) article into the wiki.
-# Strategy: WeChat CSS hides content via visibility:hidden; we parse <p> tags from the HTML shell.
-# Falls back to web_extract API; warns if browser hits captcha.
+# Ingest a WeChat MP (公众号) article URL into the wiki.
 #
-# Usage: bash scripts/ingest-wechat.sh <wechat-mp-url> [output-dir]
-# Optional env: PROXY, PY, WIKI_PATH
+# Pipeline: URL → curl (with iPhone UA + Referer) → HTML → python regex
+#           extract (id="js_content") → markdown → raw/articles/<date>-<slug>.md
 #
-# Output: writes raw/articles/<date>-wechat-<slug>-<publisher>.md to the wiki
+# Usage: bash scripts/ingest-wechat.sh <wechat_mp_url> [slug]
+#
+# Requirements:
+#   - curl (with iPhone User-Agent + Referer: https://mp.weixin.qq.com/)
+#   - python3 (built-in re, no extra deps)
+#   - WIKI_PATH set or default to ~/wiki
+#   - proxy via 127.0.0.1:10808 if WeChat is blocked (set PROXY env var)
+#
+# Why this method works:
+#   - WeChat MP renders the article in HTML with the main content in a div
+#     with id="js_content". The iPhone User-Agent + correct Referer
+#     bypasses the basic anti-bot check.
+#   - The script then strips all HTML tags and entities, leaving clean text.
+#   - For more complex extraction (images, code blocks, etc.), use the
+#     browser_navigate tool which renders the full page.
 
 set -euo pipefail
 
-URL="${1:?Usage: bash scripts/ingest-wechat.sh <wechat-mp-url> [output-dir]}"
-OUT_DIR="${2:-${WIKI_PATH:-$HOME/wiki}/raw/articles}"
-PROXY="${PROXY:-${http_proxy:-}}"
+URL="${1:?Usage: bash scripts/ingest-wechat.sh <wechat_mp_url> [slug]}"
+SLUG="${2:-}"
 WIKI="${WIKI_PATH:-$HOME/wiki}"
-
-mkdir -p "$OUT_DIR"
+PROXY="${PROXY:-http://127.0.0.1:10808}"
 
 if [ -n "$PROXY" ]; then
-  export http_proxy="$PROXY" https_proxy="$PROXY" HTTP_PROXY="$PROXY" HTTPS_PROXY="$PROXY"
+  export http_proxy="$PROXY"
+  export https_proxy="$PROXY"
+  export HTTP_PROXY="$PROXY"
+  export HTTPS_PROXY="$PROXY"
 fi
 
-TMP="/tmp/wechat-$(date +%s)"
-trap "rm -rf $TMP" EXIT
-mkdir -p "$TMP"
+TODAY=$(date +%Y-%m-%d)
+TMP_HTML="/tmp/wx-article-$TODAY.html"
+TMP_TXT="/tmp/wx-content-$TODAY.txt"
 
-echo "=== [1/4] Fetching HTML via curl (mobile UA) ==="
-UA="Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1"
-HTTP_CODE=$(curl -sL --max-time 30 \
-     -A "$UA" \
+echo "=== fetch WeChat article ==="
+echo "URL: $URL"
+curl -sL --max-time 20 \
+     -A "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1" \
      -H "Referer: https://mp.weixin.qq.com/" \
-     -o "$TMP/page.html" \
-     -w "%{http_code}" \
-     "$URL")
-SIZE=$(stat -c %s "$TMP/page.html" 2>/dev/null || echo 0)
-echo "  HTTP $HTTP_CODE  size=$SIZE bytes"
+     "$URL" \
+     -o "$TMP_HTML"
+echo "HTML size: $(wc -c < "$TMP_HTML") bytes"
 
-if [ "$HTTP_CODE" != "200" ] || [ "$SIZE" -lt 10000 ]; then
-  echo "  WARN: HTTP $HTTP_CODE / small response — content may be JS-locked"
+if [ ! -s "$TMP_HTML" ]; then
+  echo "ERROR: Empty response. Check proxy / network."
+  exit 1
 fi
 
 echo ""
-echo "=== [2/4] Extracting <p> tags + metadata ==="
-PARSE_OUT=$("$PY" - "$TMP/page.html" <<'PY'
-import sys, re, html as html_mod
+echo "=== extract content ==="
+python3 - "$TMP_HTML" "$TMP_TXT" <<'PY'
+import sys, re
 from pathlib import Path
 
-p = Path(sys.argv[1])
-content = p.read_text(encoding="utf-8", errors="replace")
-content = re.sub(r'<(script|style|noscript)[^>]*>.*?</\1>', '', content, flags=re.DOTALL|re.IGNORECASE)
+html_path = Path(sys.argv[1])
+out_path = Path(sys.argv[2])
+html = html_path.read_text(encoding="utf-8", errors="replace")
 
-# Title
-title = ""
-for pat in [
-    r'<meta[^>]+property="og:title"[^>]+content="([^"]+)"',
-    r'<meta[^>]+name="twitter:title"[^>]+content="([^"]+)"',
-    r'var msg_title\s*=\s*"([^"]+)"',
-]:
-    m = re.search(pat, content)
-    if m: title = m.group(1); break
+# Try multiple patterns
+patterns = [
+    r'id="js_content"[^>]*>(.*?)</div>\s*<script',
+    r'<div class="rich_media_content[^"]*"[^>]*>(.*?)</div>',
+    r'<div[^>]*data-content="(.*?)"',
+]
+text = None
+for p in patterns:
+    m = re.search(p, html, re.DOTALL)
+    if m:
+        text = m.group(1)
+        break
 
-# Author
-author = ""
-for pat in [r'var author\s*=\s*"([^"]+)"', r'nickname\s*[:=]\s*["\']([^"\']+)["\']']:
-    m = re.search(pat, content)
-    if m: author = m.group(1); break
+if not text:
+    m = re.search(r'<meta name="description" content="([^"]+)"', html)
+    if m:
+        text = m.group(1)
+        print(f"WARNING: Fallback to meta description only ({len(text)} chars)")
+    else:
+        print("ERROR: No content found in any pattern")
+        sys.exit(1)
 
-# Description
-desc = ""
-m = re.search(r'<meta[^>]+name="description"[^>]+content="([^"]+)"', content)
-if m: desc = m.group(1)
+# Strip all HTML tags & entities
+text = re.sub(r'<br\s*/?>', '\n', text)
+text = re.sub(r'</p>', '\n\n', text)
+text = re.sub(r'<[^>]+>', ' ', text)
+text = re.sub(r'&nbsp;', ' ', text)
+text = re.sub(r'&amp;', '&', text)
+text = re.sub(r'&lt;', '<', text)
+text = re.sub(r'&gt;', '>', text)
+text = re.sub(r'&quot;', '"', text)
+text = re.sub(r'&#39;', "'", text)
+text = re.sub(r'\n\s*\n\s*\n+', '\n\n', text)
+text = text.strip()
 
-# Paragraphs
-ps = re.findall(r'<p[^>]*>(.*?)</p>', content, flags=re.DOTALL|re.IGNORECASE)
-cleaned = []
-for p in ps:
-    text = re.sub(r'<[^>]+>', '', p)
-    text = html_mod.unescape(text).strip()
-    if text and len(text) > 3 and not text.startswith('function') and 'var ' not in text[:10]:
-        cleaned.append(text)
+out_path.write_text(text, encoding="utf-8")
+print(f"EXTRACTED: {len(text)} chars → {out_path}")
 
-# Output as TSV-like
-print("TITLE\t" + title)
-print("AUTHOR\t" + author)
-print("DESCRIPTION\t" + desc)
-print("PARAGRAPH_COUNT\t" + str(len(cleaned)))
-print("---PARAGRAPHS---")
-for t in cleaned:
-    print(t)
+# Extract title + author
+title_m = re.search(r'<title>([^<]+)</title>', html)
+if title_m:
+    print(f"TITLE: {title_m.group(1)[:100]}")
+author_m = re.search(r'<meta name="author" content="([^"]+)"', html) or \
+           re.search(r'"nickname":"([^"]+)"', html)
+if author_m:
+    print(f"AUTHOR: {author_m.group(1)}")
 PY
-)
 
-# Parse the output
-TITLE=$(echo "$PARSE_OUT" | grep "^TITLE	" | sed 's/^TITLE	//')
-AUTHOR=$(echo "$PARSE_OUT" | grep "^AUTHOR	" | sed 's/^AUTHOR	//')
-DESC=$(echo "$PARSE_OUT" | grep "^DESCRIPTION	" | sed 's/^DESCRIPTION	//')
-PARA_COUNT=$(echo "$PARSE_OUT" | grep "^PARAGRAPH_COUNT	" | sed 's/^PARAGRAPH_COUNT	//')
+if [ ! -s "$TMP_TXT" ]; then
+  echo "ERROR: No text extracted"
+  exit 1
+fi
 
-echo "  Title: $TITLE"
-echo "  Author: $AUTHOR"
-echo "  Paragraphs extracted: $PARA_COUNT"
+# Generate slug from URL
+if [ -z "$SLUG" ]; then
+  SLUG=$(echo "$URL" | sed 's|.*/s/||;s|?.*||' | head -c 30)
+fi
+
+# Get title for filename
+TITLE=$(python3 -c "
+import re
+with open('$TMP_HTML', encoding='utf-8', errors='replace') as f:
+    html = f.read()
+m = re.search(r'<title>([^<]+)</title>', html)
+print(m.group(1) if m else 'untitled')
+" 2>/dev/null | tr ' ' '-' | tr -cd 'a-zA-Z0-9-' | head -c 40)
+if [ -z "$TITLE" ]; then TITLE="untitled"; fi
+
+OUTFILE="$WIKI/raw/articles/${TODAY}-wechat-${SLUG:0:20}.md"
 
 echo ""
-echo "=== [3/4] Save paragraphs to temp file for processing ==="
-echo "$PARSE_OUT" | sed -n '/^---PARAGRAPHS---$/,$ p' | tail -n +2 > "$TMP/paragraphs.txt"
-wc -l "$TMP/paragraphs.txt"
+echo "=== write raw file ==="
+echo "Output: $OUTFILE"
+mkdir -p "$(dirname "$OUTFILE")"
+
+cat > "$OUTFILE" <<EOF
+---
+source_url: $URL
+title: "$TITLE"
+ingested: $TODAY
+wechat_mp_article: true
+fetched_via: ingest-wechat.sh (curl + python regex)
+fetch_proxy: ${PROXY:-none}
+---
+
+# $(cat "$TMP_HTML" 2>/dev/null | python3 -c "import sys, re; m=re.search(r'<title>([^<]+)</title>', sys.stdin.read()); print(m.group(1) if m else 'untitled')" 2>/dev/null)
+
+\`\`\`
+$(cat "$TMP_TXT")
+\`\`\`
+
+## Next steps
+1. Open the wiki in Obsidian: \`~/wiki/\`
+2. Run \`/lint\` to find orphan / broken wikilinks
+3. Use Hermes \`llm-wiki\` skill to extract entities, concepts, and cross-links
+4. Update \`index.md\` and \`log.md\`
+EOF
 
 echo ""
-echo "=== [4/4] Write raw file to $OUT_DIR ==="
-TODAY=$(date +%Y-%m-%d)
-SLUG=$(echo "$TITLE" | head -c 30 | tr -d '/\\:*?"<>|' | tr ' ' '-' | tr '[:upper:]' '[:lower:]')
-[ -z "$SLUG" ] && SLUG="untitled"
-RAW_FILE="$OUT_DIR/$TODAY-wechat-${SLUG}.md"
-
-# Build frontmatter + body
-{
-  echo "---"
-  echo "source_url: $URL"
-  echo "source_type: wechat-mp"
-  echo "title: \"$TITLE\""
-  echo "author: $AUTHOR"
-  echo "ingested: $TODAY"
-  echo "fetch_method: direct-curl + HTML <p> parse (WeChat CSS hides content via visibility: hidden)"
-  echo "paragraphs_extracted: $PARA_COUNT"
-  echo "language: zh-Hans"
-  echo "---"
-  echo ""
-  echo "# $TITLE"
-  echo ""
-  echo "> **Author**: $AUTHOR"
-  echo ""
-  echo "## Source"
-  echo "- **URL**: $URL"
-  echo ""
-  echo "## Article text"
-  echo ""
-  echo '```'
-  cat "$TMP/paragraphs.txt"
-  echo '```'
-  echo ""
-  echo "## Description (from meta tag)"
-  echo ""
-  echo "$DESC"
-  echo ""
-  echo "## Next steps"
-  echo "1. Ask your AI agent to ingest: extract entities, concepts, cross-links"
-  echo "2. Or use Hermes llm-wiki skill for automatic extraction"
-} > "$RAW_FILE"
-
-echo "  Wrote: $RAW_FILE"
-echo "  Size: $(wc -c < "$RAW_FILE") bytes"
+echo "=== done ==="
+echo "✓ Saved to $OUTFILE"
+echo "  (article text is preserved as a code block — run /lint to validate)"
 echo ""
-echo "=== Done ==="
-echo "Next: review $RAW_FILE, then ask the agent to extract entities/concepts."
+echo "Recommended next: Hermes llm-wiki skill will extract entities/concepts from this raw."

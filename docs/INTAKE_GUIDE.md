@@ -22,6 +22,46 @@ yt-dlp --write-auto-sub --sub-langs "en.*,zh-Hant.*,zh-Hans.*" \
 # Then paste /tmp/video.en.srt to your AI agent for ingestion
 ```
 
+## 🌐 WeChat MP (公众号) article
+
+**You**: paste any `https://mp.weixin.qq.com/s/...` URL.
+**The pipeline will**:
+1. Resolve short URL via curl with iPhone UA + Referer
+2. Extract main content from `id="js_content"` div
+3. Strip HTML tags, preserve plain text
+4. Save to `raw/articles/<date>-wechat-<slug>.md` (immutable source)
+5. Identify entities + concepts (公众号 author, mentioned people/companies/tools)
+6. Update or create pages, cross-link
+
+```bash
+# Manual fast-path (also shipped as scripts/ingest-wechat.sh)
+PROXY=http://127.0.0.1:10808 \
+  curl -sL --max-time 20 \
+       -A "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15" \
+       -H "Referer: https://mp.weixin.qq.com/" \
+       "<WECHAT_URL>" -o /tmp/wx.html
+
+# Then extract content from id="js_content"
+python3 -c "
+import re
+html = open('/tmp/wx.html', encoding='utf-8').read()
+m = re.search(r'id=\"js_content\"[^>]*>(.*?)</div>\s*<script', html, re.DOTALL)
+if m:
+    text = re.sub(r'<[^>]+>', ' ', m.group(1))
+    text = re.sub(r'&nbsp;', ' ', text)
+    print(text.strip())
+"
+```
+
+**Why this works**: WeChat MP renders articles in HTML with the main content in `<div id="js_content">`. The iPhone User-Agent + correct Referer bypasses the basic anti-bot check.
+
+**When it fails**:
+- Empty response → check proxy (`PROXY=http://127.0.0.1:10808` env var)
+- Anti-bot blocks → use `browser_navigate` tool to render the full page
+- Complex layout (images, code blocks) → browser is more reliable but slower
+
+**Reusable script**: `scripts/ingest-wechat.sh <url> [slug]`
+
 ## 📄 Web article (generic)
 
 **You**: paste the URL.
