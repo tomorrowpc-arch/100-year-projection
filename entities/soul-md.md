@@ -66,5 +66,4 @@ Should be **concrete rules for specific situations**, not abstract values.
 - [[hermes-personalisation]] — the broader philosophy
 - [[agent-frameworks-landscape]] — where Hermes sits
 - [[LLM Wiki]] — long-term memory complement
-- [[OpenClaw]] — wiki owner's AI agent product
-- [[../raw/articles/2026-06-15-wechat-so-ul-md-prompt]] — source article
+- Source: the WeChat article that introduced the SOUL.md pattern (2026-06)

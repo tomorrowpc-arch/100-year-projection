@@ -65,6 +65,7 @@ Set up on 2026-06-13 with:
 - **教訓**：`updated:` 欄只喺**真正複核過內容**之後先改；STALE 唔刪，加 deprecation 註記指向新位置
 
 ## Related
+- [[100-year-projection]] — an open-source implementation of this pattern
 - [[Andrej Karpathy]] — the originator
 - [[llm-as-zip-file]] — the metaphor that justifies this approach
 - [[cross-model-verification]] — alternative to raw-sources

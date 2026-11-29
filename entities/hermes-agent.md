@@ -47,6 +47,9 @@ different places, so neither is lost when one is rewritten.
 - **Memory**: persistent memory across sessions, injected as `MEMORY` and `USER PROFILE` blocks at session start
 - **Web dashboard**: full admin panel
 
+## Related
+- [[knowledge-driven-content-pipeline]] — a content pipeline built on an agent + KB loop
+
 ## Model providers
 
 Hermes is provider-agnostic: any OpenAI-compatible API can serve as the inference

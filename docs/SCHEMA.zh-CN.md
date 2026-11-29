@@ -21,11 +21,11 @@
 | 个人成长 | `self-growth` | `learning`, `philosophy`, `psychology`, `habits`, `productivity` | 自我成长、学习方法、心法、习惯系统 |
 | 健康 | `health` | `fitness`, `nutrition`, `sleep`, `mental-health`, `medical` | 健身、饮食、睡眠、心理健康、病历 |
 | 财务 | `finance` | `investing`, `tax`, `real-estate`, `insurance`, `crypto` | 投资、税务、买房、保险、加密货币 |
-| 职业与事业 | `career` | `ai-services`, `marketing`, `mgmt`, `legal`, `sales` | 事业、业务、客户、报价、营销 |
+| 职业与事业 | `career` | `ai-services`, `sales`, `mgmt`, `legal`, `marketing`, `brand`, `company`, `product`, `product-strategy`, `content-creator`, `content-source`, `geo`, `seo`, `acquired` | 事业、业务、客户、报价、营销 |
 | 人际关系 | `relationships` | `family`, `friends`, `networking`, `romance` | 家人、朋友、人脉、感情 |
 | 爱好 | `hobbies` | `travel`, `food`, `music`, `photography`, `gaming`, `reading` | 旅行、饮食、音乐、摄影、游戏、阅读 |
-| 科技与 AI | `tech` | `ai`, `software`, `hardware`, `automation`, `security`, `web` | AI、科技、软件、硬件、自动化、安全 |
-| 人生事件 | `life-events` | `milestones`, `travel-log`, `decisions`, `memories` | 重要时刻、旅行记录、重大决定、回忆 |
+| 科技与 AI | `tech` | `ai`, `software`, `hardware`, `automation`, `security`, `web`, `agent`, `ai-agent`, `llm`, `framework`, `architecture`, `configuration`, `prompt-engineering`, `verification`, `knowledge-representation`, `workflow`, `personal-assistant`, `personalisation`, `ux`, `open-source`, `comparison`, `landscape`, `hermes`, `hermes-skill`, `soul`, `knowledge-base`, `chinese`, `china`, `openai`, `tesla`, `person`, `founder`, `ai-researcher`, `karpathy`, `book`, `education` | AI、科技、软件、硬件、自动化、安全 |
+| 人生事件 | `life-events` | `milestones`, `travel-log`, `decisions`, `memories`, `decision-making` | 重要时刻、旅行记录、重大决定、回忆 |
 | 元 | `meta` | `quote`, `idea`, `prediction`, `observation`, `question`, `todo` | 想法、quote、预测、观察、待回答问题、待办 |
 
 **规则**：页面上的每个标签都必须出现在此分类法中。需要新标签时，先在此添加，然后使用。

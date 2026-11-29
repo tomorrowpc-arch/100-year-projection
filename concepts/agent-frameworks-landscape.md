@@ -68,16 +68,14 @@ The Hello-Agents book **explicitly focuses on AI Native Agents** (not flow-drive
 | Just want to chat better with AI | Tier 4 |
 
 ## Wiki owner's stance
-- [[OpenClaw]] is in Tier 3 — local-first, persistent, knows the user's workflow
-- This wiki ([[LLM Wiki]]) is the long-term memory complement to OpenClaw's agent loop
+- Local-first persistent agents are in Tier 3 — they run on the user's own machine and know their workflow
+- This wiki ([[LLM Wiki]]) is the long-term memory complement to a persistent agent's loop
 - Cross-link: see [[hermes-personalisation]] for the SOUL.md pattern
 
 ## 2026-11-27 複核：Hermes 已經係 multi-agent runtime
 書裡嘅分類仍然係最好嘅框架，但要加一句現況：**Hermes 唔再係 Tier 3 嘅單一 agent，而係一個 multi-agent runtime** — 每個 profile 有獨立 SOUL.md / Skills / memory / cron / Feishu bot，同 profile 之間靠共享知識層（wiki）協作。呢個「一個框架 × 多個身份」嘅架構係書裡冇講嘅延伸。詳見 [[hermes-agent]]。
 
 ## Related
-- [[hello-agents]] — the reference textbook
-- [[OpenClaw]] — wiki owner's product
 - [[hermes-personalisation]] — how to make any agent feel personal
 - [[hermes-agent]] — Hermes 本身（multi-profile runtime）
 - [[andrej-karpathy]] — nanochat / autoresearch（Tier 3.5 嘅源頭）

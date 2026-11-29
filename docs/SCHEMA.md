@@ -21,11 +21,11 @@ This wiki is a **personal lifetime knowledge base** covering 9 life domains. Eve
 | Personal Growth | `self-growth` | `learning`, `philosophy`, `psychology`, `habits`, `productivity` | 自我成長、學習方法、心法、習慣系統 |
 | Health | `health` | `fitness`, `nutrition`, `sleep`, `mental-health`, `medical` | 健身、飲食、睡眠、心理健康、病歷 |
 | Finance | `finance` | `investing`, `tax`, `real-estate`, `insurance`, `crypto` | 投資、稅務、買樓、保險、加密貨幣 |
-| Career & Business | `career` | `ai-services`, `marketing`, `mgmt`, `legal`, `sales` | 事業、業務、客戶、報價、行銷 |
+| Career & Business | `career` | `ai-services`, `sales`, `mgmt`, `legal`, `marketing`, `brand`, `company`, `product`, `product-strategy`, `content-creator`, `content-source`, `geo`, `seo`, `acquired` | 事業、業務、客戶、報價、行銷 |
 | Relationships | `relationships` | `family`, `friends`, `networking`, `romance` | 家人、朋友、人脈、感情 |
 | Hobbies | `hobbies` | `travel`, `food`, `music`, `photography`, `gaming`, `reading` | 旅行、飲食、音樂、攝影、遊戲、閱讀 |
-| Tech & AI | `tech` | `ai`, `software`, `hardware`, `automation`, `security`, `web` | AI、科技、軟件、硬件、自動化、安全 |
-| Life Events | `life-events` | `milestones`, `travel-log`, `decisions`, `memories` | 重要時刻、旅行記錄、重大決定、回憶 |
+| Tech & AI | `tech` | `ai`, `software`, `hardware`, `automation`, `security`, `web`, `agent`, `ai-agent`, `llm`, `framework`, `architecture`, `configuration`, `prompt-engineering`, `verification`, `knowledge-representation`, `workflow`, `personal-assistant`, `personalisation`, `ux`, `open-source`, `comparison`, `landscape`, `hermes`, `hermes-skill`, `soul`, `knowledge-base`, `chinese`, `china`, `openai`, `tesla`, `person`, `founder`, `ai-researcher`, `karpathy`, `book`, `education` | AI、科技、軟件、硬件、自動化、安全 |
+| Life Events | `life-events` | `milestones`, `travel-log`, `decisions`, `memories`, `decision-making` | 重要時刻、旅行記錄、重大決定、回憶 |
 | Meta | `meta` | `quote`, `idea`, `prediction`, `observation`, `question`, `todo` | 想法、quote、預測、觀察、待回答問題、待辦 |
 
 **Rule**: every tag on a page must appear in this taxonomy. If a new tag is needed, add it here FIRST, then use it.

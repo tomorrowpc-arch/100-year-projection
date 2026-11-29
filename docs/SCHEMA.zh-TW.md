@@ -21,11 +21,11 @@
 | 個人成長 | `self-growth` | `learning`, `philosophy`, `psychology`, `habits`, `productivity` | 自我成長、學習方法、心法、習慣系統 |
 | 健康 | `health` | `fitness`, `nutrition`, `sleep`, `mental-health`, `medical` | 健身、飲食、睡眠、心理健康、病歷 |
 | 財務 | `finance` | `investing`, `tax`, `real-estate`, `insurance`, `crypto` | 投資、稅務、買房、保險、加密貨幣 |
-| 職業與事業 | `career` | `ai-services`, `marketing`, `mgmt`, `legal`, `sales` | 事業、業務、客戶、報價、行銷 |
+| 職業與事業 | `career` | `ai-services`, `sales`, `mgmt`, `legal`, `marketing`, `brand`, `company`, `product`, `product-strategy`, `content-creator`, `content-source`, `geo`, `seo`, `acquired` | 事業、業務、客戶、報價、行銷 |
 | 人際關係 | `relationships` | `family`, `friends`, `networking`, `romance` | 家人、朋友、人脈、感情 |
 | 嗜好 | `hobbies` | `travel`, `food`, `music`, `photography`, `gaming`, `reading` | 旅行、飲食、音樂、攝影、遊戲、閱讀 |
-| 科技與 AI | `tech` | `ai`, `software`, `hardware`, `automation`, `security`, `web` | AI、科技、軟體、硬體、自動化、安全 |
-| 人生事件 | `life-events` | `milestones`, `travel-log`, `decisions`, `memories` | 重要時刻、旅行記錄、重大決定、回憶 |
+| 科技與 AI | `tech` | `ai`, `software`, `hardware`, `automation`, `security`, `web`, `agent`, `ai-agent`, `llm`, `framework`, `architecture`, `configuration`, `prompt-engineering`, `verification`, `knowledge-representation`, `workflow`, `personal-assistant`, `personalisation`, `ux`, `open-source`, `comparison`, `landscape`, `hermes`, `hermes-skill`, `soul`, `knowledge-base`, `chinese`, `china`, `openai`, `tesla`, `person`, `founder`, `ai-researcher`, `karpathy`, `book`, `education` | AI、科技、軟體、硬體、自動化、安全 |
+| 人生事件 | `life-events` | `milestones`, `travel-log`, `decisions`, `memories`, `decision-making` | 重要時刻、旅行記錄、重大決定、回憶 |
 | 元 | `meta` | `quote`, `idea`, `prediction`, `observation`, `question`, `todo` | 想法、quote、預測、觀察、待回答問題、待辦 |
 
 **規則**：頁面上的每個標籤都必須出現在此分類體系中。需要新標籤時，先在此新增，然後使用。
