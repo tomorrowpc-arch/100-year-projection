@@ -17,16 +17,16 @@
 ## 9 領域分類體系
 
 | 領域 | 主標籤 | 子標籤 | 內容 |
-|---|---|---|---|
-| 個人成長 | `self-growth` | learning, philosophy, psychology, habits, productivity | 自我成長、學習方法、心法、習慣系統 |
-| 健康 | `health` | fitness, nutrition, sleep, mental-health, medical | 健身、飲食、睡眠、心理健康、病歷 |
-| 財務 | `finance` | investing, tax, real-estate, insurance, crypto | 投資、稅務、買房、保險、加密貨幣 |
-| 職業與事業 | `career` | ai-services, marketing, mgmt, legal, sales | 事業、業務、客戶、報價、行銷 |
-| 人際關係 | `relationships` | family, friends, networking, romance | 家人、朋友、人脈、感情 |
-| 嗜好 | `hobbies` | travel, food, music, photography, gaming, reading | 旅行、飲食、音樂、攝影、遊戲、閱讀 |
-| 科技與 AI | `tech` | ai, software, hardware, automation, security, web | AI、科技、軟體、硬體、自動化、安全 |
-| 人生事件 | `life-events` | milestones, travel-log, decisions, memories | 重要時刻、旅行記錄、重大決定、回憶 |
-| 元 | `meta` | quote, idea, prediction, observation, question, todo | 想法、quote、預測、觀察、待回答問題、待辦 |
+|---|---| `---` |---|
+| 個人成長 | `self-growth` | `learning`, `philosophy`, `psychology`, `habits`, `productivity` | 自我成長、學習方法、心法、習慣系統 |
+| 健康 | `health` | `fitness`, `nutrition`, `sleep`, `mental-health`, `medical` | 健身、飲食、睡眠、心理健康、病歷 |
+| 財務 | `finance` | `investing`, `tax`, `real-estate`, `insurance`, `crypto` | 投資、稅務、買房、保險、加密貨幣 |
+| 職業與事業 | `career` | `ai-services`, `marketing`, `mgmt`, `legal`, `sales` | 事業、業務、客戶、報價、行銷 |
+| 人際關係 | `relationships` | `family`, `friends`, `networking`, `romance` | 家人、朋友、人脈、感情 |
+| 嗜好 | `hobbies` | `travel`, `food`, `music`, `photography`, `gaming`, `reading` | 旅行、飲食、音樂、攝影、遊戲、閱讀 |
+| 科技與 AI | `tech` | `ai`, `software`, `hardware`, `automation`, `security`, `web` | AI、科技、軟體、硬體、自動化、安全 |
+| 人生事件 | `life-events` | `milestones`, `travel-log`, `decisions`, `memories` | 重要時刻、旅行記錄、重大決定、回憶 |
+| 元 | `meta` | `quote`, `idea`, `prediction`, `observation`, `question`, `todo` | 想法、quote、預測、觀察、待回答問題、待辦 |
 
 **規則**：頁面上的每個標籤都必須出現在此分類體系中。需要新標籤時，先在此新增，然後使用。
 
@@ -73,8 +73,8 @@ contradictions: [other-page-slug]
 
 ## 類型定義
 
-| 類型 | 用途 | 範例 |
-|---|---|---|
+| 類型 | 用途 | `範例` |
+|---|---| `---` |
 | **entity** | 人物、組織、產品、地點 | `entities/person.md` |
 | **concept** | 思想、技術、方法 | `concepts/idea.md` |
 | **comparison** | 對比分析 | `comparisons/x-vs-y.md` |
@@ -104,18 +104,18 @@ contradictions: [other-page-slug]
 
 ## Lint 規則（每週執行）
 
-| 檢查 | 嚴重度 | 動作 |
-|---|---|---|
-| 孤立頁面（無入站連結） | 中 | 建議新增 2+ wikilink |
-| 失效 wikilink | 高 | 建立頁面或刪除連結 |
-| 缺失前置元資料 | 高 | 加入必填欄位 |
-| 標籤不在分類體系中 | 高 | 加入 SCHEMA.md 或替換 |
-| 內容陳舊（>180 天未更新） | 低 | 審查、更新或歸檔 |
-| `contested: true` 頁面 | 審查 | 人工審查佇列 |
-| `importance: high` 計數 | 元 | 應 < 總頁面的 20% |
-| 頁面 > 200 行 | 中 | 拆分為子主題 |
-| 來源漂移（raw/ SHA 不一致） | 低 | 重新擷取來源 |
-| Log.md > 500 條 | 元 | 輪換為 `log-YYYY.md` |
+| 檢查 | 嚴重度 | `動作` |
+|---|---| `---` |
+| 孤立頁面（無入站連結） | 中 | `建議新增 2+ wikilink` |
+| 失效 wikilink | 高 | `建立頁面或刪除連結` |
+| 缺失前置元資料 | 高 | `加入必填欄位` |
+| 標籤不在分類體系中 | 高 | `加入 SCHEMA.md 或替換` |
+| 內容陳舊（>180 天未更新） | 低 | `審查、更新或歸檔` |
+| `contested: true` 頁面 | 審查 | `人工審查佇列` |
+| `importance: high` 計數 | 元 | `應 < 總頁面的 20%` |
+| 頁面 > 200 行 | 中 | `拆分為子主題` |
+| 來源漂移（raw/ SHA 不一致） | 低 | `重新擷取來源` |
+| Log.md > 500 條 | 元 | `輪換為 `log-YYYY.md`` |
 
 ## 長期規則（50+ 年）
 

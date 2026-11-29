@@ -17,16 +17,16 @@ This wiki is a **personal lifetime knowledge base** covering 9 life domains. Eve
 ## The 9-Domain Taxonomy
 
 | Domain | Primary Tag | Sub-tags | What goes here |
-|---|---|---|---|
-| Personal Growth | `self-growth` | learning, philosophy, psychology, habits, productivity | 自我成長、學習方法、心法、習慣系統 |
-| Health | `health` | fitness, nutrition, sleep, mental-health, medical | 健身、飲食、睡眠、心理健康、病歷 |
-| Finance | `finance` | investing, tax, real-estate, insurance, crypto | 投資、稅務、買樓、保險、加密貨幣 |
-| Career & Business | `career` | ai-services, marketing, mgmt, legal, sales | 事業、業務、客戶、報價、行銷 |
-| Relationships | `relationships` | family, friends, networking, romance | 家人、朋友、人脈、感情 |
-| Hobbies | `hobbies` | travel, food, music, photography, gaming, reading | 旅行、飲食、音樂、攝影、遊戲、閱讀 |
-| Tech & AI | `tech` | ai, software, hardware, automation, security, web | AI、科技、軟件、硬件、自動化、安全 |
-| Life Events | `life-events` | milestones, travel-log, decisions, memories | 重要時刻、旅行記錄、重大決定、回憶 |
-| Meta | `meta` | quote, idea, prediction, observation, question, todo | 想法、quote、預測、觀察、待回答問題、待辦 |
+|---|---| `---` |---|
+| Personal Growth | `self-growth` | `learning`, `philosophy`, `psychology`, `habits`, `productivity` | 自我成長、學習方法、心法、習慣系統 |
+| Health | `health` | `fitness`, `nutrition`, `sleep`, `mental-health`, `medical` | 健身、飲食、睡眠、心理健康、病歷 |
+| Finance | `finance` | `investing`, `tax`, `real-estate`, `insurance`, `crypto` | 投資、稅務、買樓、保險、加密貨幣 |
+| Career & Business | `career` | `ai-services`, `marketing`, `mgmt`, `legal`, `sales` | 事業、業務、客戶、報價、行銷 |
+| Relationships | `relationships` | `family`, `friends`, `networking`, `romance` | 家人、朋友、人脈、感情 |
+| Hobbies | `hobbies` | `travel`, `food`, `music`, `photography`, `gaming`, `reading` | 旅行、飲食、音樂、攝影、遊戲、閱讀 |
+| Tech & AI | `tech` | `ai`, `software`, `hardware`, `automation`, `security`, `web` | AI、科技、軟件、硬件、自動化、安全 |
+| Life Events | `life-events` | `milestones`, `travel-log`, `decisions`, `memories` | 重要時刻、旅行記錄、重大決定、回憶 |
+| Meta | `meta` | `quote`, `idea`, `prediction`, `observation`, `question`, `todo` | 想法、quote、預測、觀察、待回答問題、待辦 |
 
 **Rule**: every tag on a page must appear in this taxonomy. If a new tag is needed, add it here FIRST, then use it.
 
@@ -74,8 +74,8 @@ contradictions: [other-page-slug]
 
 ## Type Definitions
 
-| Type | Purpose | Example |
-|---|---|---|
+| Type | Purpose | `Example` |
+|---|---| `---` |
 | **entity** | People, orgs, products, places | `entities/person.md` |
 | **concept** | Ideas, techniques, methods | `concepts/idea.md` |
 | **comparison** | Side-by-side analyses | `comparisons/x-vs-y.md` |
@@ -105,18 +105,18 @@ When new information contradicts existing content:
 
 ## Lint Rules (run weekly)
 
-| Check | Severity | Action |
-|---|---|---|
-| Orphan pages (no inbound links) | medium | Suggest 2+ wikilinks to add |
-| Broken wikilinks | high | Either create the page or remove the link |
-| Missing frontmatter | high | Add required fields |
-| Tags not in taxonomy | high | Add to SCHEMA.md or replace |
-| Stale content (>180 days no update) | low | Review and update or archive |
-| `contested: true` pages | review | Human review queue |
-| `importance: high` count | meta | Should be <20% of total pages |
-| Page size > 200 lines | medium | Split into sub-topic |
-| Source drift (raw/ SHA mismatch) | low | Re-ingest the source |
-| Log.md > 500 entries | meta | Rotate to `log-YYYY.md` |
+| Check | Severity | `Action` |
+|---|---| `---` |
+| Orphan pages (no inbound links) | medium | `Suggest 2+ wikilinks to add` |
+| Broken wikilinks | high | `Either create the page or remove the link` |
+| Missing frontmatter | high | `Add required fields` |
+| Tags not in taxonomy | high | `Add to SCHEMA.md or replace` |
+| Stale content (>180 days no update) | low | `Review and update or archive` |
+| `contested: true` pages | review | `Human review queue` |
+| `importance: high` count | meta | `Should be <20% of total pages` |
+| Page size > 200 lines | medium | `Split into sub-topic` |
+| Source drift (raw/ SHA mismatch) | low | `Re-ingest the source` |
+| Log.md > 500 entries | meta | `Rotate to `log-YYYY.md`` |
 
 ## Longevity Rules (50+ year scale)
 

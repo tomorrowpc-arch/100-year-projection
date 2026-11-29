@@ -14,7 +14,12 @@
 <!-- Example: - [OpenClaw](entities/openclaw.md) — flagship AI agent product -->
 
 ### Tech / AI
-<!-- Example: - [GEO — Generative Engine Optimization](concepts/geo.md) -->
+- [Andrej Karpathy](entities/andrej-karpathy.md) — AI researcher, ex-Tesla Director of AI, ex-OpenAI; nanochat / autoresearch
+- [LLM Wiki (Self-Growing Knowledge Base)](entities/llm-wiki.md) — Karpathy's 2025 pattern for a self-maintaining, interlinked knowledge base — the pattern this project implements
+- [Hermes Agent](entities/hermes-agent.md) — the open-source AI agent framework that can operate a wiki like this one
+- [SOUL.md](entities/soul-md.md) — per-agent configuration defining how an assistant collaborates with its human
+- [100-Year Projection](entities/100-year-projection.md) — this project: an open-source knowledge infrastructure framework
+
 
 ### Health
 <!-- Example: - [Sleep Tracking Apps](concepts/sleep-tracking.md) -->

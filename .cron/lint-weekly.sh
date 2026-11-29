@@ -100,8 +100,12 @@ for stem, path in pages.items():
         issues["too_long"].append((stem, content.count("\n")))
 
 # 6. Tag audit
+# The schema lives at the wiki root in a personal instance, but at docs/SCHEMA.md
+# in the framework repo (where the root is reserved for the framework's own files).
 schema_tags = set()
 schema_path = WIKI / "SCHEMA.md"
+if not schema_path.exists():
+    schema_path = WIKI / "docs" / "SCHEMA.md"
 if schema_path.exists():
     schema_content = schema_path.read_text(encoding="utf-8", errors="replace")
     for m in re.finditer(r"`([a-z][a-z\-/]*)`", schema_content):

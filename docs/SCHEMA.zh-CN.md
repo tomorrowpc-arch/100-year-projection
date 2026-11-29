@@ -17,16 +17,16 @@
 ## 9 领域分类法
 
 | 领域 | 主标签 | 子标签 | 内容 |
-|---|---|---|---|
-| 个人成长 | `self-growth` | learning, philosophy, psychology, habits, productivity | 自我成长、学习方法、心法、习惯系统 |
-| 健康 | `health` | fitness, nutrition, sleep, mental-health, medical | 健身、饮食、睡眠、心理健康、病历 |
-| 财务 | `finance` | investing, tax, real-estate, insurance, crypto | 投资、税务、买房、保险、加密货币 |
-| 职业与事业 | `career` | ai-services, marketing, mgmt, legal, sales | 事业、业务、客户、报价、营销 |
-| 人际关系 | `relationships` | family, friends, networking, romance | 家人、朋友、人脉、感情 |
-| 爱好 | `hobbies` | travel, food, music, photography, gaming, reading | 旅行、饮食、音乐、摄影、游戏、阅读 |
-| 科技与 AI | `tech` | ai, software, hardware, automation, security, web | AI、科技、软件、硬件、自动化、安全 |
-| 人生事件 | `life-events` | milestones, travel-log, decisions, memories | 重要时刻、旅行记录、重大决定、回忆 |
-| 元 | `meta` | quote, idea, prediction, observation, question, todo | 想法、quote、预测、观察、待回答问题、待办 |
+|---|---| `---` |---|
+| 个人成长 | `self-growth` | `learning`, `philosophy`, `psychology`, `habits`, `productivity` | 自我成长、学习方法、心法、习惯系统 |
+| 健康 | `health` | `fitness`, `nutrition`, `sleep`, `mental-health`, `medical` | 健身、饮食、睡眠、心理健康、病历 |
+| 财务 | `finance` | `investing`, `tax`, `real-estate`, `insurance`, `crypto` | 投资、税务、买房、保险、加密货币 |
+| 职业与事业 | `career` | `ai-services`, `marketing`, `mgmt`, `legal`, `sales` | 事业、业务、客户、报价、营销 |
+| 人际关系 | `relationships` | `family`, `friends`, `networking`, `romance` | 家人、朋友、人脉、感情 |
+| 爱好 | `hobbies` | `travel`, `food`, `music`, `photography`, `gaming`, `reading` | 旅行、饮食、音乐、摄影、游戏、阅读 |
+| 科技与 AI | `tech` | `ai`, `software`, `hardware`, `automation`, `security`, `web` | AI、科技、软件、硬件、自动化、安全 |
+| 人生事件 | `life-events` | `milestones`, `travel-log`, `decisions`, `memories` | 重要时刻、旅行记录、重大决定、回忆 |
+| 元 | `meta` | `quote`, `idea`, `prediction`, `observation`, `question`, `todo` | 想法、quote、预测、观察、待回答问题、待办 |
 
 **规则**：页面上的每个标签都必须出现在此分类法中。需要新标签时，先在此添加，然后使用。
 
@@ -73,8 +73,8 @@ contradictions: [other-page-slug]
 
 ## 类型定义
 
-| 类型 | 用途 | 示例 |
-|---|---|---|
+| 类型 | 用途 | `示例` |
+|---|---| `---` |
 | **entity** | 人物、组织、产品、地点 | `entities/person.md` |
 | **concept** | 思想、技术、方法 | `concepts/idea.md` |
 | **comparison** | 对比分析 | `comparisons/x-vs-y.md` |
@@ -104,18 +104,18 @@ contradictions: [other-page-slug]
 
 ## Lint 规则（每周运行）
 
-| 检查 | 严重度 | 动作 |
-|---|---|---|
-| 孤立页面（无入站链接） | 中 | 建议添加 2+ wikilink |
-| 失效 wikilink | 高 | 创建页面或删除链接 |
-| 缺失前置元数据 | 高 | 添加必填字段 |
-| 标签不在分类法中 | 高 | 加入 SCHEMA.md 或替换 |
-| 内容陈旧（>180 天未更新） | 低 | 审查、更新或归档 |
-| `contested: true` 页面 | 审查 | 人工审查队列 |
-| `importance: high` 计数 | 元 | 应 < 总页面的 20% |
-| 页面 > 200 行 | 中 | 拆分为子主题 |
-| 来源漂移（raw/ SHA 不匹配） | 低 | 重新摄取来源 |
-| Log.md > 500 条 | 元 | 轮换为 `log-YYYY.md` |
+| 检查 | 严重度 | `动作` |
+|---|---| `---` |
+| 孤立页面（无入站链接） | 中 | `建议添加 2+ wikilink` |
+| 失效 wikilink | 高 | `创建页面或删除链接` |
+| 缺失前置元数据 | 高 | `添加必填字段` |
+| 标签不在分类法中 | 高 | `加入 SCHEMA.md 或替换` |
+| 内容陈旧（>180 天未更新） | 低 | `审查、更新或归档` |
+| `contested: true` 页面 | 审查 | `人工审查队列` |
+| `importance: high` 计数 | 元 | `应 < 总页面的 20%` |
+| 页面 > 200 行 | 中 | `拆分为子主题` |
+| 来源漂移（raw/ SHA 不匹配） | 低 | `重新摄取来源` |
+| Log.md > 500 条 | 元 | `轮换为 `log-YYYY.md`` |
 
 ## 长期规则（50+ 年）
 
