@@ -1,0 +1,46 @@
+name: Lint
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run wiki lint
+        env:
+          # lint-weekly.sh reads WIKI_PATH for the wiki root, and writes its
+          # report to $HOME/.hermes/logs/wiki-lint.log
+          WIKI_PATH: ${{ github.workspace }}
+          HOME: ${{ github.workspace }}/.ci-home
+        run: bash .cron/lint-weekly.sh
+
+      - name: Collect report
+        if: always()
+        run: |
+          mkdir -p lint-report
+          cp -f "$HOME/.hermes/logs/wiki-lint.log" lint-report/wiki-lint.txt 2>/dev/null || true
+          {
+            echo "### Pages and issues"
+            cat lint-report/wiki-lint.txt 2>/dev/null || echo "(no log produced)"
+          } > lint-report/summary.md
+
+      - name: Upload lint report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wiki-lint-report
+          path: lint-report/
+          if-no-files-found: ignore
