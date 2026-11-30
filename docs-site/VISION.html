@@ -1,0 +1,97 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VISION.md — 100-Year Projection</title>
+<link rel="stylesheet" href="style.css"></head><body><div class="wrap">
+<h1>VISION.md</h1>
+<p class="meta"><a href="index.html">← 返回索引</a> · source: VISION.md</p>
+<h1>VISION.md — the 100-year roadmap</h1>
+</p>
+<blockquote><em>We are not building this for next quarter. We are building this for the next century.</em></blockquote>
+</p>
+<h2>North star</h2>
+</p>
+<p><strong>In 2126, a human opens this repository, runs <code>cat SCHEMA.md</code>, and understands how to use it — without any documentation other than what is in the repo.</strong></p>
+<p>That is the bar. Everything else is in service of it.</p>
+<h2>The five horizons</h2>
+</p>
+<h3>🌱 Horizon 1 — Seeds (2026 — 2030)</h3>
+</p>
+<p><strong>Goal</strong>: prove the framework. Reach 1,000 pages across 100+ users.</p>
+<li>[x] 2026: framework, schema, ingest pipeline, Obsidian viewer</li>
+<li>[ ] 2027: semantic search via local LLM, first 10 user case studies</li>
+<li>[ ] 2028: mobile viewer, multi-language support (中文, 日本語, Español)</li>
+<li>[ ] 2029: format migration v1 (verify all 2026 files still readable)</li>
+<li>[ ] 2030: 1,000 pages, 100+ users, 1,000+ commits</li>
+</p>
+<p><strong>Success metric</strong>: 100 humans in 2030 can each answer &quot;where did I first learn X?&quot; with a single <code>grep -r</code> command against their personal fork.</p>
+<h3>🌿 Horizon 2 — Growth (2030 — 2040)</h3>
+</p>
+<p><strong>Goal</strong>: prove the longevity. Reach 10,000 pages. Survive 1 &quot;platform death&quot; event.</p>
+<li>[ ] 2031: AI agents contribute independently, with human audit</li>
+<li>[ ] 2032: &quot;decade-in-review&quot; auto-generated from log.md entries</li>
+<li>[ ] 2033: integration with personal LLM agents (Hermes, Open Interpreter, etc.)</li>
+<li>[ ] 2034: first 100,000 total commits across all forks</li>
+<li>[ ] 2035: <strong>the first platform dies</strong> — Notion, Evernote, or Roam is acquired and shut down. We document the migration stories.</li>
+<li>[ ] 2036 — 2040: 10,000 pages per active user, 1,000+ active users</li>
+</p>
+<p><strong>Success metric</strong>: when a major note-taking platform dies in this decade, our users barely notice. They already have a backup of 5 years.</p>
+<h3>🌳 Horizon 3 — Maturity (2040 — 2060)</h3>
+</p>
+<p><strong>Goal</strong>: prove the format. Reach 100,000 pages. Survive a generational handoff.</p>
+<li>[ ] 2040: 100,000 total pages across all forks</li>
+<li>[ ] 2042: AI contributors outnumber human contributors</li>
+<li>[ ] 2045: first <strong>second-generation user</strong> — someone who inherited their parent&#x27;s 100-year-projection as a child, and is now maintaining it as an adult</li>
+<li>[ ] 2050: 25-year retrospective. What worked, what didn&#x27;t, what&#x27;s next.</li>
+<li>[ ] 2055: format migration v2 (markdown → whatever&#x27;s next, or markdown forever)</li>
+<li>[ ] 2060: 100,000 pages, 10,000+ users</li>
+</p>
+<p><strong>Success metric</strong>: at least one second-generation maintainer is publicly using the framework, with no changes to the schema, and contributing improvements back.</p>
+<h3>🌲 Horizon 4 — Legacy (2060 — 2100)</h3>
+</p>
+<p><strong>Goal</strong>: prove the philosophy. Survive 50+ years. Become the default format for personal long-term knowledge.</p>
+<li>[ ] 2060 — 2070: the framework is taught in schools as &quot;how to take notes for life&quot;</li>
+<li>[ ] 2070: a university archives 100-year-projection repositories as primary sources for a sociology study of &quot;how humans remembered in the 21st century&quot;</li>
+<li>[ ] 2075: the 50-year retrospective. Lessons from half a century of open-source personal knowledge management.</li>
+<li>[ ] 2080: format migration v3. If markdown still exists, we celebrate. If it doesn&#x27;t, the migration is uneventful.</li>
+<li>[ ] 2090: 1,000,000+ total pages, 100,000+ users</li>
+<li>[ ] 2100: <strong>the century ends</strong>. We write a letter to the 2126 maintainers, in plain text, archived forever.</li>
+</p>
+<p><strong>Success metric</strong>: by 2100, &quot;having a 100-year-projection&quot; is a normal thing that educated people do, like having a passport or a will.</p>
+<h3>🌌 Horizon 5 — Beyond (2100 — 2126+)</h3>
+</p>
+<p><strong>Goal</strong>: pass the baton.</p>
+<p>We do not plan this horizon in detail. The maintainer of 2026 will not be the maintainer of 2126. The AI of 2026 will not be the AI of 2126. The schema may evolve. The README may be rewritten in a language we do not speak.</p>
+<p>What we commit to:</p>
+<li><strong>The project will still exist.</strong> Either as this repo, or as a fork, or as a descendant.</li>
+<li><strong>The schema will still be readable.</strong> The 2026 schema is documented; future schemas will be backward-compatible.</li>
+<li><strong>The philosophy will still hold.</strong> Plain text. Human curator. Schema as constitution. Open forever.</li>
+<li><strong>The next maintainer will be welcomed.</strong> When the 2126 maintainer takes over, they will inherit a healthy project, a clear README, and a community of users.</li>
+</p>
+<p>That is the only thing we can promise.</p>
+<hr>
+</p>
+<h2>Risk register</h2>
+</p>
+<p>What could go wrong, and how we mitigate:</p>
+<tr><td>Risk</td><td>Mitigation</td></tr>
+<tr><td><strong>Markdown is replaced by a new format</strong></td><td>5-year format migration tests; the schema is portable</td></tr>
+<tr><td><strong>Git is no longer the dominant VCS</strong></td><td>Plain text + filesystem is the actual source of truth; git is optional</td></tr>
+<tr><td><strong>AI becomes too expensive</strong></td><td>Local LLMs (Llama, Qwen, Mistral) are open-source; the project does not require any specific API</td></tr>
+<tr><td><strong>The maintainer dies or becomes unable to continue</strong></td><td>3-deep maintainer succession plan; archive policy; public handoff document</td></tr>
+<tr><td><strong>A government or corporation tries to suppress the project</strong></td><td>MIT license is irrevocable; mirrors in multiple jurisdictions; encryption for sensitive content</td></tr>
+<tr><td><strong>The project fragments into incompatible forks</strong></td><td><code>SCHEMA.md</code> is the constitution; forks must remain backward-compatible to be called &quot;100-year-projection&quot;</td></tr>
+<tr><td><strong>The repository becomes so large it is unmanageable</strong></td><td>Archive policy, importance-based TTL, per-user forks (not one shared repo)</td></tr>
+</p>
+<hr>
+</p>
+<h2>What you can do today</h2>
+</p>
+<p>You are reading this in 2026. The horizons are aspirational. Here is what is actionable:</p>
+<li><strong>Use the framework.</strong> Set up <code>~/wiki/</code> in 10 minutes. Start capturing what you learn.</li>
+<li><strong>Find one AI workflow that helps you.</strong> Ingest pipeline, semantic search, auto-lint — pick one.</li>
+<li><strong>Back up your wiki.</strong> Git + cloud + external. Triple-layer, as the manifesto says.</li>
+<li><strong>Tell one other human.</strong> A friend, a colleague, a stranger on the internet. If they find it useful, great. If not, that&#x27;s fine too.</li>
+<li><strong>Write a case study.</strong> What did you put in? What surprised you? What will you do differently?</li>
+</p>
+<p>That&#x27;s it. The 100-year frame doesn&#x27;t require you to do anything dramatic. It requires you to do the small things, consistently, for a long time.</p>
+<p>Welcome to the project.</p></div></body></html>

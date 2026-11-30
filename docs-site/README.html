@@ -1,0 +1,159 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>README.md — 100-Year Projection</title>
+<link rel="stylesheet" href="style.css"></head><body><div class="wrap">
+<h1>README.md</h1>
+<p class="meta"><a href="index.html">← 返回索引</a> · source: README.md</p>
+<h1>100-Year Projection</h1>
+</p>
+<blockquote><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a></blockquote>
+</p>
+<hr>
+</p>
+<blockquote>## An AI-assisted open knowledge system for long-horizon thinking.</blockquote>
+</p>
+<p><strong>100-Year Projection</strong> is an open-source knowledge infrastructure project designed to collect, organize, review, and preserve signals that may shape the next 100 years.</p>
+<p>This project explores how AI can help maintain public knowledge systems: assisting with ingestion, summarization, taxonomy management, cross-linking, consistency checks, and long-term maintenance.</p>
+<p>The goal is not to predict the future with certainty. The goal is to build a <strong>transparent, extensible, and community-maintained framework</strong> that helps humans think better about the future.</p>
+<blockquote><strong>AI helps maintain the system. Humans remain responsible for judgment, ethics, and meaning.</strong></blockquote>
+</p>
+<p><a href="#why-100-years">Why 100 years?</a> · <a href="#philosophy">Philosophy</a> · <a href="#quick-start">Quick Start</a> · <a href="#architecture">Architecture</a> · <a href="CONTRIBUTING.md">Contributing</a> · <a href="LICENSE">License</a></p>
+<hr>
+</p>
+<h2>Why 100 years?</h2>
+</p>
+<p>Most software has a half-life of 5–10 years. Most knowledge work has a half-life of 20. A knowledge base designed to <strong>last a century</strong> must therefore be:</p>
+<li><strong>Format-stable</strong> — pure markdown, plain text, no proprietary formats</li>
+<li><strong>Vendor-agnostic</strong> — works in <code>cat</code>, <code>vim</code>, <code>nano</code>, anything text-based</li>
+<li><strong>Self-maintaining</strong> — AI agents assist the human curator over time</li>
+<li><strong>Community-extensible</strong> — anyone can fork, improve, and merge back</li>
+<li><strong>Backup-redundant</strong> — git + cloud + offline mirror, never one source of truth</li>
+</p>
+<p>A wiki file written today should still be readable — and useful — in <strong>2126</strong>.</p>
+<h2>Philosophy</h2>
+</p>
+<h3>The Compounding Effect</h3>
+<p>One well-ingested source → 5–15 wiki pages auto-generated → 1+ new entities, 2+ new concepts, 3+ cross-links, 1+ log entry. Over years, the wiki grows faster than any single human could maintain.</p>
+<h3>The Division of Labor</h3>
+</p>
+<tr><td></td><td>Human</td><td>AI</td></tr>
+<tr><td><strong>Curation</strong></td><td>Selects sources, judges importance</td><td>—</td></tr>
+<tr><td><strong>Direction</strong></td><td>Sets goals, asks questions</td><td>—</td></tr>
+<tr><td><strong>Ingestion</strong></td><td>Approves</td><td>Extracts, summarises</td></tr>
+<tr><td><strong>Cross-linking</strong></td><td>Reviews</td><td>Suggests, drafts</td></tr>
+<tr><td><strong>Taxonomy</strong></td><td>Defines</td><td>Maintains, flags drift</td></tr>
+<tr><td><strong>Consistency</strong></td><td>Final arbiter</td><td>Detects conflicts</td></tr>
+<tr><td><strong>Archival</strong></td><td>Final arbiter</td><td>Suggests candidates</td></tr>
+</p>
+<h3>The 8 Self-Grow Rules</h3>
+<p>See <a href="docs/SCHEMA.md">docs/SCHEMA.md</a> for the full ruleset:</p>
+<li><strong>Ingest trigger</strong> — sources → <code>raw/</code></li>
+<li><strong>Page threshold</strong> — 2+ sources OR central to 1</li>
+<li><strong>Cross-link</strong> — every page needs 2+ outbound <code>[[wikilinks]]</code></li>
+<li><strong>Tag taxonomy</strong> — locked in <a href="docs/SCHEMA.md">docs/SCHEMA.md</a></li>
+<li><strong>Update policy</strong> — note both positions, mark <code>contested: true</code></li>
+<li><strong>Frontmatter</strong> — required for every page</li>
+<li><strong>Page size</strong> — 200 lines max, split if longer</li>
+<li><strong>Lint</strong> — weekly health check</li>
+</p>
+<h2>Quick Start</h2>
+</p>
+<pre><code># 1. Clone the framework
+git clone https://github.com/tomorrowpc-arch/100-year-projection.git
+cd 100-year-projection
+
+# 2. Initialize your personal wiki
+mkdir -p ~/wiki/{raw/{articles,papers,transcripts,assets,videos},entities,concepts,comparisons,queries,life-events/{milestones,people},_meta,_archive,.cron}
+cp -r docs/* ~/wiki/
+cp -r templates/* ~/wiki/
+
+# 3. Customise ~/wiki/docs/SCHEMA.md for your domain
+
+# 4. Ingest your first source — see docs/INTAKE_GUIDE.md
+
+# 5. Watch your wiki grow.</code></pre>
+</p>
+<h2>Architecture</h2>
+</p>
+<pre><code>~/wiki/
+├── docs/SCHEMA.md       ← rules, taxonomy, lifetime-KB special fields
+├── index.md             ← sectioned catalog
+├── log.md               ← chronological action log
+├── raw/                 ← Layer 1: immutable sources
+│   ├── articles/
+│   ├── papers/
+│   ├── transcripts/
+│   ├── assets/
+│   └── videos/
+├── entities/            ← Layer 2: people, orgs, products, places
+├── concepts/            ← Layer 2: ideas, techniques, methods
+├── comparisons/         ← Layer 2: side-by-side analyses
+├── queries/             ← Layer 2: substantial answers
+├── life-events/         ← Layer 2: personal milestones
+│   ├── milestones/
+│   └── people/
+├── _meta/               ← MOCs, topic maps
+└── _archive/            ← superseded pages</code></pre>
+</p>
+<p>See <a href="docs/SCHEMA.md">docs/SCHEMA.md</a> for the full architecture and self-grow rules.</p>
+<h2>Repository Structure</h2>
+</p>
+<p>This repository contains the <strong>framework only</strong> — no personal content.</p>
+<pre><code>100-year-projection/
+├── README.md                  ← this file (English)
+├── README.zh-CN.md            ← 简体中文
+├── README.zh-TW.md            ← 繁體中文
+├── LICENSE                    ← MIT
+├── CONTRIBUTING.md
+├── CONTRIBUTING.zh-CN.md
+├── CONTRIBUTING.zh-TW.md
+├── docs/
+│   ├── SCHEMA.md
+│   ├── SCHEMA.zh-CN.md
+│   ├── SCHEMA.zh-TW.md
+│   ├── MAINTENANCE.md
+│   ├── INTAKE_GUIDE.md
+│   ├── INTAKE_GUIDE.zh-CN.md
+│   ├── INTAKE_GUIDE.zh-TW.md
+│   ├── BACKUP.md
+│   └── OBSIDIAN_SETUP.md
+├── templates/
+│   ├── entities/_TEMPLATE.md
+│   └── concepts/_TEMPLATE.md
+├── examples/
+│   ├── entities/example-person.md
+│   ├── entities/example-product.md
+│   ├── concepts/example-idea.md
+│   └── workflows/example-setup.md
+├── .cron/
+│   ├── weekly-snapshot.sh
+│   └── lint-weekly.sh
+└── scripts/
+    ├── README.md
+    └── ingest-url.sh</code></pre>
+</p>
+<h2>Examples</h2>
+</p>
+<li><a href="examples/entities/example-person.md">examples/entities/example-person.md</a> — a well-formed entity page</li>
+<li><a href="examples/entities/example-product.md">examples/entities/example-product.md</a> — a product entity page</li>
+<li><a href="examples/concepts/example-idea.md">examples/concepts/example-idea.md</a> — a concept page</li>
+<li><a href="examples/workflows/example-setup.md">examples/workflows/example-setup.md</a> — a real setup walk-through</li>
+</p>
+<h2>Contributing</h2>
+</p>
+<p>See <a href="CONTRIBUTING.md">CONTRIBUTING.md</a> for how to:</p>
+<li>Propose a new domain</li>
+<li>Suggest new lint rules</li>
+<li>Improve translations</li>
+<li>Share example pages</li>
+<li>Report issues</li>
+</p>
+<h2>License</h2>
+</p>
+<p>MIT — see <a href="LICENSE">LICENSE</a>.</p>
+<h2>Acknowledgments</h2>
+</p>
+<p>Inspired by <a href="https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f">Andrej Karpathy&#x27;s LLM Wiki pattern</a>.</p>
+<hr>
+</p>
+<p><em>Built for the next century. Maintained by humans and AI together.</em></p></div></body></html>

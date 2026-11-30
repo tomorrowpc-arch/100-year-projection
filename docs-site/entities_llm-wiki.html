@@ -1,0 +1,63 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>entities/llm-wiki.md — 100-Year Projection</title>
+<link rel="stylesheet" href="style.css"></head><body><div class="wrap">
+<h1>entities/llm-wiki.md</h1>
+<p class="meta"><a href="index.html">← 返回索引</a> · source: entities/llm-wiki.md</p>
+<h1>LLM Wiki (Self-Growing Knowledge Base)</h1>
+</p>
+<h2>Overview</h2>
+<p>Andrej Karpathy&#x27;s 2025 pattern for a <strong>self-maintaining knowledge base</strong> — a directory of interlinked markdown files where an AI agent (rather than the human) is responsible for ingestion, cross-linking, and consistency. A reference implementation skill <code>llm-wiki</code> ships with Hermes Agent.</p>
+<blockquote>The wiki compiles knowledge once and keeps it current. Cross-references are already there. Contradictions have already been flagged. Synthesis reflects everything ingested.</blockquote>
+</p>
+<h2>Architecture (3 layers)</h2>
+<li><strong>Layer 1: <code>raw/</code></strong> — immutable sources (URLs, articles, transcripts, video metadata)</li>
+<li><strong>Layer 2: wiki pages</strong> — <code>entities/</code>, <code>concepts/</code>, <code>comparisons/</code>, <code>queries/</code></li>
+<li><strong>Layer 3: <code>SCHEMA.md</code></strong> — conventions, taxonomy, lifetime rules</li>
+</p>
+<h2>Compounding effect</h2>
+<p>One source ingested → 5-15 wiki pages updated automatically (new entities, new concepts, cross-links, log entries). This is the &quot;self-growing&quot; magic.</p>
+<h2>Why it works</h2>
+<li>Files are <strong>plain markdown</strong> → readable in 50+ years (cat, vim, anything)</li>
+<li><strong>Human curates sources</strong>, agent maintains → clear division of labour</li>
+<li>LLM acts as &quot;summariser and connector&quot; not &quot;primary truth&quot; → see [[llm-as-zip-file]]</li>
+<li>Wikilinks create a navigable knowledge graph → recall beats search</li>
+</p>
+<h2>Implementation in ~/wiki/ (this very wiki)</h2>
+<p>Set up on 2026-06-13 with:</p>
+<li>9-domain taxonomy (see [[../SCHEMA]])</li>
+<li>Lifetime-KB special fields: <code>encountered_on</code>, <code>emotional_context</code>, <code>situation</code>, <code>sensitivity</code>, <code>importance</code></li>
+<li>Backup: git (version history) + OneDrive via rclone (offsite mirror)</li>
+<li>Weekly auto-commit (Sunday 23:00 snapshot)</li>
+</p>
+<h2>本 wiki 現況（2026-11-27 複核）</h2>
+</p>
+<p><strong>規模</strong>：60 個 md 檔。Layer 2 = <strong>38 頁</strong> — entities 18 / concepts 19 / comparisons 1 / projects 3 / queries 0 / life-events 0。另 <code>_meta/team-registry.md</code> 1 個、<code>raw/</code> 10 個（immutable source layer）。</p>
+<p><strong>3 層架構不變</strong>，但實際目錄多咗一層分工：</p>
+<tr><td>層</td><td>目錄</td><td>規則</td></tr>
+<tr><td>Layer 1</td><td><code>raw/</code>（articles / papers / transcripts / videos / xiaohongshu）</td><td><strong>Immutable</strong> — 唔准改。更正寫入 wiki 頁</td></tr>
+<tr><td>Layer 2</td><td><code>entities/</code> <code>concepts/</code> <code>comparisons/</code> <code>queries/</code> <code>life-events/</code></td><td>每頁 frontmatter 齊 9 個必填欄；每頁 ≥2 個 outbound wikilink</td></tr>
+<tr><td>Layer 3</td><td><code>SCHEMA.md</code></td><td>規格唯一真相。<strong>唔准隨意改</strong>（改 taxonomy 要先加 tag 再用）</td></tr>
+<tr><td>導航層</td><td><code>MOC.md</code>（主導航）<code>index.md</code>（內容目錄）<code>log.md</code>（時序）</td><td>每個 ingest 都要更新</td></tr>
+<tr><td>協作層</td><td><code>_meta/team-registry.md</code></td><td>agent 分工表 — 跨 profile 唔共享記憶，靠呢張表 + wiki 協作</td></tr>
+</p>
+<p><strong>自動維護機制</strong></p>
+<li><code>.cron/lint-weekly.sh</code> — 每週日 22:00，檢查 orphan / broken wikilink / frontmatter 缺欄 / unknown tag / stale / 過長頁；結果追加到 <code>log.md</code></li>
+<li><code>scripts/weekly-snapshot.sh</code> — 每週日 23:00 git snapshot commit</li>
+<li><code>raw/xiaohongshu/</code> — 2026-11-27 新增嘅平台數據層（社交平台對標數據）</li>
+</p>
+<p><strong>維護節奏（2026-06 → 2026-11 教訓）</strong></p>
+<li>6 月建站後<strong>停咗 5 個月冇維護</strong>，33 個頁面 updated 卡喺 2026-06-14～19，內容開始過時</li>
+<li>2026-11-27 執行「<strong>B 案</strong>：增量補新 + 逐個老化審查（KEEP / UPDATE / STALE / ARCHIVE）」— 33 個 6 月檔案逐個複核，唔靠無腦改 updated 欄</li>
+<li><strong>教訓</strong>：<code>updated:</code> 欄只喺<strong>真正複核過內容</strong>之後先改；STALE 唔刪，加 deprecation 註記指向新位置</li>
+</p>
+<h2>Related</h2>
+<li>[[100-year-projection]] — an open-source implementation of this pattern</li>
+<li>[[Andrej Karpathy]] — the originator</li>
+<li>[[llm-as-zip-file]] — the metaphor that justifies this approach</li>
+<li>[[cross-model-verification]] — alternative to raw-sources</li>
+<li>[[topic-switching-new-chat]] — applied practice when building the wiki</li>
+<li>[[../SCHEMA]] — rules of this wiki</li>
+<li>[[../MAINTENANCE]] — daily operation</li>
+<li>[[../INTAKE_GUIDE]] — how to feed the wiki</li>
+</p></div></body></html>

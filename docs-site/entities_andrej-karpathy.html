@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>entities/andrej-karpathy.md — 100-Year Projection</title>
+<link rel="stylesheet" href="style.css"></head><body><div class="wrap">
+<h1>entities/andrej-karpathy.md</h1>
+<p class="meta"><a href="index.html">← 返回索引</a> · source: entities/andrej-karpathy.md</p>
+<h1>Andrej Karpathy</h1>
+</p>
+<h2>Overview</h2>
+<p>Andrey Karpathy (安德烈·卡帕西) — prominent AI researcher, founding team member of OpenAI, former Director of AI at Tesla. Known for deeply technical yet accessible explanations of large language models and neural networks. His YouTube channel (especially &quot;Neural Networks: Zero to Hero&quot; and &quot;How I Use LLMs&quot;) is foundational for self-taught LLM practitioners.</p>
+<h2>2026 新動態（2026-11-27 查證）</h2>
+</p>
+<tr><td>項目</td><td>內容</td><td>來源</td></tr>
+<tr><td><strong><code>nanochat</code></strong></td><td>2025-10-13 起嘅「最小可駁 LLM 訓練 harness」，MIT 授權，~60.8k stars。單一 GPU 節點跑完整 pipeline（tokenize → pretrain → finetune → eval → inference）。8×H100 約 2 小時／US$48 訓練出 GPT-2 級模型（2019 年同級要 US$43,000）。</td><td><a href="https://github.com/karpathy/nanochat">github.com/karpathy/nanochat</a></td></tr>
+<tr><td><strong>nanochat 2026 節點</strong></td><td>2026-01-07 miniseries v1（d10–d20 一個「複雜度旋鈕」出一整族模型）；2026-01-31／02-01 發表 <em>Beating GPT-2 for &lt;&lt;$100</em>；GPT-2 speedrun leaderboard 有 2026 年 1–3 月多個本人 commit。</td><td>nanochat Discussions / Leaderboard</td></tr>
+<tr><td><strong><code>autoresearch</code></strong></td><td>2026-03-06 建 repo — <strong>AI agents 自動跑單 GPU nanochat 訓練研究</strong>，~100k stars，Jupyter + Python。</td><td><a href="http://github.com/karpathy/autoresearch">github.com/karpathy/autoresearch</a></td></tr>
+</p>
+<p><strong>對本 wiki 嘅意義</strong>：<code>autoresearch</code> 係「用 agent 維護 agent」嘅極端版 — 同 [[LLM Wiki]] 嘅 self-growing 思路同源（人揀源、agent 做維護），但層級高咗好多。留意呢個趨勢：<strong>自維持嘅邊界由「知識層」向「訓練層」推</strong>。</p>
+<h2>Key contributions</h2>
+<li>Co-founded OpenAI (2015)</li>
+<li>Led Tesla Autopilot vision team (2017-2022)</li>
+<li>Created &quot;Neural Networks: Zero to Hero&quot; YouTube series</li>
+<li>Designed minimalist open-source tools: <code>nanoGPT</code>, <code>minbpe</code>, <code>llm.c</code></li>
+<li>Wrote the influential 2025 gist on self-growing [[LLM Wiki]] knowledge bases</li>
+</p>
+<h2>Karpathy&#x27;s LLM philosophy</h2>
+</p>
+<p>Karpathy is famous for the metaphor that <strong>LLMs are a &quot;compressed view of the internet&quot;</strong> — a ZIP file of all human text, where inference is decompression. This single framing ([source: mD1EqsV3uiE]) explains both the power and the hallucination problem.</p>
+<p>His other pragmatic practices:</p>
+<li><strong>Multi-model verification</strong> — ask the same question to multiple LLMs to cross-check</li>
+<li><strong>Fresh chats per topic</strong> — avoid context window pollution</li>
+<li><strong>Read the model directly</strong> — understand transformer internals to predict when it will/won&#x27;t follow instructions (the &quot;I know how you run&quot; moment in the mD1EqsV3uiE source)</li>
+</p>
+<h2>Related</h2>
+<li>[[LLM Wiki]] — his 2025 self-growing markdown knowledge base pattern (this very wiki)</li>
+<li>[[llm-as-zip-file]] — the compression metaphor</li>
+<li>[[topic-switching-new-chat]] — context window hygiene</li>
+<li>[[cross-model-verification]] — multi-LLM consensus</li>
+</p></div></body></html>

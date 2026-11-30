@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>concepts/cross-model-verification.md — 100-Year Projection</title>
+<link rel="stylesheet" href="style.css"></head><body><div class="wrap">
+<h1>concepts/cross-model-verification.md</h1>
+<p class="meta"><a href="index.html">← 返回索引</a> · source: concepts/cross-model-verification.md</p>
+<h1>Cross-Model Verification</h1>
+</p>
+<h2>What it is</h2>
+<p>Karpathy&#x27;s practice ([source: mD1EqsV3uiE]): <strong>ask the same question to multiple LLMs</strong> (ChatGPT, Gemma, Claude, etc.) and cross-check the answers. Agreement between models raises confidence in the result.</p>
+<blockquote>&quot;卡巴西也会经常把同一问题抛给多个大模型，比如切换GPT、可有的Gemma等来验证 AI 回答的准确性，希望获得更全面和更可靠的答案。&quot;</blockquote>
+<blockquote>— Achao summarising Karpathy ([source: mD1EqsV3uiE])</blockquote>
+</p>
+<h2>Trade-offs</h2>
+<li>✅ Higher confidence in factual claims</li>
+<li>✅ Catches single-model hallucinations</li>
+<li>❌ Time-consuming (asking N models takes N× time)</li>
+<li>❌ Models may share training data and thus share blind spots</li>
+<li>❌ Cognitive load — comparing answers takes work</li>
+</p>
+<h2>When to apply</h2>
+<li>High-stakes decisions (medical, legal, financial)</li>
+<li>When the answer will be published or shared</li>
+<li>When the topic is contested or evolving</li>
+<li>When the LLM is being used for [[LLM Wiki]] ingestion (e.g. cross-verify a concept&#x27;s claim before creating a new page)</li>
+</p>
+<h2>Counter-view from Achao</h2>
+<p>Achao said he used to do this but eventually <strong>stopped</strong> — for his everyday use cases, ChatGPT alone was &quot;good enough.&quot; Cross-model verification is powerful but expensive in time and cognitive load. The trade-off depends on stakes.</p>
+<h2>Personal note</h2>
+<p>For [[LLM Wiki]] ingestion, I cross-verify by always keeping [[raw/]] sources — even if the LLM-generated page is wrong, the raw transcript remains as ground truth. This is cheaper than asking N models.</p>
+<h2>Related</h2>
+<li>[[Andrej Karpathy]]</li>
+<li>[[llm-as-zip-file]]</li>
+<li>[[topic-switching-new-chat]]</li>
+<li>[[LLM Wiki]]</li>
+</p></div></body></html>

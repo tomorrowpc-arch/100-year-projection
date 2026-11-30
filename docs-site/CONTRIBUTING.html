@@ -1,0 +1,112 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CONTRIBUTING.md — 100-Year Projection</title>
+<link rel="stylesheet" href="style.css"></head><body><div class="wrap">
+<h1>CONTRIBUTING.md</h1>
+<p class="meta"><a href="index.html">← 返回索引</a> · source: CONTRIBUTING.md</p>
+<h1>Contributing</h1>
+</p>
+<blockquote><a href="CONTRIBUTING.md">English</a> · <a href="CONTRIBUTING.zh-CN.md">简体中文</a> · <a href="CONTRIBUTING.zh-TW.md">繁體中文</a></blockquote>
+</p>
+<p>Thank you for your interest in making <strong>100-Year Projection</strong> better. This document covers how to propose changes, file issues, and submit pull requests.</p>
+<h2>Quick links</h2>
+</p>
+<li><a href="#code-of-conduct">Code of Conduct</a></li>
+<li><a href="#filing-an-issue">Filing an issue</a></li>
+<li><a href="#proposing-changes">Proposing changes</a></li>
+<li><a href="#submitting-a-pull-request">Submitting a pull request</a></li>
+<li><a href="#translation-contributions">Translation contributions</a></li>
+<li><a href="#style-guide">Style guide</a></li>
+</p>
+<h2>Code of Conduct</h2>
+</p>
+<p>By participating, you agree to maintain a respectful, constructive tone. We welcome contributors of all backgrounds. Disagreement is welcome; personal attacks are not.</p>
+<h2>Filing an issue</h2>
+</p>
+<p>Before opening an issue:</p>
+<li><strong>Search existing issues</strong> — your question may already be answered.</li>
+<li><strong>Check the docs</strong> — <a href="docs/SCHEMA.md">SCHEMA.md</a> and <a href="docs/INTAKE_GUIDE.md">INTAKE_GUIDE.md</a> cover most workflows.</li>
+</p>
+<p>When opening an issue, include:</p>
+<li><strong>What you were trying to do</strong> (one sentence)</li>
+<li><strong>What happened</strong> (one sentence)</li>
+<li><strong>What you expected</strong> (one sentence)</li>
+<li><strong>Reproduction steps</strong> (numbered list, with file paths and commands)</li>
+<li><strong>Environment</strong> — OS, shell, Hermes version, proxy setup</li>
+</p>
+<h2>Proposing changes</h2>
+</p>
+<p>For new domains, new lint rules, or taxonomy changes:</p>
+<li><strong>Open an issue first</strong> — describe the proposal in 1-2 paragraphs.</li>
+<li><strong>Wait for feedback</strong> — maintainers will respond within ~1 week.</li>
+<li><strong>Draft the change</strong> — edit the relevant <code>.md</code> file in <code>docs/</code>.</li>
+<li><strong>Submit a PR</strong> — link to the issue.</li>
+</p>
+<h2>Submitting a pull request</h2>
+</p>
+<pre><code># 1. Fork the repo on GitHub
+
+# 2. Clone your fork
+git clone https://github.com/yourname/100-year-projection.git
+cd 100-year-projection
+
+# 3. Create a feature branch
+git checkout -b feat/your-feature-name
+
+# 4. Make your changes
+# - Edit docs/SCHEMA.md for rules/taxonomy
+# - Edit README.md / .zhs variants for new sections
+# - Add examples/ files for new patterns
+
+# 5. Test locally
+bash .cron/lint-weekly.sh   # should report 0 NEW issues
+
+# 6. Commit
+git add -A
+git commit -m &quot;feat: add new domain &#x27;X&#x27; with 7 sub-tags&quot;
+
+# 7. Push and open PR
+git push origin feat/your-feature-name
+gh pr create --title &quot;...&quot; --body &quot;...&quot;</code></pre>
+</p>
+<p>PR title format: <code>&lt;type&gt;: &lt;short description&gt;</code></p>
+<li><code>feat:</code> — new feature</li>
+<li><code>fix:</code> — bug fix</li>
+<li><code>docs:</code> — documentation only</li>
+<li><code>refactor:</code> — restructuring</li>
+<li><code>i18n:</code> — translation</li>
+<li><code>chore:</code> — tooling, build</li>
+</p>
+<h2>Translation contributions</h2>
+</p>
+<p>We accept translations of the 4 core docs (<code>README</code>, <code>CONTRIBUTING</code>, <code>SCHEMA</code>, <code>INTAKE_GUIDE</code>). Other docs can be added when there&#x27;s a clear community need.</p>
+<p>Steps:</p>
+<li>Copy the English file to <code>&lt;name&gt;.zh-CN.md</code> or <code>&lt;name&gt;.zh-TW.md</code></li>
+<li>Translate in place — keep section headings, command examples, and link targets identical</li>
+<li>Add a &quot;Last updated: YYYY-MM-DD&quot; footer</li>
+<li>PR</li>
+</p>
+<p>For multi-language docs that are translations of each other, the structural parity matters more than the prose — a translator should be able to diff the two side by side and see the same headings, same code blocks, same example outputs.</p>
+<h2>Style guide</h2>
+</p>
+<li><strong>Tone</strong>: precise, optimistic, free of hype</li>
+<li><strong>Voice</strong>: first-person plural (&quot;we&quot;, &quot;the project&quot;), never first-person singular</li>
+<li><strong>Format</strong>: CommonMark markdown, no HTML</li>
+<li><strong>Code blocks</strong>: always specify language (<code> </code>`<code>bash </code>, <code> </code>`<code>yaml </code>, <code> </code>`<code>python </code>)</li>
+<li><strong>Links</strong>: prefer relative links (<code>../SCHEMA.md</code>) over absolute URLs</li>
+<li><strong>Length</strong>: keep individual docs under 400 lines; split when longer</li>
+<li><strong>Frontmatter</strong>: optional, but recommended for example files</li>
+</p>
+<h2>Review process</h2>
+</p>
+<li><strong>First response</strong>: within 1 week</li>
+<li><strong>Review cycle</strong>: 1-2 rounds</li>
+<li><strong>Merge criteria</strong>: passes lint, has at least one approving review, no unresolved comments</li>
+<li><strong>Backports</strong>: bug fixes backported to <code>main</code>; new features only land on <code>main</code></li>
+</p>
+<h2>Recognition</h2>
+</p>
+<p>Contributors are listed in <a href="README.md">README.md</a> and released in our CHANGELOG. Substantial contributions may earn commit rights.</p>
+<h2>Questions?</h2>
+</p>
+<p>Open an issue, or email <strong>leo@tomopc.com</strong> (project maintainer).</p></div></body></html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>entities/hermes-agent.md — 100-Year Projection</title>
+<link rel="stylesheet" href="style.css"></head><body><div class="wrap">
+<h1>entities/hermes-agent.md</h1>
+<p class="meta"><a href="index.html">← 返回索引</a> · source: entities/hermes-agent.md</p>
+<h1>Hermes Agent</h1>
+</p>
+<h2>What it is</h2>
+<p><strong>Hermes Agent</strong> is the AI agent framework that runs the wiki owner&#x27;s personal assistant stack. Built by <a href="https://nousresearch.com">Nous Research</a>.</p>
+<li><strong>Current version (2026-11-27)</strong>: <code>v0.22.5+3370.g717447e.dirty</code> (build 2026.9.24, git install, commit <code>717447e</code>)</li>
+<li><strong>GitHub</strong>: https://github.com/NousResearch/hermes-agent</li>
+<li><strong>Docs</strong>: https://hermes-agent.nousresearch.com/docs</li>
+<li><strong>License</strong>: MIT</li>
+<li><strong>CLI entry point</strong>: <code>hermes</code></li>
+<li><strong>Local repo</strong>: <code>~/.hermes/hermes-agent/</code></li>
+</p>
+<h2>Multi-profile topology</h2>
+</p>
+<p>Hermes supports <strong>multiple profiles</strong>, each an isolated agent with its own</p>
+<p><code>memories/</code> (MEMORY.md + USER.md), <code>SOUL.md</code>, <code>skills/</code>, <code>cron/</code>, and <code>config.yaml</code>.</p>
+<p>Profiles do <strong>not</strong> share memory with each other. A team of agents therefore</p>
+<p>coordinates through shared knowledge — a wiki like this one — plus a registry</p>
+<p>document that states who owns what.</p>
+<p>This is the same mechanism described in [[hermes-personalisation]]: identity</p>
+<p>(persona + collaboration rules) and durable knowledge are deliberately kept in</p>
+<p>different places, so neither is lost when one is rewritten.</p>
+<h2>What it does for a wiki operator</h2>
+</p>
+<li><strong>Chat surface</strong>: a messaging gateway (e.g. Feishu, Telegram, Discord, Slack)</li>
+<li><strong>Cron jobs</strong>: scheduled agent tasks — digests, reminders, periodic lint and snapshots</li>
+<li><strong>Browser tools</strong>: navigate / snapshot / vision / console</li>
+<li><strong>Terminal</strong>: full shell access</li>
+<li><strong>Skills ecosystem</strong>: a large packaged skill library, loaded on demand</li>
+<li><strong>Memory</strong>: persistent memory across sessions, injected as <code>MEMORY</code> and <code>USER PROFILE</code> blocks at session start</li>
+<li><strong>Web dashboard</strong>: full admin panel</li>
+</p>
+<h2>Related</h2>
+<li>[[knowledge-driven-content-pipeline]] — a content pipeline built on an agent + KB loop</li>
+</p>
+<h2>Model providers</h2>
+</p>
+<p>Hermes is provider-agnostic: any OpenAI-compatible API can serve as the inference</p>
+<p>backend, and a backup provider can be configured so a scheduled job survives a</p>
+<p>rate limit or outage on the primary one.</p></div></body></html>

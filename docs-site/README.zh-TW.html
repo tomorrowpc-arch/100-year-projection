@@ -1,0 +1,152 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>README.zh-TW.md — 100-Year Projection</title>
+<link rel="stylesheet" href="style.css"></head><body><div class="wrap">
+<h1>README.zh-TW.md</h1>
+<p class="meta"><a href="index.html">← 返回索引</a> · source: README.zh-TW.md</p>
+<h1>100-Year Projection</h1>
+</p>
+<blockquote><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a></blockquote>
+</p>
+<hr>
+</p>
+<blockquote>## 一個由 AI 協助維護、面向未來百年思考的開源知識系統。</blockquote>
+</p>
+<p><strong>100-Year Projection</strong> 是一個開源知識基礎設施項目，用於收集、整理、審查和長期保存那些可能影響未來 100 年的重要訊號。</p>
+<p>這個項目探索如何讓 AI 成為開源維護者的長期研究夥伴：協助資訊擷取、內容摘要、分類體系維護、交叉連結、一致性檢查和週期性修剪。</p>
+<p>本項目的目標不是準確預言未來，而是建立一個<strong>透明、可擴展、可由社群共同維護的框架</strong>，幫助人類更好地思考未來。</p>
+<blockquote><strong>AI 負責輔助維護系統，人類負責判斷、倫理和意義。</strong></blockquote>
+</p>
+<p><a href="#為什麼是-100-年">為什麼是 100 年？</a> · <a href="#理念">理念</a> · <a href="#快速開始">快速開始</a> · <a href="#架構">架構</a> · <a href="CONTRIBUTING.zh-TW.md">貢獻</a> · <a href="LICENSE">授權條款</a></p>
+<hr>
+</p>
+<h2>為什麼是 100 年？</h2>
+</p>
+<p>大多數軟體的半衰期是 5–10 年。大多數知識工作的半衰期是 20 年。一個設計<strong>持續百年</strong>的知識庫必須滿足：</p>
+<li><strong>格式穩定</strong> — 純 markdown、純文字，無私有格式</li>
+<li><strong>廠商無關</strong> — <code>cat</code>、<code>vim</code>、<code>nano</code>，任何文字工具都能讀取</li>
+<li><strong>自我維護</strong> — AI 代理長期協助人類館長</li>
+<li><strong>社群可擴展</strong> — 任何人都可以 fork、改進、合併</li>
+<li><strong>備份冗餘</strong> — git + 雲端 + 離線鏡像，從不依賴單一來源</li>
+</p>
+<p>今天寫下的 wiki 檔案，在 2126 年應該依然可讀、依然有用。</p>
+<h2>理念</h2>
+</p>
+<h3>複利效應</h3>
+<p>一條優質來源被擷取 → 自動生成 5–15 個 wiki 頁面 → 1+ 新實體、2+ 新概念、3+ 交叉連結、1+ 日誌條目。多年累積，wiki 的增長遠超任何個人能維護的速度。</p>
+<h3>人機分工</h3>
+</p>
+<tr><td></td><td>人類</td><td>AI</td></tr>
+<tr><td><strong>策展</strong></td><td>選擇來源、判斷重要性</td><td>—</td></tr>
+<tr><td><strong>方向</strong></td><td>設定目標、提出問題</td><td>—</td></tr>
+<tr><td><strong>擷取</strong></td><td>審批</td><td>提取、摘要</td></tr>
+<tr><td><strong>交叉連結</strong></td><td>審核</td><td>建議、起草</td></tr>
+<tr><td><strong>分類體系</strong></td><td>定義</td><td>維護、標記漂移</td></tr>
+<tr><td><strong>一致性</strong></td><td>最終裁決</td><td>檢測衝突</td></tr>
+<tr><td><strong>歸檔</strong></td><td>最終裁決</td><td>推薦候選</td></tr>
+</p>
+<h3>8 條自生長規則</h3>
+<p>完整規則集見 <a href="docs/SCHEMA.zh-TW.md">docs/SCHEMA.zh-TW.md</a>：</p>
+<li><strong>擷取觸發</strong> — 來源 → <code>raw/</code></li>
+<li><strong>頁面閾值</strong> — 2+ 來源 OR 1 個來源的核心</li>
+<li><strong>交叉連結</strong> — 每個頁面 2+ 出站 <code>[[wikilinks]]</code></li>
+<li><strong>標籤分類法</strong> — 在 <a href="docs/SCHEMA.md">docs/SCHEMA.md</a> 鎖定</li>
+<li><strong>更新策略</strong> — 記錄兩種立場，標記 <code>contested: true</code></li>
+<li><strong>前置元資料</strong> — 每個頁面必備</li>
+<li><strong>頁面長度</strong> — 最多 200 行，超出需拆分</li>
+<li><strong>檢查</strong> — 每週健康檢查</li>
+</p>
+<h2>快速開始</h2>
+</p>
+<pre><code># 1. 複製框架
+git clone https://github.com/tomorrowpc-arch/100-year-projection.git
+cd 100-year-projection
+
+# 2. 初始化你的個人 wiki
+mkdir -p ~/wiki/{raw/{articles,papers,transcripts,assets,videos},entities,concepts,comparisons,queries,life-events/{milestones,people},_meta,_archive,.cron}
+cp -r docs/* ~/wiki/
+cp -r templates/* ~/wiki/
+
+# 3. 根據你的領域客製化 ~/wiki/docs/SCHEMA.md
+
+# 4. 擷取你的第一個來源 — 見 docs/INTAKE_GUIDE.zh-TW.md
+
+# 5. 見證你的 wiki 生長。</code></pre>
+</p>
+<h2>架構</h2>
+</p>
+<pre><code>~/wiki/
+├── docs/SCHEMA.md       ← 規則、分類法、終身 KB 特殊欄位
+├── index.md             ← 分段目錄
+├── log.md               ← 時序行動日誌
+├── raw/                 ← 第一層：不可變來源
+│   ├── articles/
+│   ├── papers/
+│   ├── transcripts/
+│   ├── assets/
+│   └── videos/
+├── entities/            ← 第二層：人物、組織、產品、地點
+├── concepts/            ← 第二層：思想、技術、方法
+├── comparisons/         ← 第二層：對比分析
+├── queries/             ← 第二層：值得保留的實質性回答
+├── life-events/         ← 第二層：個人里程碑
+│   ├── milestones/
+│   └── people/
+├── _meta/               ← MOC、主題地圖
+└── _archive/            ← 已取代的頁面</code></pre>
+</p>
+<p>完整架構與自生長規則見 <a href="docs/SCHEMA.zh-TW.md">docs/SCHEMA.zh-TW.md</a>。</p>
+<h2>倉庫結構</h2>
+</p>
+<p>本倉庫僅包含<strong>框架</strong> — 不含任何個人內容。</p>
+<pre><code>100-year-projection/
+├── README.md                  ← 本檔案（英文）
+├── README.zh-CN.md            ← 简体中文
+├── README.zh-TW.md            ← 繁體中文
+├── LICENSE                    ← MIT
+├── CONTRIBUTING.md
+├── CONTRIBUTING.zh-CN.md
+├── CONTRIBUTING.zh-TW.md
+├── docs/
+│   ├── SCHEMA.md
+│   ├── SCHEMA.zh-CN.md
+│   ├── SCHEMA.zh-TW.md
+│   ├── MAINTENANCE.md
+│   ├── INTAKE_GUIDE.md
+│   ├── INTAKE_GUIDE.zh-CN.md
+│   ├── INTAKE_GUIDE.zh-TW.md
+│   ├── BACKUP.md
+│   └── OBSIDIAN_SETUP.md
+├── templates/
+│   ├── entities/_TEMPLATE.md
+│   └── concepts/_TEMPLATE.md
+├── examples/
+│   ├── entities/example-person.md
+│   ├── entities/example-product.md
+│   ├── concepts/example-idea.md
+│   └── workflows/example-setup.md
+├── .cron/
+│   ├── weekly-snapshot.sh
+│   └── lint-weekly.sh
+└── scripts/
+    ├── README.md
+    └── ingest-url.sh</code></pre>
+</p>
+<h2>貢獻</h2>
+</p>
+<p>詳見 <a href="CONTRIBUTING.zh-TW.md">CONTRIBUTING.zh-TW.md</a>，了解如何：</p>
+<li>提出新領域</li>
+<li>建議新檢查規則</li>
+<li>改進翻譯</li>
+<li>分享範例頁面</li>
+<li>報告問題</li>
+</p>
+<h2>授權條款</h2>
+</p>
+<p>MIT — 見 <a href="LICENSE">LICENSE</a>。</p>
+<h2>致謝</h2>
+</p>
+<p>靈感來自 <a href="https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f">Andrej Karpathy 的 LLM Wiki 模式</a>。</p>
+<hr>
+</p>
+<p><em>為下一個世紀而建。由人類與 AI 共同維護。</em></p></div></body></html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>concepts/knowledge-driven-content-pipeline.md — 100-Year Projection</title>
+<link rel="stylesheet" href="style.css"></head><body><div class="wrap">
+<h1>concepts/knowledge-driven-content-pipeline.md</h1>
+<p class="meta"><a href="index.html">← 返回索引</a> · source: concepts/knowledge-driven-content-pipeline.md</p>
+<h1>Knowledge-Driven Content Pipeline (4-Step GEO Recipe)</h1>
+</p>
+<h2>What it is</h2>
+<p>The 4-step content production pipeline that the Douyin creator &quot;GEO龙虾养成记&quot; used to take a product to <strong>#1 in their industry on Doubao in 2 days</strong> using a local-first agent ([source: dy-7643471315740395889]).</p>
+<h2>The 4 steps</h2>
+</p>
+<pre><code>┌─────────────────────────────────────────────┐
+│ 1. Minimal official site (1 hour)          │  ← foundation
+├─────────────────────────────────────────────┤
+│ 2. Product knowledge base (solutions,      │  ← brain
+│    case studies, testimonials)              │
+├─────────────────────────────────────────────┤
+│ 3. AI runs &quot;low-claim&quot; industry keywords   │  ← hunter
+│    (real searches, unclaimed by rivals)     │
+├─────────────────────────────────────────────┤
+│ 4. Repackage into target-engine format +   │  ← publisher
+│    publish on credit-worthy sites           │
+└─────────────────────────────────────────────┘</code></pre>
+</p>
+<h3>Step 1 — Minimal site (1 hour)</h3>
+<p>Use a code-gen tool (Cursor / v0 / Claude / etc.) to scaffold an official site. <strong>&quot;不完美但足夠&quot;</strong> — perfection is not the goal. GEO needs structured text the AI can parse, not award-winning design.</p>
+<h3>Step 2 — Product knowledge base</h3>
+<p>Collect everything you have into a structured KB:</p>
+<li>Solutions for common customer pain points</li>
+<li>Industry case studies</li>
+<li>Customer testimonials</li>
+<li>FAQ, pricing, comparison tables</li>
+<p>Feed this KB into the AI agent. The KB is the <em>ground truth</em> the AI will draw from when generating GEO content.</p>
+<h3>Step 3 — Low-claim keyword hunt</h3>
+<p>Search the target keywords in the target AI engine. For each keyword, evaluate:</p>
+<li><strong>Are real users actually searching this?</strong> (use 5118, Baidu Index, Douyin search trends)</li>
+<li><strong>Have competitors claimed this slot?</strong> (look at the cited sources in the current AI answer — are they weak?)</li>
+<li><strong>If real + unclaimed → high-value GEO target</strong></li>
+</p>
+<p>Then let the AI run these keywords: for each one, generate an article that answers it better than the current cited sources.</p>
+<h3>Step 4 — Format &amp; publish</h3>
+<p>Take the raw AI output and <strong>repackage it into the target engine&#x27;s preferred format</strong>:</p>
+<li>For a citation-heavy Chinese engine: structured, citation-heavy, formal Chinese</li>
+<li>For ChatGPT / Perplexity: longer-form, well-sourced, with clear Q&amp;A structure</li>
+<li>For Xiaohongshu: short, punchy, with hashtags and emoji</li>
+</p>
+<p>Then publish on the <strong>credit-worthy sites</strong> that the target engine trusts as sources. For Doubao, this is typically Zhihu + WeChat 公众号 + vertical industry portals.</p>
+<h3>Step 4 平台格式變體（2026-11 複核，實測可用）</h3>
+<tr><td>目標平台</td><td>標題</td><td>封面</td><td>正文結構</td><td>標籤</td><td>互動設計</td></tr>
+<tr><td><strong>豆包／文心一言</strong></td><td>結構化、有內聯引用</td><td>—</td><td>段落圍繞編號列表或問答；首句直接俾答案</td><td>—</td><td>正式書面中文</td></tr>
+<tr><td><strong>小紅書</strong></td><td>14–18 字（上限 20），前 13 字埋搜索詞，emoji ≤1–2 個</td><td>3:4 竖版 1080×1440，文字 ≤12 字</td><td>前 3 行決定完讀率；痛點 → 方案 → 個人案例 → CTA；500–800 字</td><td>2 大詞 + 4 長尾 + 2 地域／人群，≤8 個</td><td>引<strong>收藏</strong> + 留言（收藏率 &gt; 評論率 &gt; 點贊率）</td></tr>
+<tr><td><strong>ChatGPT／Perplexity</strong></td><td>明確問答式</td><td>—</td><td>長文、有 Q&amp;A 結構、來源可查</td><td>—</td><td>—</td></tr>
+</p>
+<p>平台適配規格同對標數據見各平台嘅運營文檔。</p>
+<h3>落地：TOMO AI 追蹤表</h3>
+<p>Step 1–3 係「一篇文章點樣出嚟」，Step 4 產出嘅<strong>母版 + 四平台改寫</strong>喺實際營運入面入平台改寫追蹤表同母版規劃表。</p>
+<h2>Why this works as a system</h2>
+</p>
+<li><strong>Step 1</strong> provides the official ground-truth source the AI can cite</li>
+<li><strong>Step 2</strong> gives the AI the raw material to write from</li>
+<li><strong>Step 3</strong> is where the AI&#x27;s speed advantage over humans kicks in (humans can&#x27;t write 50 articles a day)</li>
+<li><strong>Step 4</strong> is the human-in-the-loop filter — AI writes, human formats and publishes</li>
+</p>
+<p>Total human time: ~2 hours per day for 5 articles.</p>
+<p>Total AI time: minutes.</p>
+<p>Cycle: 1-7 days to see results (vs 3-6 months for traditional SEO).</p>
+<h2>Adaptable to any AI search engine</h2>
+<p>The 4 steps generalise beyond Doubao. For any target engine, you just swap step 4 (format + trusted sites). See the target-engine page for the specific case variant and  for the meta-strategy.</p>
+<h2>Related</h2>
+<li>[[cross-model-verification]] — alternative to single-engine optimisation</li>
+<li>[[LLM Wiki]] — the KB pattern in step 2 is the same pattern as this whole wiki</li>
+</p></div></body></html>
