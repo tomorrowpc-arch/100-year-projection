@@ -18,7 +18,7 @@ situation: Reading 小甜甜宝宝's article on making Hermes feel like a person
 **SOUL.md** is a configuration file (per the Hermes Agent convention) that defines how the AI agent should collaborate with the user over time. It is the **identity + collaboration style** of the assistant — distinct from `SKILL.md` (which defines what the agent can do).
 
 > "SOUL.md 不是让 Hermes 变得更玄。它是告诉 Hermes：以后默认按什么方式和我合作。"
-> — [source: WeChat MP article by 小甜甜宝宝](raw/articles/2026-06-15-wechat-so-ul-md-prompt.md)
+> — source: WeChat MP article by 小甜甜宝宝
 
 ## SOUL.md vs SKILL.md
 - **SKILL.md** → what the agent **can do** (capabilities: video-summary, PDF-read, image-OCR, etc.)

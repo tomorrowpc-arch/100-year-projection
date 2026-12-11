@@ -15,7 +15,7 @@ This directory contains a worked example showing what a populated `100-Year Proj
 
 1. **Read `sample-wiki/SCHEMA.md`** to see the recommended structure for a populated wiki.
 2. **Open `sample-wiki/entities/example-person.md`** to see a fully fleshed-out entity page.
-3. **Compare with the templates** in [`../entities/_TEMPLATE.md`](../entities/_TEMPLATE.md) and [`../concepts/_TEMPLATE.md`](../concepts/_TEMPLATE.md).
+3. **Compare with the templates** in [`../templates/entities/_TEMPLATE.md`](../templates/entities/_TEMPLATE.md) and [`../templates/concepts/_TEMPLATE.md`](../templates/concepts/_TEMPLATE.md).
 4. **Use the example as a reference** when you start your own wiki.
 
 ## What it demonstrates

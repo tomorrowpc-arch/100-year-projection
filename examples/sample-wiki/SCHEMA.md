@@ -1,6 +1,6 @@
 # Sample Wiki — Schema Reference
 
-> This sample wiki follows the canonical schema in [`../../../docs/SCHEMA.md`](../../../docs/SCHEMA.md).
+> This sample wiki follows the canonical schema in [`../../docs/SCHEMA.md`](../../docs/SCHEMA.md).
 >
 > Read that file for the full schema reference. Below is a quick reference of the rules this sample respects.
 
@@ -44,6 +44,6 @@ This sample has no contradictions. In a real wiki:
 
 ## Related
 
-- [`../../../docs/SCHEMA.md`](../../../docs/SCHEMA.md) — full schema
-- [`../../../docs/INTAKE_GUIDE.md`](../../../docs/INTAKE_GUIDE.md) — how to ingest
+- [`../../docs/SCHEMA.md`](../../docs/SCHEMA.md) — full schema
+- [`../../docs/INTAKE_GUIDE.md`](../../docs/INTAKE_GUIDE.md) — how to ingest
 - [`../README.md`](../README.md) — back to examples index

@@ -85,7 +85,7 @@ Total AI time: minutes.
 Cycle: 1-7 days to see results (vs 3-6 months for traditional SEO).
 
 ## Adaptable to any AI search engine
-The 4 steps generalise beyond Doubao. For any target engine, you just swap step 4 (format + trusted sites). See the target-engine page for the specific case variant and  for the meta-strategy.
+The 4 steps generalise beyond Doubao. For any target engine, you just swap step 4 (format + trusted sites). See the target-engine page for the specific case variant, and the platform-adaptation section above for the meta-strategy.
 
 ## Related
 - [[cross-model-verification]] — alternative to single-engine optimisation

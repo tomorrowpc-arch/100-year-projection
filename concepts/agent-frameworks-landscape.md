@@ -14,7 +14,7 @@ situation: Hello-Agents book crystallised the two-camps framing
 
 # Agent Frameworks Landscape (AI Native vs Software Engineering Agents)
 
-## The two camps (per [Hello-Agents (Datawhale Agent Book)](../entities/hello-agents.md))
+## The two camps (per Hello-Agents (Datawhale Agent Book))
 
 | | **Software Engineering Agents** | **AI Native Agents** |
 |---|---|---|

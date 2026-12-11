@@ -14,7 +14,36 @@ The goal is not to predict the future with certainty. The goal is to build a **t
 
 > **AI helps maintain the system. Humans remain responsible for judgment, ethics, and meaning.**
 
-[Why 100 years?](#why-100-years) · [Philosophy](#philosophy) · [Quick Start](#quick-start) · [Architecture](#architecture) · [Contributing](CONTRIBUTING.md) · [License](LICENSE)
+---
+
+## What you actually do
+
+You talk to an AI agent. The agent maintains the wiki. Three commands are the entire interface:
+
+| You say | The agent does |
+|---|---|
+| `ingest <url \| file \| transcript>` | Saves the source to `raw/` (immutable), then derives the pages it deserves and cross-links them |
+| `do I know about X?` | Searches `index.md` → `MOC.md` → page content, then answers — writing nothing unless asked |
+| `new idea: <thought>` | Files a spontaneous thought into `concepts/`, `meta/` or `life-events/` |
+
+A real session looks like this:
+
+```
+you> ingest https://example.com/urban-forecasting
+     ✓ raw/articles/2026-12-11-urban-forecasting.md
+     ✓ 3 concepts created, 1 entity updated, 7 cross-links added
+     ✓ index.md and log.md updated
+
+you> do I know about anything on transit-induced city growth?
+     ↳ recalls 2 pages, answers from them, writes nothing
+
+you> new idea: a city that spends 1% of its transport budget on walking
+     ✓ concepts/transit-budget-as-growth-lever.md
+```
+
+Everything the agent writes is plain markdown — open it in `vim`, edit it, delete it. The agent proposes; you decide.
+
+[Why 100 years?](#why-100-years) · [What you actually do](#what-you-actually-do) · [Philosophy](#philosophy) · [Quick Start](#quick-start) · [Architecture](#architecture) · [Contributing](CONTRIBUTING.md) · [License](LICENSE)
 
 ---
 
@@ -71,7 +100,8 @@ mkdir -p ~/wiki/{raw/{articles,papers,transcripts,assets,videos},entities,concep
 cp -r docs/* ~/wiki/
 cp -r templates/* ~/wiki/
 
-# 3. Customise ~/wiki/docs/SCHEMA.md for your domain
+# 3. Customise ~/wiki/SCHEMA.md for your domain
+#    (step 2 copies docs/* into ~/wiki/, so SCHEMA.md lands at the wiki root)
 
 # 4. Ingest your first source — see docs/INTAKE_GUIDE.md
 

@@ -25,7 +25,7 @@ New Hermes users' common complaint: **"Hermes 总像普通聊天"**. Symptoms:
 **Write a `[[soul-md|SOUL.md]]`** that tells Hermes how to collaborate with you by default.
 
 > "很多时候，不是 Hermes 不够聪明。而是你还没有告诉它：你希望它长期怎么和你配合。"
-> — [source: WeChat MP article](raw/articles/2026-06-15-wechat-so-ul-md-prompt.md)
+> — source: WeChat MP article
 
 ## Key insights (per the article)
 

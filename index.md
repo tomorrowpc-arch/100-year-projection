@@ -2,7 +2,7 @@
 
 > Content catalog. Every wiki page listed under its type with a one-line
 > summary. Read this first to find relevant pages for any query.
-> Last updated: 2026-11-29 | Total pages: 5
+> Last updated: 2026-12-11 | Total pages: 11
 
 ## How to use this wiki
 
@@ -28,6 +28,13 @@
 ## Concepts
 
 <!-- Ideas, techniques, methods -->
+<!-- Alphabetical within section -->
+- [agent-frameworks-landscape](concepts/agent-frameworks-landscape.md) — How AI agent frameworks divide across tiers, and where the multi-agent runtime pattern fits
+- [cross-model-verification](concepts/cross-model-verification.md) — Asking several models the same question to cross-check a claim before filing it
+- [hermes-personalisation](concepts/hermes-personalisation.md) — Making an agent feel personal: per-profile SOUL.md, skills and memory, and what belongs in each
+- [knowledge-driven-content-pipeline](concepts/knowledge-driven-content-pipeline.md) — The 4-step recipe for getting content cited by AI answer engines
+- [llm-as-zip-file](concepts/llm-as-zip-file.md) — Karpathy's metaphor: an LLM is a compressed view of the internet's text
+- [topic-switching-new-chat](concepts/topic-switching-new-chat.md) — Fresh context per topic to avoid context-window pollution
 
 ## Comparisons
 
@@ -51,4 +58,4 @@
 
 ---
 
-_Index updated: 2026-11-29 — 5 entities / 0 concepts / 5 md total_
+_Index updated: 2026-12-11 — 5 entities / 6 concepts / 11 md total_

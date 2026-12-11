@@ -29,12 +29,21 @@ SKIP_NAMES = {"SCHEMA.md", "index.md", "log.md", "MAINTENANCE.md", "INTAKE_GUIDE
 LAYER2_DIRS = ["entities", "concepts", "comparisons", "queries",
                "life-events/milestones", "life-events/people"]
 
+# Root-level framework files are part of the graph too: a dead link in
+# AGENTS.md or MOC.md is exactly as broken as a dead wikilink in a page,
+# and those files are what every agent reads first.
+ROOT_DOCS = ["AGENTS.md", "MOC.md", "index.md", "GEMINI.md"]
+
 pages = {}
 for sub in LAYER2_DIRS:
     for md in (WIKI / sub).glob("*.md"):
         if md.name in SKIP_NAMES:
             continue
         pages[md.stem] = md
+
+# Docs that are linked-to but live outside the scanned layer (e.g. the
+# framework's own docs/ folder) are known-good targets, not dead links.
+DOCS_DIR = WIKI / "docs"
 
 # Find all wikilinks (case-insensitive normalisation, ignore path-like links)
 def _is_real_page_link(target):
@@ -70,6 +79,49 @@ for stem in pages:
 for target, sources in all_links.items():
     if target not in page_norms:
         issues["broken"].append((target, sorted(sources)[:3]))
+
+# 2b. Dead relative links in root-level docs and pages.
+# A markdown link like [X](CLAUDE.md) or (raw/foo.md) points at a file that
+# must exist relative to the linking file. Report it when it does not.
+def _check_dead_links(path):
+    content = path.read_text(encoding="utf-8", errors="replace")
+    # Strip HTML comments — a link inside a comment is an illustration,
+    # not a navigation target, and must not be reported as broken.
+    content = re.sub(r"<!--.*?-->", "", content, flags=re.DOTALL)
+    found = []
+    for m in re.finditer(r"\[[^\]]*\]\(([^)\s]+)\)", content):
+        target = m.group(1).strip()
+        if target.startswith(("http://", "https://", "mailto:", "#")):
+            continue
+        # strip an optional anchor and any title
+        target = target.split("#", 1)[0].split('"')[0].strip()
+        if not target:
+            continue
+        base = path.parent
+        resolved = (base / target).resolve()
+        if resolved.exists():
+            continue
+        # A link written against the wiki root (docs/SCHEMA.md, raw/x.md)
+        # is valid when the file exists at the wiki root.
+        alt = (WIKI / target).resolve()
+        if alt.exists():
+            continue
+        # A link written without the docs/ prefix (SCHEMA.md) is valid
+        # when the file exists inside the framework's docs/ folder.
+        if DOCS_DIR.exists() and (DOCS_DIR / target).exists():
+            continue
+        found.append(target)
+    return found
+
+for root_doc in ROOT_DOCS:
+    rp = WIKI / root_doc
+    if rp.exists():
+        for target in _check_dead_links(rp):
+            issues["dead_link"].append((root_doc, target))
+
+for stem, path in pages.items():
+    for target in _check_dead_links(path):
+        issues["dead_link"].append((stem, target))
 
 # 3. Frontmatter completeness
 required = ["title", "created", "updated", "type", "tags", "sources"]

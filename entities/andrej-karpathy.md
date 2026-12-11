@@ -15,7 +15,7 @@ situation: Watching Achao's commentary on Karpathy's "How I Use LLMs"
 # Andrej Karpathy
 
 ## Overview
-Andrey Karpathy (安德烈·卡帕西) — prominent AI researcher, founding team member of OpenAI, former Director of AI at Tesla. Known for deeply technical yet accessible explanations of large language models and neural networks. His YouTube channel (especially "Neural Networks: Zero to Hero" and "How I Use LLMs") is foundational for self-taught LLM practitioners.
+Andrej Karpathy (安德烈·卡帕西) — prominent AI researcher, founding team member of OpenAI, former Director of AI at Tesla. Known for deeply technical yet accessible explanations of large language models and neural networks. His YouTube channel (especially "Neural Networks: Zero to Hero" and "How I Use LLMs") is foundational for self-taught LLM practitioners.
 
 ## 2026 新動態（2026-11-27 查證）
 

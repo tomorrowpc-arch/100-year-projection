@@ -14,7 +14,36 @@
 
 > **AI 负责辅助维护系统，人类负责判断、伦理和意义。**
 
-[为什么是 100 年？](#为什么是-100-年) · [理念](#理念) · [快速开始](#快速开始) · [架构](#架构) · [贡献](CONTRIBUTING.zh-CN.md) · [许可证](LICENSE)
+---
+
+## 你实际会做什么
+
+你和一个 AI agent 对话，agent 维护这个 wiki。三条命令就是全部界面：
+
+| 你说 | agent 做了什么 |
+|---|---|
+| `ingest <网址 \| 文件 \| 逐字稿>` | 来源存入 `raw/`（不可变），再派生值得的页面并交叉链接 |
+| `do I know about X?` | 搜 `index.md` → `MOC.md` → 页面内容，然后回答 —— 除非你要求，否则不写任何东西 |
+| `new idea: <想法>` | 把自发想法归档到 `concepts/`、`meta/` 或 `life-events/` |
+
+真实对话大概是这样：
+
+```
+你> ingest https://example.com/urban-forecasting
+     ✓ raw/articles/2026-12-11-urban-forecasting.md
+     ✓ 新增 3 个 concepts、更新 1 个 entity、加入 7 条交叉链接
+     ✓ index.md 和 log.md 已更新
+
+你> do I know about anything on transit-induced city growth?
+     ↳ 召回 2 个页面并作答，零写入
+
+你> new idea: 一座把 1% 交通预算投放在步行的城市
+     ✓ concepts/transit-budget-as-growth-lever.md
+```
+
+agent 写的全部都是纯 markdown —— 用 `vim` 打开、改、删都行。**agent 提案，你决定。**
+
+[为什么是 100 年？](#为什么是-100-年) · [你实际会做什么](#你实际会做什么) · [理念](#理念) · [快速开始](#快速开始) · [架构](#架构) · [贡献](CONTRIBUTING.zh-CN.md) · [许可证](LICENSE)
 
 ---
 
@@ -71,7 +100,8 @@ mkdir -p ~/wiki/{raw/{articles,papers,transcripts,assets,videos},entities,concep
 cp -r docs/* ~/wiki/
 cp -r templates/* ~/wiki/
 
-# 3. 根据你的领域定制 ~/wiki/docs/SCHEMA.md
+# 3. 根据你的领域定制 ~/wiki/SCHEMA.md
+#    （第 2 步已把 docs/* 复制到 ~/wiki/，所以 SCHEMA.md 在 wiki 根目录）
 
 # 4. 摄取你的第一个源 — 见 docs/INTAKE_GUIDE.zh-CN.md
 
@@ -142,6 +172,13 @@ cp -r templates/* ~/wiki/
     ├── README.md
     └── ingest-url.sh
 ```
+
+## 示例
+
+- [examples/entities/example-person.md](examples/entities/example-person.md) — 规范的实体页面
+- [examples/entities/example-product.md](examples/entities/example-product.md) — 产品实体页面
+- [examples/concepts/example-idea.md](examples/concepts/example-idea.md) — 概念页面
+- [examples/workflows/example-setup.md](examples/workflows/example-setup.md) — 完整的搭建流程
 
 ## 贡献
 
