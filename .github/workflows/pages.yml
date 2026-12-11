@@ -77,7 +77,11 @@ jobs:
           print(f'No dead internal links ({len(files)} files checked).')
           PY
 
+      # enablement lets this workflow turn Pages on for the repository when it
+      # is still disabled, using the job token instead of a personal token.
       - uses: actions/configure-pages@v5
+        with:
+          enablement: true
 
       - uses: actions/upload-pages-artifact@v3
         with:
