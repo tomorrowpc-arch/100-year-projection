@@ -1,5 +1,8 @@
 # 100-Year Projection
 
+[![Pages](https://github.com/tomorrowpc-arch/100-year-projection/actions/workflows/pages.yml/badge.svg)](https://tomorrowpc-arch.github.io/100-year-projection/)
+[![Lint](https://github.com/tomorrowpc-arch/100-year-projection/actions/workflows/lint.yml/badge.svg)](https://github.com/tomorrowpc-arch/100-year-projection/actions/workflows/lint.yml)
+
 > [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
 
 ---
@@ -176,6 +179,20 @@ cp -r templates/* ~/wiki/
     ├── README.md
     └── ingest-url.sh
 ```
+
+### 构建静态站点
+
+`docs-site/` 由 `scripts/build-site.py` 从 markdown 生成。它不依赖任何第三方库，
+只要有 Python 3 就能运行：
+
+```bash
+python3 scripts/build-site.py           # 重新构建 docs-site/
+python3 scripts/build-site.py --check   # 只报告差异，不写入
+```
+
+脚本会把所有相对 markdown 链接改写为对应的 `.html` 目标，并把 `[[wikilinks]]`
+解析为真实链接（当目标页面存在时）。GitHub Actions 会在每次 push 时重新构建，
+如果已提交的 `docs-site/` 与源文件不一致，构建会失败。
 
 ## 示例
 

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>擷取指南 — 如何向 Wiki 輸送知識 — 100-Year Projection</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<p class="crumbs"><a href="index.html">100-Year Projection</a> / docs/INTAKE_GUIDE.zh-TW.md</p>
+<h1>擷取指南 — 如何向 Wiki 輸送知識</h1>
+<blockquote><p><a href="docs_INTAKE_GUIDE.html">English</a> · <a href="docs_INTAKE_GUIDE.zh-CN.html">简体中文</a> · <a href="docs_INTAKE_GUIDE.zh-TW.html">繁體中文</a></p></blockquote>
+<blockquote><p>多種向 wiki 保存知識的方式。選擇與你手頭內容匹配的方式。</p></blockquote>
+<h2>📺 YouTube 影片</h2>
+<p><strong>你</strong>：貼上 YouTube 連結（完整 URL 或僅 ID）。 <strong>流程</strong>：</p>
+<ol><li><p>取得中繼資料（標題、頻道、時長、上傳日期）</p></li><li><p>取得自動生成或人工字幕</p></li><li><p>儲存到 <code>raw/videos/YYYY-MM-DD-{video-slug}.md</code>（中繼資料 + 轉錄稿）</p></li><li><p>識別關鍵實體和概念</p></li><li><p>更新或建立實體/概念頁面</p></li><li><p>加入 2+ wikilink，更新 <code>index.md</code>，追加到 <code>log.md</code></p></li></ol>
+<h2>📄 網頁文章（通用）</h2>
+<p><strong>你</strong>：貼上 URL。 <strong>流程</strong>：與 YouTube 流程相同，儲存到 <code>raw/articles/</code>。</p>
+<pre><code class="language-bash"># 自動化腳本：任何 HTML 文章皆可（適用於多數部落格、知乎、簡書、Medium 等）
+bash scripts/ingest-article.sh &quot;https://example.com/some-article&quot;
+PROXY=http://127.0.0.1:10808 bash scripts/ingest-article.sh &quot;https://example.com/article&quot;  # 如果被封鎖</code></pre>
+<p><strong>腳本流程</strong>：抓取 HTML → 透過網站特定正則提取（article/main/div[class*=&quot;content&quot;]）→ 輸出純文字 + 元資料。複製輸出到 <code>raw/articles/YYYY-MM-DD-{slug}.md</code>（含 frontmatter），再讓 agent 提取實體與概念。</p>
+<h2>📱 微信公眾號文章</h2>
+<p><strong>你</strong>：貼上微信公眾號 URL（<code>https://mp.weixin.qq.com/s/...</code>）。 <strong>流程</strong>：與通用網頁文章相同，儲存到 <code>raw/articles/</code>。</p>
+<pre><code class="language-bash"># 微信是最常見場景——使用專用 js_content 提取器
+PROXY=http://127.0.0.1:10808 bash scripts/ingest-article.sh &quot;https://mp.weixin.qq.com/s/uQgLUbFNLXmrVyUC89dDRw&quot;</code></pre>
+<p><strong>為何微信需要特殊處理</strong>：</p>
+<ul><li><p><code>mp.weixin.qq.com</code> 屏蔽大多數伺服器 IP 的直接 curl——<strong>必須使用代理</strong>（例如 <code>127.0.0.1:10808</code>）。</p></li><li><p>內容在 <code>&lt;div id=&quot;js_content&quot;&gt;</code> 內——腳本自動識別。</p></li><li><p>推薦使用行動端 UA 以避開桌面端反爬。</p></li><li><p>腳本從 <code>&lt;meta property=&quot;og:*&quot;&gt;</code> 標籤提取標題、作者、描述。</p></li></ul>
+<p><strong>自訂選擇器回退</strong>：如果某網站無法匹配內建提取器，編輯 <code>scripts/ingest-article.sh</code> 在回退清單（約第 65 行）新增正則模式。</p>
+<h2>🎙️ 語音備忘錄</h2>
+<p><strong>你</strong>：傳送音訊檔案（mp3、m4a、wav、ogg）。 <strong>流程</strong>：語音轉文字 → 儲存轉錄稿 → 提取重點。</p>
+<h2>📸 截圖 / 圖片</h2>
+<p><strong>你</strong>：傳送圖片。 <strong>流程</strong>：OCR + 描述 → 儲存到 <code>raw/assets/</code> → 建立/更新相關頁面。</p>
+<h2>💡 突發想法</h2>
+<p><strong>你</strong>：在聊天中告訴 AI。 <strong>流程</strong>：分類 → 歸檔到 <code>concepts/</code>、<code>meta/</code> 或 <code>life-events/</code>。</p>
+<h2>🔗 僅 URL（無上下文）</h2>
+<p><strong>你</strong>：貼上 URL。 <strong>流程</strong>：抓取內容，產生摘要，詢問是否要加入個人上下文。</p>
+<h2>📚 PDF / arXiv 論文</h2>
+<p><strong>你</strong>：傳送檔案或貼上 arXiv URL。 <strong>流程</strong>：提取文字 → 摘要 → 關鍵概念 → 交叉連結。</p>
+<h2>🤝 會議 / 訪談轉錄稿</h2>
+<p><strong>你</strong>：傳送文字檔案或貼上。 <strong>流程</strong>：識別提到的人物 → 建立/更新 <code>entities/people/</code> → 提取決策 → 若重要則標記為 <code>life-events/milestones/</code>。</p>
+<h2>🚫 何時不建立頁面</h2>
+<p>如果你的輸入是：</p>
+<ul><li><p>單次順帶提及（「X 公司很小」）</p></li><li><p>純瑣事且無 2+ 來源</p></li><li><p>無召喚價值的一次性問題</p></li></ul>
+<p>直接問問題即可，不要歸檔。</p>
+<h2>🏷️ 標籤規則（自動）</h2>
+<ul><li><p>領域標籤<strong>必備</strong>（SCHEMA.md 中 9 個之一）</p></li><li><p>子標籤選填但推薦</p></li><li><p>新標籤先加入 SCHEMA.md</p></li></ul>
+<h2>🔁 重新擷取（漂移偵測）</h2>
+<p>如果 URL 改變或想重新處理來源：</p>
+<ul><li><p>重新計算 <code>raw/</code> 內容的 SHA256</p></li><li><p>如果未變 → 跳過（冪等）</p></li><li><p>如果改變 → 標記漂移，詢問如何更新 wiki</p></li></ul>
+<h2>🎯 優先級規則</h2>
+<p>擷取時，AI 會：</p>
+<ol><li><p>先更新 <code>index.md</code> / <code>log.md</code>（導航骨幹）</p></li><li><p>然後為新人物/組織/產品建立 <code>entity/</code> 頁面</p></li><li><p>然後為新思想建立 <code>concept/</code> 頁面</p></li><li><p>僅在明確比較 2+ 事物時建立 <code>comparison/</code> 頁面</p></li><li><p>僅對值得保留的實質性回答建立 <code>query/</code> 頁面</p></li><li><p>原始想法/引用/觀察歸檔為 <code>meta/</code></p></li></ol>
+<p>如果影響超過 10 個頁面，AI 會<strong>先詢問</strong>再批次更新。</p>
+<h2>🔌 推薦工具</h2>
+<ul><li><p><strong>yt-dlp</strong> + <strong>faster-whisper</strong> 用於影片 → 轉錄稿</p></li><li><p><strong>pandoc</strong> 用於 PDF → markdown</p></li><li><p><strong>surya-ocr</strong> 或 <strong>tesseract</strong> 用於圖片 → 文字</p></li><li><p><strong>rclone</strong> 用於 OneDrive 備份</p></li></ul>
+<p>備份策略見 <a href="docs_BACKUP.html">BACKUP.md</a>，Obsidian 連線見 <a href="docs_OBSIDIAN_SETUP.html">OBSIDIAN_SETUP.md</a>。</p>
+</div>
+</body>
+</html>

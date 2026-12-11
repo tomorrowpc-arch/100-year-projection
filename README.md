@@ -1,5 +1,8 @@
 # 100-Year Projection
 
+[![Pages](https://github.com/tomorrowpc-arch/100-year-projection/actions/workflows/pages.yml/badge.svg)](https://tomorrowpc-arch.github.io/100-year-projection/)
+[![Lint](https://github.com/tomorrowpc-arch/100-year-projection/actions/workflows/lint.yml/badge.svg)](https://github.com/tomorrowpc-arch/100-year-projection/actions/workflows/lint.yml)
+
 > [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
 
 ---
@@ -183,6 +186,21 @@ This repository contains the **framework only** — no personal content.
     ├── README.md
     └── ingest-url.sh
 ```
+
+### Building the static site
+
+`docs-site/` is generated from the markdown by `scripts/build-site.py`. It has no
+third-party dependencies, so it runs anywhere Python 3 does:
+
+```bash
+python3 scripts/build-site.py           # rebuild docs-site/
+python3 scripts/build-site.py --check   # report drift without writing
+```
+
+The script rewrites every relative markdown link to its `.html` target and
+resolves `[[wikilinks]]` to real links when the target page exists. GitHub
+Actions rebuilds the site on every push and fails the build if the committed
+`docs-site/` no longer matches the sources.
 
 ## Examples
 

@@ -1,63 +1,37 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>concepts/hermes-personalisation.md — 100-Year Projection</title>
-<link rel="stylesheet" href="style.css"></head><body><div class="wrap">
-<h1>concepts/hermes-personalisation.md</h1>
-<p class="meta"><a href="index.html">← 返回索引</a> · source: concepts/hermes-personalisation.md</p>
+<title>Hermes Personalisation (Making Hermes Feel Like a Personal Assistant) — 100-Year Projection</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<p class="crumbs"><a href="index.html">100-Year Projection</a> / concepts/hermes-personalisation.md</p>
 <h1>Hermes Personalisation (Making Hermes Feel Like a Personal Assistant)</h1>
-</p>
 <h2>The problem (per the source article)</h2>
 <p>New Hermes users&#x27; common complaint: <strong>&quot;Hermes 总像普通聊天&quot;</strong>. Symptoms:</p>
-<li>Ask one thing, it answers one thing</li>
-<li>Next session, &quot;re-introduce&quot; yourself</li>
-<li>Have to re-explain preferences every time (&quot;I don&#x27;t like AI-sounding text&quot;, &quot;I want concise&quot;, &quot;先给结论&quot;, etc.)</li>
-<li>Feels like a temp customer service agent, not a personal assistant</li>
-</p>
+<ul><li><p>Ask one thing, it answers one thing</p></li><li><p>Next session, &quot;re-introduce&quot; yourself</p></li><li><p>Have to re-explain preferences every time (&quot;I don&#x27;t like AI-sounding text&quot;, &quot;I want concise&quot;, &quot;先给结论&quot;, etc.)</p></li><li><p>Feels like a temp customer service agent, not a personal assistant</p></li></ul>
 <h2>The solution</h2>
 <p><strong>Write a <code>[[soul-md|SOUL.md]]</code></strong> that tells Hermes how to collaborate with you by default.</p>
-<blockquote>&quot;很多时候，不是 Hermes 不够聪明。而是你还没有告诉它：你希望它长期怎么和你配合。&quot;</blockquote>
-<blockquote>— <a href="raw/articles/2026-06-15-wechat-so-ul-md-prompt.md">source: WeChat MP article</a></blockquote>
-</p>
+<blockquote><p>&quot;很多时候，不是 Hermes 不够聪明。而是你还没有告诉它：你希望它长期怎么和你配合。&quot; — source: WeChat MP article</p></blockquote>
 <h2>Key insights (per the article)</h2>
-</p>
 <h3>1. SOUL.md is <strong>not</strong> a &quot;wishing well&quot;</h3>
 <p>Avoid platitudes like &quot;you are the most powerful AI&quot;, &quot;you must always understand me&quot;. Hermes doesn&#x27;t change behaviour from wishes.</p>
 <h3>2. SOUL.md is <strong>concrete rules for specific situations</strong></h3>
-</p>
-<tr><td>❌ Bad (aspirational)</td><td>✅ Good (behavioural)</td></tr>
-<tr><td>&quot;You are the most powerful AI&quot;</td><td>&quot;When I say &#x27;help me write WeChat&#x27;, first judge: reader, problem, title, hook, value, follow-up&quot;</td></tr>
-<tr><td>&quot;You must understand me&quot;</td><td>&quot;If I express messily, first help me extract the main thread&quot;</td></tr>
-<tr><td>&quot;You must always give perfect answers&quot;</td><td>&quot;If uncertain, say uncertain — don&#x27;t guess about facts, versions, files, URLs&quot;</td></tr>
-</p>
+<table><thead><tr><th>❌ Bad (aspirational)</th><th>✅ Good (behavioural)</th></tr></thead><tbody><tr><td>&quot;You are the most powerful AI&quot;</td><td>&quot;When I say &#x27;help me write WeChat&#x27;, first judge: reader, problem, title, hook, value, follow-up&quot;</td></tr><tr><td>&quot;You must understand me&quot;</td><td>&quot;If I express messily, first help me extract the main thread&quot;</td></tr><tr><td>&quot;You must always give perfect answers&quot;</td><td>&quot;If uncertain, say uncertain — don&#x27;t guess about facts, versions, files, URLs&quot;</td></tr></tbody></table>
 <h3>3. The 10-rule starter template (verbatim from the article)</h3>
-<li>Conclusions first, then explain why</li>
-<li>For complex problems, framework first, then details</li>
-<li>If I express messily, first help me extract the main thread</li>
-<li>If my question is too broad, first help me rewrite it more sharply</li>
-<li>Say &quot;uncertain&quot; when not sure — don&#x27;t guess</li>
-<li>Output should be specific, copyable, executable</li>
-<li>No empty phrases, corporate-speak, marketing tone</li>
-<li>Don&#x27;t blindly agree with me — point out problems when needed</li>
-<li>For article-related tasks, default to: title, opening hook, reader value, copyable insights, follow-up hook</li>
-<li>For complex tasks, split into smaller steps — don&#x27;t dump a wall of text</li>
-</p>
+<ol><li><p>Conclusions first, then explain why</p></li><li><p>For complex problems, framework first, then details</p></li><li><p>If I express messily, first help me extract the main thread</p></li><li><p>If my question is too broad, first help me rewrite it more sharply</p></li><li><p>Say &quot;uncertain&quot; when not sure — don&#x27;t guess</p></li><li><p>Output should be specific, copyable, executable</p></li><li><p>No empty phrases, corporate-speak, marketing tone</p></li><li><p>Don&#x27;t blindly agree with me — point out problems when needed</p></li><li><p>For article-related tasks, default to: title, opening hook, reader value, copyable insights, follow-up hook</p></li><li><p>For complex tasks, split into smaller steps — don&#x27;t dump a wall of text</p></li></ol>
 <h2>Personal take</h2>
-<li>This article validates the wiki owner&#x27;s experience: pushing back (&quot;你必需有能力...&quot;) is partly because Hermes wasn&#x27;t told how to collaborate long-term</li>
-<li>The wiki pattern ([[LLM Wiki]]) is essentially the <strong>long-term memory</strong> that complements SOUL.md&#x27;s collaboration rules</li>
-<li>Future iterations: pair SOUL.md with this wiki to give Hermes <strong>identity (SOUL.md) + persistent memory (this wiki)</strong></li>
-</p>
+<ul><li><p>This article validates a common experience: pushing back (&quot;你必需有能力...&quot;) is partly because Hermes wasn&#x27;t told how to collaborate long-term</p></li><li><p>The wiki pattern (<span class="wikilink-missing">LLM Wiki</span>) is essentially the <strong>long-term memory</strong> that complements SOUL.md&#x27;s collaboration rules</p></li><li><p>Future iterations: pair SOUL.md with this wiki to give Hermes <strong>identity (SOUL.md) + persistent memory (this wiki)</strong></p></li></ul>
 <h2>2026-11-27 複核：呢套嘢實際點落地</h2>
 <p>文章講嘅「寫一份 SOUL.md」喺 Hermes 上<strong>唔夠用</strong> — 真正 personalisation 要四層：</p>
-<tr><td>層</td><td>檔案</td><td>載入時機</td><td>承載</td></tr>
-<tr><td>人格 + 協作規則</td><td><code>SOUL.md</code></td><td>每個 session 開始</td><td>點做事、語氣、邊界</td></tr>
-<tr><td>用戶偏好 + 授權規則</td><td><code>memories/USER.md</code></td><td>每個 session 開始</td><td>語言、風格、授權紅線</td></tr>
-<tr><td>事實性記憶</td><td><code>memories/MEMORY.md</code></td><td>每個 session 開始</td><td>具體事實（低頻但要準）</td></tr>
-<tr><td>長期知識</td><td>本 wiki <code>~/wiki/</code></td><td>按需（skill / 手動讀）</td><td>終身知識、決策記錄</td></tr>
-</p>
+<table><thead><tr><th>層</th><th>檔案</th><th>載入時機</th><th>承載</th></tr></thead><tbody><tr><td>人格 + 協作規則</td><td><code>SOUL.md</code></td><td>每個 session 開始</td><td>點做事、語氣、邊界</td></tr><tr><td>用戶偏好 + 授權規則</td><td><code>memories/USER.md</code></td><td>每個 session 開始</td><td>語言、風格、授權紅線</td></tr><tr><td>事實性記憶</td><td><code>memories/MEMORY.md</code></td><td>每個 session 開始</td><td>具體事實（低頻但要準）</td></tr><tr><td>長期知識</td><td>本 wiki <code>~/wiki/</code></td><td>按需（skill / 手動讀）</td><td>終身知識、決策記錄</td></tr></tbody></table>
 <p><strong>最重要嘅新教訓（多 profile）</strong>：Hermes v0.22 起，SOUL.md、Skills、memory <strong>全部 per-profile</strong>。一個 profile 嘅 personality 唔會漏到另一個。所以「寫一次 SOUL.md 就全公司通用」係錯覺 — 每個 agent 都要自己一份，而且每個 agent 都需要自己嘅 shared-knowledge layer 同 registry，否則重啟之後協作規則就會斷。</p>
 <p>另外，原文「用 <code>[[soul-md|SOUL.md]]</code> 定義人設」而家要加一句：<strong>SOUL.md 唔應該塞事實</strong>（因為 memory 預算同 wiki 先係事實嘅位置）。SOUL.md 只放「遇到 X 情況時做 Y」。</p>
 <h2>Related</h2>
-<li>[[soul-md]] — the config file itself</li>
-<li>[[LLM Wiki]] — the long-term memory complement</li>
-<li>[[agent-frameworks-landscape]] — Hermes in the broader landscape</li>
-</p></div></body></html>
+<ul><li><p><a href="entities_soul-md.html">soul-md</a> — the config file itself</p></li><li><p><span class="wikilink-missing">LLM Wiki</span> — the long-term memory complement</p></li><li><p><a href="concepts_agent-frameworks-landscape.html">agent-frameworks-landscape</a> — Hermes in the broader landscape</p></li></ul>
+</div>
+</body>
+</html>

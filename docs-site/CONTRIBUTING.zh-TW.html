@@ -1,50 +1,31 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CONTRIBUTING.zh-TW.md — 100-Year Projection</title>
-<link rel="stylesheet" href="style.css"></head><body><div class="wrap">
-<h1>CONTRIBUTING.zh-TW.md</h1>
-<p class="meta"><a href="index.html">← 返回索引</a> · source: CONTRIBUTING.zh-TW.md</p>
+<title>貢獻指南 — 100-Year Projection</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<p class="crumbs"><a href="index.html">100-Year Projection</a> / CONTRIBUTING.zh-TW.md</p>
 <h1>貢獻指南</h1>
-</p>
-<blockquote><a href="CONTRIBUTING.md">English</a> · <a href="CONTRIBUTING.zh-CN.md">简体中文</a> · <a href="CONTRIBUTING.zh-TW.md">繁體中文</a></blockquote>
-</p>
+<blockquote><p><a href="CONTRIBUTING.html">English</a> · <a href="CONTRIBUTING.zh-CN.html">简体中文</a> · <a href="CONTRIBUTING.zh-TW.html">繁體中文</a></p></blockquote>
 <p>感謝您有興趣讓 <strong>100-Year Projection</strong> 變得更好。本文件介紹如何提議變更、提交 issue 和 pull request。</p>
 <h2>快速連結</h2>
-</p>
-<li><a href="#行為準則">行為準則</a></li>
-<li><a href="#提交-issue">提交 issue</a></li>
-<li><a href="#提議變更">提議變更</a></li>
-<li><a href="#提交-pull-request">提交 pull request</a></li>
-<li><a href="#翻譯貢獻">翻譯貢獻</a></li>
-<li><a href="#風格指南">風格指南</a></li>
-</p>
+<ul><li><p>行為準則</p></li><li><p>提交 issue</p></li><li><p>提議變更</p></li><li><p>提交 pull request</p></li><li><p>翻譯貢獻</p></li><li><p>風格指南</p></li></ul>
 <h2>行為準則</h2>
-</p>
 <p>參與本專案即表示您同意保持尊重、建設性的態度。我們歡迎所有背景的貢獻者。歡迎分歧；不歡迎人身攻擊。</p>
 <h2>提交 issue</h2>
-</p>
 <p>在開啟 issue 之前：</p>
-<li><strong>搜尋已有 issue</strong> —— 你的問題可能已有答案。</li>
-<li><strong>查看文件</strong> —— <a href="docs/SCHEMA.md">SCHEMA.md</a> 和 <a href="docs/INTAKE_GUIDE.md">INTAKE_GUIDE.md</a> 涵蓋大多數工作流程。</li>
-</p>
+<ol><li><p><strong>搜尋已有 issue</strong> —— 你的問題可能已有答案。</p></li><li><p><strong>查看文件</strong> —— <a href="docs_SCHEMA.html">SCHEMA.md</a> 和 <a href="docs_INTAKE_GUIDE.html">INTAKE_GUIDE.md</a> 涵蓋大多數工作流程。</p></li></ol>
 <p>開啟 issue 時，請包含：</p>
-<li><strong>你想做什麼</strong>（一句話）</li>
-<li><strong>發生了什麼</strong>（一句話）</li>
-<li><strong>你期望什麼</strong>（一句話）</li>
-<li><strong>重現步驟</strong>（編號列表，附檔案路徑和指令）</li>
-<li><strong>環境</strong> —— 作業系統、shell、Hermes 版本、代理設定</li>
-</p>
+<ul><li><p><strong>你想做什麼</strong>（一句話）</p></li><li><p><strong>發生了什麼</strong>（一句話）</p></li><li><p><strong>你期望什麼</strong>（一句話）</p></li><li><p><strong>重現步驟</strong>（編號列表，附檔案路徑和指令）</p></li><li><p><strong>環境</strong> —— 作業系統、shell、Hermes 版本、代理設定</p></li></ul>
 <h2>提議變更</h2>
-</p>
 <p>對於新領域、新檢查規則或分類體系變更：</p>
-<li><strong>先開 issue</strong> —— 用 1-2 段描述提議</li>
-<li><strong>等待回饋</strong> —— 維護者會在 ~1 週內回覆</li>
-<li><strong>起草變更</strong> —— 編輯 <code>docs/</code> 中相關的 <code>.md</code> 檔案</li>
-<li><strong>提交 PR</strong> —— 關聯到該 issue</li>
-</p>
+<ol><li><p><strong>先開 issue</strong> —— 用 1-2 段描述提議</p></li><li><p><strong>等待回饋</strong> —— 維護者會在 ~1 週內回覆</p></li><li><p><strong>起草變更</strong> —— 編輯 <code>docs/</code> 中相關的 <code>.md</code> 檔案</p></li><li><p><strong>提交 PR</strong> —— 關聯到該 issue</p></li></ol>
 <h2>提交 pull request</h2>
-</p>
-<pre><code># 1. 在 GitHub 上 fork 倉庫
+<pre><code class="language-bash"># 1. 在 GitHub 上 fork 倉庫
 
 # 2. 複製你的 fork
 git clone https://github.com/yourname/100-year-projection.git
@@ -68,45 +49,21 @@ git commit -m &quot;feat: add new domain &#x27;X&#x27; with 7 sub-tags&quot;
 # 7. 推送並開 PR
 git push origin feat/your-feature-name
 gh pr create --title &quot;...&quot; --body &quot;...&quot;</code></pre>
-</p>
 <p>PR 標題格式：<code>&lt;類型&gt;: &lt;簡短描述&gt;</code></p>
-<li><code>feat:</code> — 新功能</li>
-<li><code>fix:</code> — 錯誤修復</li>
-<li><code>docs:</code> — 僅文件</li>
-<li><code>refactor:</code> — 重構</li>
-<li><code>i18n:</code> — 翻譯</li>
-<li><code>chore:</code> — 工具、建置</li>
-</p>
+<ul><li><p><code>feat:</code> — 新功能</p></li><li><p><code>fix:</code> — 錯誤修復</p></li><li><p><code>docs:</code> — 僅文件</p></li><li><p><code>refactor:</code> — 重構</p></li><li><p><code>i18n:</code> — 翻譯</p></li><li><p><code>chore:</code> — 工具、建置</p></li></ul>
 <h2>翻譯貢獻</h2>
-</p>
 <p>我們接受 4 個核心文件的翻譯（<code>README</code>、<code>CONTRIBUTING</code>、<code>SCHEMA</code>、<code>INTAKE_GUIDE</code>）。其他文件可在社群有明確需求時新增。</p>
 <p>步驟：</p>
-<li>將英文檔案複製到 <code>&lt;name&gt;.zh-CN.md</code> 或 <code>&lt;name&gt;.zh-TW.md</code></li>
-<li><strong>就地翻譯</strong> —— 保持章節標題、指令範例、連結目標完全一致</li>
-<li>加入 &quot;Last updated: YYYY-MM-DD&quot; 頁尾</li>
-<li>提 PR</li>
-</p>
+<ol><li><p>將英文檔案複製到 <code>&lt;name&gt;.zh-CN.md</code> 或 <code>&lt;name&gt;.zh-TW.md</code></p></li><li><p><strong>就地翻譯</strong> —— 保持章節標題、指令範例、連結目標完全一致</p></li><li><p>加入 &quot;Last updated: YYYY-MM-DD&quot; 頁尾</p></li><li><p>提 PR</p></li></ol>
 <p>對於互為翻譯的多語系文件，<strong>結構對等</strong>比文筆更重要 —— 譯者應該能並排 diff 兩個檔案，看到相同的標題、相同的程式碼區塊、相同的範例輸出。</p>
 <h2>風格指南</h2>
-</p>
-<li><strong>語氣</strong>：精確、樂觀、不浮誇</li>
-<li><strong>視角</strong>：第一人稱複數（「我們」、「本專案」），不用第一人稱單數</li>
-<li><strong>格式</strong>：CommonMark markdown，不用 HTML</li>
-<li><strong>程式碼區塊</strong>：總是指定語言（<code> </code>`<code>bash </code>、<code> </code>`<code>yaml </code>、<code> </code>`<code>python </code>）</li>
-<li><strong>連結</strong>：優先相對連結（<code>../SCHEMA.md</code>），少用絕對 URL</li>
-<li><strong>長度</strong>：單一文件不超過 400 行；超出要拆分</li>
-<li><strong>前置元資料</strong>：選填，但範例檔案建議加上</li>
-</p>
+<ul><li><p><strong>語氣</strong>：精確、樂觀、不浮誇</p></li><li><p><strong>視角</strong>：第一人稱複數（「我們」、「本專案」），不用第一人稱單數</p></li><li><p><strong>格式</strong>：CommonMark markdown，不用 HTML</p></li><li><p><strong>程式碼區塊</strong>：總是指定語言（<code> </code>`<code>bash </code>、<code> </code>`<code>yaml </code>、<code> </code>`<code>python </code>）</p></li><li><p><strong>連結</strong>：優先相對連結（<code>../SCHEMA.md</code>），少用絕對 URL</p></li><li><p><strong>長度</strong>：單一文件不超過 400 行；超出要拆分</p></li><li><p><strong>前置元資料</strong>：選填，但範例檔案建議加上</p></li></ul>
 <h2>審查流程</h2>
-</p>
-<li><strong>首次回應</strong>：1 週內</li>
-<li><strong>審查輪次</strong>：1-2 輪</li>
-<li><strong>合併標準</strong>：通過 lint、至少一個批准 review、無未解決留言</li>
-<li><strong>回移植</strong>：錯誤修復回移植到 <code>main</code>；新功能只在 <code>main</code> 上線</li>
-</p>
+<ul><li><p><strong>首次回應</strong>：1 週內</p></li><li><p><strong>審查輪次</strong>：1-2 輪</p></li><li><p><strong>合併標準</strong>：通過 lint、至少一個批准 review、無未解決留言</p></li><li><p><strong>回移植</strong>：錯誤修復回移植到 <code>main</code>；新功能只在 <code>main</code> 上線</p></li></ul>
 <h2>致謝</h2>
-</p>
-<p>貢獻者將列於 <a href="README.md">README.md</a> 和我們的 CHANGELOG。重大貢獻可獲得提交權限。</p>
+<p>貢獻者將列於 <a href="README.html">README.md</a> 和我們的 CHANGELOG。重大貢獻可獲得提交權限。</p>
 <h2>有問題？</h2>
-</p>
-<p>開 issue，或寄信至 <strong>leo@tomopc.com</strong>（專案維護者）。</p></div></body></html>
+<p>開 issue，或寄信至 <strong>leo@tomopc.com</strong>（專案維護者）。</p>
+</div>
+</body>
+</html>

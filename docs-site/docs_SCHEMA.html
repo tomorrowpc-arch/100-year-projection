@@ -1,44 +1,25 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>docs/SCHEMA.md — 100-Year Projection</title>
-<link rel="stylesheet" href="style.css"></head><body><div class="wrap">
-<h1>docs/SCHEMA.md</h1>
-<p class="meta"><a href="index.html">← 返回索引</a> · source: docs/SCHEMA.md</p>
+<title>Wiki Schema — 100-Year Projection</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<p class="crumbs"><a href="index.html">100-Year Projection</a> / docs/SCHEMA.md</p>
 <h1>Wiki Schema</h1>
-</p>
-<blockquote><a href="SCHEMA.md">English</a> · <a href="SCHEMA.zh-CN.md">简体中文</a> · <a href="SCHEMA.zh-TW.md">繁體中文</a></blockquote>
-</p>
-<blockquote>Conventions, structure, and rules for the self-growing wiki.</blockquote>
-<blockquote>Last revised: 2026-06-14</blockquote>
-</p>
+<blockquote><p><a href="docs_SCHEMA.html">English</a> · <a href="docs_SCHEMA.zh-CN.html">简体中文</a> · <a href="docs_SCHEMA.zh-TW.html">繁體中文</a></p></blockquote>
+<blockquote><p>Conventions, structure, and rules for the self-growing wiki. Last revised: 2026-06-14</p></blockquote>
 <h2>Domain</h2>
-</p>
 <p>This wiki is a <strong>personal lifetime knowledge base</strong> covering 9 life domains. Every entry should be retrievable in seconds via:</p>
-<li>Direct filename lookup</li>
-<li>Wikilink navigation</li>
-<li>Tag filtering</li>
-<li>Full-text search</li>
-<li>(Future) Semantic RAG via local LLM</li>
-</p>
+<ol><li><p>Direct filename lookup</p></li><li><p>Wikilink navigation</p></li><li><p>Tag filtering</p></li><li><p>Full-text search</p></li><li><p>(Future) Semantic RAG via local LLM</p></li></ol>
 <h2>The 9-Domain Taxonomy</h2>
-</p>
-<tr><td>Domain</td><td>Primary Tag</td><td>Sub-tags</td><td>What goes here</td></tr>
-<tr><td>---</td><td>---</td><td><code>---</code></td><td>---</td></tr>
-<tr><td>Personal Growth</td><td><code>self-growth</code></td><td><code>learning</code>, <code>philosophy</code>, <code>psychology</code>, <code>habits</code>, <code>productivity</code></td><td>自我成長、學習方法、心法、習慣系統</td></tr>
-<tr><td>Health</td><td><code>health</code></td><td><code>fitness</code>, <code>nutrition</code>, <code>sleep</code>, <code>mental-health</code>, <code>medical</code></td><td>健身、飲食、睡眠、心理健康、病歷</td></tr>
-<tr><td>Finance</td><td><code>finance</code></td><td><code>investing</code>, <code>tax</code>, <code>real-estate</code>, <code>insurance</code>, <code>crypto</code></td><td>投資、稅務、買樓、保險、加密貨幣</td></tr>
-<tr><td>Career &amp; Business</td><td><code>career</code></td><td><code>ai-services</code>, <code>sales</code>, <code>mgmt</code>, <code>legal</code>, <code>marketing</code>, <code>brand</code>, <code>company</code>, <code>product</code>, <code>product-strategy</code>, <code>content-creator</code>, <code>content-source</code>, <code>geo</code>, <code>seo</code>, <code>acquired</code></td><td>事業、業務、客戶、報價、行銷</td></tr>
-<tr><td>Relationships</td><td><code>relationships</code></td><td><code>family</code>, <code>friends</code>, <code>networking</code>, <code>romance</code></td><td>家人、朋友、人脈、感情</td></tr>
-<tr><td>Hobbies</td><td><code>hobbies</code></td><td><code>travel</code>, <code>food</code>, <code>music</code>, <code>photography</code>, <code>gaming</code>, <code>reading</code></td><td>旅行、飲食、音樂、攝影、遊戲、閱讀</td></tr>
-<tr><td>Tech &amp; AI</td><td><code>tech</code></td><td><code>ai</code>, <code>software</code>, <code>hardware</code>, <code>automation</code>, <code>security</code>, <code>web</code>, <code>agent</code>, <code>ai-agent</code>, <code>llm</code>, <code>framework</code>, <code>architecture</code>, <code>configuration</code>, <code>prompt-engineering</code>, <code>verification</code>, <code>knowledge-representation</code>, <code>workflow</code>, <code>personal-assistant</code>, <code>personalisation</code>, <code>ux</code>, <code>open-source</code>, <code>comparison</code>, <code>landscape</code>, <code>hermes</code>, <code>hermes-skill</code>, <code>soul</code>, <code>knowledge-base</code>, <code>chinese</code>, <code>china</code>, <code>openai</code>, <code>tesla</code>, <code>person</code>, <code>founder</code>, <code>ai-researcher</code>, <code>karpathy</code>, <code>book</code>, <code>education</code></td><td>AI、科技、軟件、硬件、自動化、安全</td></tr>
-<tr><td>Life Events</td><td><code>life-events</code></td><td><code>milestones</code>, <code>travel-log</code>, <code>decisions</code>, <code>memories</code>, <code>decision-making</code></td><td>重要時刻、旅行記錄、重大決定、回憶</td></tr>
-<tr><td>Meta</td><td><code>meta</code></td><td><code>quote</code>, <code>idea</code>, <code>prediction</code>, <code>observation</code>, <code>question</code>, <code>todo</code></td><td>想法、quote、預測、觀察、待回答問題、待辦</td></tr>
-</p>
 <p><strong>Rule</strong>: every tag on a page must appear in this taxonomy. If a new tag is needed, add it here FIRST, then use it.</p>
 <h2>Frontmatter Spec</h2>
-</p>
 <p>Every wiki page MUST start with YAML frontmatter:</p>
-<pre><code>---
+<pre><code class="language-yaml">---
 title: Page Title
 created: YYYY-MM-DD
 updated: YYYY-MM-DD
@@ -57,89 +38,24 @@ confidence: low | medium | high
 contested: true
 contradictions: [other-page-slug]
 ---</code></pre>
-</p>
 <p><strong>Field guide</strong>:</p>
-<li><code>encountered_on</code> is the <strong>most important</strong> — when this knowledge entered your life</li>
-<li><code>emotional_context</code> + <code>situation</code> — preserve the <em>experience</em> of learning</li>
-<li><code>sensitivity: private</code> — health/finance/relationship, encrypted in backup</li>
-<li><code>importance: high</code> — life-defining insights, never auto-archived</li>
-<li><code>confidence</code> — your current trust level</li>
-<li><code>contested</code> — flag honestly</li>
-</p>
+<ul><li><p><code>encountered_on</code> is the <strong>most important</strong> — when this knowledge entered your life</p></li><li><p><code>emotional_context</code> + <code>situation</code> — preserve the <em>experience</em> of learning</p></li><li><p><code>sensitivity: private</code> — health/finance/relationship, encrypted in backup</p></li><li><p><code>importance: high</code> — life-defining insights, never auto-archived</p></li><li><p><code>confidence</code> — your current trust level</p></li><li><p><code>contested</code> — flag honestly</p></li></ul>
 <h2>Page Thresholds</h2>
-</p>
-<li><strong>CREATE a page</strong> when: 2+ sources mention it, OR central to 1 source, OR a life event</li>
-<li><strong>ADD to existing page</strong> when: a source mentions an existing entity</li>
-<li><strong>DON&#x27;T CREATE</strong> for: passing mentions, trivia, outside 9 domains</li>
-<li><strong>SPLIT a page</strong> when it exceeds ~200 lines</li>
-<li><strong>ARCHIVE</strong> when: superseded, AND <code>importance</code> is <code>low</code>/<code>medium</code> (never <code>high</code>)</li>
-</p>
+<ul><li><p><strong>CREATE a page</strong> when: 2+ sources mention it, OR central to 1 source, OR a life event</p></li><li><p><strong>ADD to existing page</strong> when: a source mentions an existing entity</p></li><li><p><strong>DON&#x27;T CREATE</strong> for: passing mentions, trivia, outside 9 domains</p></li><li><p><strong>SPLIT a page</strong> when it exceeds ~200 lines</p></li><li><p><strong>ARCHIVE</strong> when: superseded, AND <code>importance</code> is <code>low</code>/<code>medium</code> (never <code>high</code>)</p></li></ul>
 <h2>Type Definitions</h2>
-</p>
-<tr><td>Type</td><td>Purpose</td><td><code>Example</code></td></tr>
-<tr><td>---</td><td>---</td><td><code>---</code></td></tr>
-<tr><td><strong>entity</strong></td><td>People, orgs, products, places</td><td><code>entities/person.md</code></td></tr>
-<tr><td><strong>concept</strong></td><td>Ideas, techniques, methods</td><td><code>concepts/idea.md</code></td></tr>
-<tr><td><strong>comparison</strong></td><td>Side-by-side analyses</td><td><code>comparisons/x-vs-y.md</code></td></tr>
-<tr><td><strong>query</strong></td><td>Substantial answer worth keeping</td><td><code>queries/answer.md</code></td></tr>
-<tr><td><strong>summary</strong></td><td>Distilled overview</td><td><code>concepts/_summaries/x.md</code></td></tr>
-<tr><td><strong>life-event</strong></td><td>Personal milestones</td><td><code>life-events/milestones/2026.md</code></td></tr>
-</p>
 <h2>Update Policy</h2>
-</p>
 <p>When new information contradicts existing content:</p>
-<li><strong>Check dates</strong> — newer sources generally supersede older</li>
-<li><strong>If contradictory</strong>, note BOTH positions with dates and sources</li>
-<li><strong>Mark in frontmatter</strong>:</li>
-<p>   ```yaml</p>
-<p>   contested: true</p>
-<p>   contradictions: [other-page-slug]</p>
-<p>   ```</p>
-<li><strong>Flag for review</strong> in lint report</li>
-<li><strong>Quote your past self</strong> — when you changed your mind, preserve what you previously believed</li>
-</p>
+<ol><li><p><strong>Check dates</strong> — newer sources generally supersede older</p></li><li><p><strong>If contradictory</strong>, note BOTH positions with dates and sources</p></li><li><p><strong>Mark in frontmatter</strong>: ``<code>yaml contested: true contradictions: [other-page-slug] </code>``</p></li><li><p><strong>Flag for review</strong> in lint report</p></li><li><p><strong>Quote your past self</strong> — when you changed your mind, preserve what you previously believed</p></li></ol>
 <h2>Cross-link Rules</h2>
-</p>
-<li>Every new page MUST have at least <strong>2 outbound <code>[[wikilinks]]</code></strong></li>
-<li>Update existing pages to <strong>link back</strong> to the new page</li>
-<li>This is the difference between a growing wiki and a pile of orphan files</li>
-</p>
+<ul><li><p>Every new page MUST have at least <strong>2 outbound <code>[[wikilinks]]</code></strong></p></li><li><p>Update existing pages to <strong>link back</strong> to the new page</p></li><li><p>This is the difference between a growing wiki and a pile of orphan files</p></li></ul>
 <h2>Lint Rules (run weekly)</h2>
-</p>
-<tr><td>Check</td><td>Severity</td><td><code>Action</code></td></tr>
-<tr><td>---</td><td>---</td><td><code>---</code></td></tr>
-<tr><td>Orphan pages (no inbound links)</td><td>medium</td><td><code>Suggest 2+ wikilinks to add</code></td></tr>
-<tr><td>Broken wikilinks</td><td>high</td><td><code>Either create the page or remove the link</code></td></tr>
-<tr><td>Missing frontmatter</td><td>high</td><td><code>Add required fields</code></td></tr>
-<tr><td>Tags not in taxonomy</td><td>high</td><td><code>Add to SCHEMA.md or replace</code></td></tr>
-<tr><td>Stale content (&gt;180 days no update)</td><td>low</td><td><code>Review and update or archive</code></td></tr>
-<tr><td><code>contested: true</code> pages</td><td>review</td><td><code>Human review queue</code></td></tr>
-<tr><td><code>importance: high</code> count</td><td>meta</td><td><code>Should be &lt;20% of total pages</code></td></tr>
-<tr><td>Page size &gt; 200 lines</td><td>medium</td><td><code>Split into sub-topic</code></td></tr>
-<tr><td>Source drift (raw/ SHA mismatch)</td><td>low</td><td><code>Re-ingest the source</code></td></tr>
-<tr><td>Log.md &gt; 500 entries</td><td>meta</td><td><code>Rotate to </code>log-YYYY.md``</td></tr>
-</p>
 <h2>Longevity Rules (50+ year scale)</h2>
-</p>
-<li><strong>Format</strong>: pure markdown + YAML</li>
-<li><strong>No app dependency</strong>: works in <code>cat</code>, <code>vim</code>, <code>nano</code>, anything</li>
-<li><strong>No proprietary data structures</strong>: <code>.obsidian/</code> config is NOT source of truth</li>
-<li><strong>Backup</strong>: git + cloud + offline mirror</li>
-<li><strong>Format migration</strong>: if markdown ever becomes obsolete, one migration script lifts to next format</li>
-<li><strong>Convention drift</strong>: this SCHEMA.md is the single source of truth</li>
-</p>
+<ul><li><p><strong>Format</strong>: pure markdown + YAML</p></li><li><p><strong>No app dependency</strong>: works in <code>cat</code>, <code>vim</code>, <code>nano</code>, anything</p></li><li><p><strong>No proprietary data structures</strong>: <code>.obsidian/</code> config is NOT source of truth</p></li><li><p><strong>Backup</strong>: git + cloud + offline mirror</p></li><li><p><strong>Format migration</strong>: if markdown ever becomes obsolete, one migration script lifts to next format</p></li><li><p><strong>Convention drift</strong>: this SCHEMA.md is the single source of truth</p></li></ul>
 <h2>Pitfalls (do NOT do)</h2>
-</p>
-<li>❌ Modify files in <code>raw/</code> — sources are immutable</li>
-<li>❌ Create pages for trivia — follow Page Thresholds</li>
-<li>❌ Create isolated pages — every page needs 2+ wikilinks</li>
-<li>❌ Use tags outside taxonomy — add to SCHEMA.md first</li>
-<li>❌ Skip <code>index.md</code> and <code>log.md</code> updates — they&#x27;re the navigational backbone</li>
-<li>❌ Trust a single source for a high-importance claim</li>
-<li>❌ Lose context — always capture <code>emotional_context</code> and <code>situation</code></li>
-<li>❌ Delete a page — archive to <code>_archive/</code></li>
-</p>
+<ul><li><p>❌ Modify files in <code>raw/</code> — sources are immutable</p></li><li><p>❌ Create pages for trivia — follow Page Thresholds</p></li><li><p>❌ Create isolated pages — every page needs 2+ wikilinks</p></li><li><p>❌ Use tags outside taxonomy — add to SCHEMA.md first</p></li><li><p>❌ Skip <code>index.md</code> and <code>log.md</code> updates — they&#x27;re the navigational backbone</p></li><li><p>❌ Trust a single source for a high-importance claim</p></li><li><p>❌ Lose context — always capture <code>emotional_context</code> and <code>situation</code></p></li><li><p>❌ Delete a page — archive to <code>_archive/</code></p></li></ul>
 <hr>
-</p>
 <p>_Revision log:_</p>
-<li>_2026-06-14 — initial release (3-language version)_</li></div></body></html>
+<ul><li><p>_2026-06-14 — initial release (3-language version)_</p></li></ul>
+</div>
+</body>
+</html>

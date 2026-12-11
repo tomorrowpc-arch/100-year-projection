@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>100-Year Projection — Obsidian Setup — 100-Year Projection</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<p class="crumbs"><a href="index.html">100-Year Projection</a> / docs/OBSIDIAN_SETUP.md</p>
+<h1>100-Year Projection — Obsidian Setup</h1>
+<blockquote><p>How to connect Obsidian (your existing note app) to <code>~/wiki/</code> so you get graph view, backlinks, and search over the wiki.</p></blockquote>
+<h2>Option A: Obsidian opens <code>~/wiki/</code> directly as a vault (recommended)</h2>
+<p>Best when you can access the server filesystem from your Mac, OR you sync <code>~/wiki/</code> to a local folder via OneDrive.</p>
+<p><strong>Setup</strong>:</p>
+<ol><li><p>On your Mac, install <a href="https://obsidian.md">Obsidian</a></p></li><li><p>Make sure your Mac has <code>~/wiki/</code> synced (via OneDrive — see BACKUP.md)</p></li><li><p>Open Obsidian → &quot;Open folder as vault&quot; → navigate to your local <code>~/wiki/</code></p></li><li><p>Obsidian indexes the wiki. You now have:</p></li><li><p>Graph view (network of wikilinks)</p></li><li><p>Backlinks (every page shows what links to it)</p></li><li><p>Full-text search</p></li><li><p>Dataview queries (with plugin)</p></li></ol>
+<p><strong>Pros</strong>: simple, no extra software. <strong>Cons</strong>: your wiki must be on the local Mac (which it is, via OneDrive sync).</p>
+<h2>Option B: Mount <code>~/wiki/</code> from server to Mac (real-time)</h2>
+<p>Best when you want every agent edit to appear instantly in Obsidian without waiting for OneDrive sync.</p>
+<p><strong>Setup</strong> (using SSHFS over local network):</p>
+<pre><code class="language-bash"># On your Mac
+brew install macfuse sshfs
+mkdir -p ~/mnt/wiki
+sshfs user@your-server:/home/user/wiki ~/mnt/wiki -o reconnect,defer_permissions
+# Then Obsidian → &quot;Open folder as vault&quot; → ~/mnt/wiki</code></pre>
+<p><strong>Pros</strong>: zero-lag, every agent change immediately visible. <strong>Cons</strong>: requires the server to be online; only works on local network (or via Tailscale).</p>
+<h2>Recommended setup for you</h2>
+<p><strong>Go with Option A (OneDrive sync + Obsidian on Mac)</strong>:</p>
+<ol><li><p>Set up <code>rclone</code> on server to sync to OneDrive (BACKUP.md has steps)</p></li><li><p>Install <a href="https://www.microsoft.com/en-us/microsoft-365/onedrive/download">Microsoft OneDrive app</a> on Mac</p></li><li><p>OneDrive syncs <code>~/wiki/</code> to <code>~/OneDrive/100-year-projection/</code> (or similar) on Mac</p></li><li><p>Obsidian on Mac → &quot;Open folder as vault&quot; → <code>~/OneDrive/100-year-projection/</code></p></li><li><p>Done. Every 6 hours, wiki updates appear in Obsidian.</p></li></ol>
+<p>For iPhone:</p>
+<ul><li><p>Install Obsidian iOS</p></li><li><p>Set up Obsidian Sync (paid, ~$4/mo) OR open the same folder via Files app</p></li><li><p>Obsidian iOS will index it for reading on the go</p></li></ul>
+<h2>Once Obsidian is connected, recommended plugins</h2>
+<h3>Dataview (must-have)</h3>
+<p>Lets you query the wiki like a database. Frontmatter becomes filterable columns.</p>
+<p><strong>Useful queries</strong> (paste into Dataview blocks):</p>
+<pre><code class="language-dataview">TABLE encountered_on, importance
+FROM &quot;entities&quot; OR &quot;concepts&quot;
+WHERE importance = &quot;high&quot;
+SORT encountered_on DESC</code></pre>
+<blockquote><p>All <code>importance: high</code> pages, sorted by when you first learned them.</p></blockquote>
+<pre><code class="language-dataview">TABLE type, tags, updated
+FROM &quot;&quot;
+WHERE type = &quot;life-event&quot;
+SORT created DESC
+LIMIT 20</code></pre>
+<blockquote><p>Last 20 life events.</p></blockquote>
+<pre><code class="language-dataview">LIST
+FROM &quot;raw/articles&quot;
+SORT file.name DESC
+LIMIT 10</code></pre>
+<blockquote><p>Recently ingested raw sources.</p></blockquote>
+<pre><code class="language-dataview">TABLE sensitivity, importance
+FROM &quot;&quot;
+WHERE sensitivity = &quot;private&quot;
+SORT updated DESC</code></pre>
+<blockquote><p>All private (encrypted in backup) pages.</p></blockquote>
+<h3>Graph Analysis (optional)</h3>
+<p>Enhances the built-in graph view — shows clusters, filters, colors by tag.</p>
+<h3>Templater (optional)</h3>
+<p>Auto-fill frontmatter when creating a new page. Use the docs/SCHEMA.md spec as a template.</p>
+<h2>Troubleshooting</h2>
+<table><thead><tr><th>Problem</th><th>Solution</th></tr></thead><tbody><tr><td>Obsidian doesn&#x27;t see the wiki</td><td>Make sure you opened it as a vault, not just a folder</td></tr><tr><td>Wikilinks don&#x27;t render</td><td>Settings → Files &amp; Links → &quot;Detect all file extensions&quot; + &quot;Use <span class="wikilink-missing">Wikilinks</span>&quot;</td></tr><tr><td>Graph view is empty</td><td>Force a re-index: Settings → Files &amp; Links → &quot;Rebuild graph&quot;</td></tr><tr><td>OneDrive sync conflicts</td><td>Wiki writes should be one-direction (agent only) most of the time. If conflict, prefer the version with newer <code>updated:</code> frontmatter.</td></tr><tr><td>iPhone doesn&#x27;t sync</td><td>Use Obsidian Sync subscription, or set up iCloud Drive mirroring</td></tr></tbody></table>
+<h2>What&#x27;s intentionally NOT used</h2>
+<ul><li><p><strong>No <code>.obsidian/</code> config in the wiki folder</strong>. Obsidian creates <code>.obsidian/</code> automatically — that is fine, but it stays LOCAL on your Mac. Do NOT put it in git. (<code>.gitignore</code> excludes it.)</p></li><li><p><strong>No Templater scripts committed</strong>. Keep automation in <code>_meta/</code> if needed.</p></li><li><p><strong>No proprietary Obsidian plugins that lock data into non-markdown formats</strong>.</p></li></ul>
+<p>The wiki is the source of truth. Obsidian is a viewer. If you switch viewers in 20 years, you can.</p>
+<hr>
+<p>_Setup date: 2026-06-14_</p>
+</div>
+</body>
+</html>

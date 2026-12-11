@@ -1,64 +1,55 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>README.zh-CN.md — 100-Year Projection</title>
-<link rel="stylesheet" href="style.css"></head><body><div class="wrap">
-<h1>README.zh-CN.md</h1>
-<p class="meta"><a href="index.html">← 返回索引</a> · source: README.zh-CN.md</p>
+<title>100-Year Projection — 100-Year Projection</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<p class="crumbs"><a href="index.html">100-Year Projection</a> / README.zh-CN.md</p>
 <h1>100-Year Projection</h1>
-</p>
-<blockquote><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a></blockquote>
-</p>
+<p><a href="https://github.com/tomorrowpc-arch/100-year-projection/actions/workflows/pages.yml/badge.svg">![Pages</a>](https://tomorrowpc-arch.github.io/100-year-projection/) <a href="https://github.com/tomorrowpc-arch/100-year-projection/actions/workflows/lint.yml/badge.svg">![Lint</a>](https://github.com/tomorrowpc-arch/100-year-projection/actions/workflows/lint.yml)</p>
+<blockquote><p><a href="README.html">English</a> · <a href="README.zh-CN.html">简体中文</a> · <a href="README.zh-TW.html">繁體中文</a></p></blockquote>
 <hr>
-</p>
-<blockquote>## 一个由 AI 协助维护、面向未来百年思考的开源知识系统。</blockquote>
-</p>
+<blockquote><h2>一个由 AI 协助维护、面向未来百年思考的开源知识系统。</h2></blockquote>
 <p><strong>100-Year Projection</strong> 是一个开源知识基础设施项目，用于收集、整理、审查和长期保存那些可能影响未来 100 年的重要信号。</p>
 <p>这个项目探索如何让 AI 成为开源维护者的长期研究伙伴：协助信息摄取、内容摘要、分类体系维护、交叉链接、一致性检查和周期性修剪。</p>
 <p>本项目的目标不是准确预言未来，而是建立一个<strong>透明、可扩展、可由社区共同维护的框架</strong>，帮助人类更好地思考未来。</p>
-<blockquote><strong>AI 负责辅助维护系统，人类负责判断、伦理和意义。</strong></blockquote>
-</p>
-<p><a href="#为什么是-100-年">为什么是 100 年？</a> · <a href="#理念">理念</a> · <a href="#快速开始">快速开始</a> · <a href="#架构">架构</a> · <a href="CONTRIBUTING.zh-CN.md">贡献</a> · <a href="LICENSE">许可证</a></p>
+<blockquote><p><strong>AI 负责辅助维护系统，人类负责判断、伦理和意义。</strong></p></blockquote>
 <hr>
-</p>
+<h2>你实际会做什么</h2>
+<p>你和一个 AI agent 对话，agent 维护这个 wiki。三条命令就是全部界面：</p>
+<table><thead><tr><th>你说</th><th>agent 做了什么</th></tr></thead><tbody><tr><td><code>ingest &lt;网址 \| 文件 \| 逐字稿&gt;</code></td><td>来源存入 <code>raw/</code>（不可变），再派生值得的页面并交叉链接</td></tr><tr><td><code>do I know about X?</code></td><td>搜 <code>index.md</code> → <code>MOC.md</code> → 页面内容，然后回答 —— 除非你要求，否则不写任何东西</td></tr><tr><td><code>new idea: &lt;想法&gt;</code></td><td>把自发想法归档到 <code>concepts/</code>、<code>meta/</code> 或 <code>life-events/</code></td></tr></tbody></table>
+<p>真实对话大概是这样：</p>
+<pre><code>你&gt; ingest https://example.com/urban-forecasting
+     ✓ raw/articles/2026-12-11-urban-forecasting.md
+     ✓ 新增 3 个 concepts、更新 1 个 entity、加入 7 条交叉链接
+     ✓ index.md 和 log.md 已更新
+
+你&gt; do I know about anything on transit-induced city growth?
+     ↳ 召回 2 个页面并作答，零写入
+
+你&gt; new idea: 一座把 1% 交通预算投放在步行的城市
+     ✓ concepts/transit-budget-as-growth-lever.md</code></pre>
+<p>agent 写的全部都是纯 markdown —— 用 <code>vim</code> 打开、改、删都行。<strong>agent 提案，你决定。</strong></p>
+<p>为什么是 100 年？ · 你实际会做什么 · 理念 · 快速开始 · 架构 · <a href="CONTRIBUTING.zh-CN.html">贡献</a> · 许可证</p>
+<hr>
 <h2>为什么是 100 年？</h2>
-</p>
 <p>大多数软件的半衰期是 5–10 年。大多数知识工作的半衰期是 20 年。一个设计<strong>持续百年</strong>的知识库必须满足：</p>
-<li><strong>格式稳定</strong> — 纯 markdown、纯文本，无私有格式</li>
-<li><strong>厂商无关</strong> — <code>cat</code>、<code>vim</code>、<code>nano</code>，任何文本工具都能读取</li>
-<li><strong>自我维护</strong> — AI 代理长期协助人类馆长</li>
-<li><strong>社区可扩展</strong> — 任何人都可以 fork、改进、合并</li>
-<li><strong>备份冗余</strong> — git + 云端 + 离线镜像，从不依赖单一来源</li>
-</p>
+<ul><li><p><strong>格式稳定</strong> — 纯 markdown、纯文本，无私有格式</p></li><li><p><strong>厂商无关</strong> — <code>cat</code>、<code>vim</code>、<code>nano</code>，任何文本工具都能读取</p></li><li><p><strong>自我维护</strong> — AI 代理长期协助人类馆长</p></li><li><p><strong>社区可扩展</strong> — 任何人都可以 fork、改进、合并</p></li><li><p><strong>备份冗余</strong> — git + 云端 + 离线镜像，从不依赖单一来源</p></li></ul>
 <p>今天写下的 wiki 文件，在 2126 年应该依然可读、依然有用。</p>
 <h2>理念</h2>
-</p>
 <h3>复利效应</h3>
 <p>一条优质源信息被摄取 → 自动生成 5–15 个 wiki 页面 → 1+ 新实体、2+ 新概念、3+ 交叉链接、1+ 日志条目。多年累积，wiki 的增长远超任何个人能维护的速度。</p>
 <h3>人机分工</h3>
-</p>
-<tr><td></td><td>人类</td><td>AI</td></tr>
-<tr><td><strong>策展</strong></td><td>选择源、判断重要性</td><td>—</td></tr>
-<tr><td><strong>方向</strong></td><td>设定目标、提出问题</td><td>—</td></tr>
-<tr><td><strong>摄取</strong></td><td>审批</td><td>提取、摘要</td></tr>
-<tr><td><strong>交叉链接</strong></td><td>审核</td><td>建议、起草</td></tr>
-<tr><td><strong>分类体系</strong></td><td>定义</td><td>维护、标记漂移</td></tr>
-<tr><td><strong>一致性</strong></td><td>最终裁决</td><td>检测冲突</td></tr>
-<tr><td><strong>归档</strong></td><td>最终裁决</td><td>推荐候选</td></tr>
-</p>
+<table><thead><tr><th></th><th>人类</th><th>AI</th></tr></thead><tbody><tr><td><strong>策展</strong></td><td>选择源、判断重要性</td><td>—</td></tr><tr><td><strong>方向</strong></td><td>设定目标、提出问题</td><td>—</td></tr><tr><td><strong>摄取</strong></td><td>审批</td><td>提取、摘要</td></tr><tr><td><strong>交叉链接</strong></td><td>审核</td><td>建议、起草</td></tr><tr><td><strong>分类体系</strong></td><td>定义</td><td>维护、标记漂移</td></tr><tr><td><strong>一致性</strong></td><td>最终裁决</td><td>检测冲突</td></tr><tr><td><strong>归档</strong></td><td>最终裁决</td><td>推荐候选</td></tr></tbody></table>
 <h3>8 条自生长规则</h3>
-<p>完整规则集见 <a href="docs/SCHEMA.zh-CN.md">docs/SCHEMA.zh-CN.md</a>：</p>
-<li><strong>摄取触发</strong> — 源信息 → <code>raw/</code></li>
-<li><strong>页面阈值</strong> — 2+ 源信息 OR 1 个源的核心</li>
-<li><strong>交叉链接</strong> — 每个页面 2+ 出站 <code>[[wikilinks]]</code></li>
-<li><strong>标签分类法</strong> — 在 <a href="docs/SCHEMA.md">docs/SCHEMA.md</a> 锁定</li>
-<li><strong>更新策略</strong> — 记录两种立场，标记 <code>contested: true</code></li>
-<li><strong>前置元数据</strong> — 每个页面必备</li>
-<li><strong>页面长度</strong> — 最多 200 行，超出需拆分</li>
-<li><strong>检查</strong> — 每周健康检查</li>
-</p>
+<p>完整规则集见 <a href="docs_SCHEMA.zh-CN.html">docs/SCHEMA.zh-CN.md</a>：</p>
+<ol><li><p><strong>摄取触发</strong> — 源信息 → <code>raw/</code></p></li><li><p><strong>页面阈值</strong> — 2+ 源信息 OR 1 个源的核心</p></li><li><p><strong>交叉链接</strong> — 每个页面 2+ 出站 <code>[[wikilinks]]</code></p></li><li><p><strong>标签分类法</strong> — 在 <a href="docs_SCHEMA.html">docs/SCHEMA.md</a> 锁定</p></li><li><p><strong>更新策略</strong> — 记录两种立场，标记 <code>contested: true</code></p></li><li><p><strong>前置元数据</strong> — 每个页面必备</p></li><li><p><strong>页面长度</strong> — 最多 200 行，超出需拆分</p></li><li><p><strong>检查</strong> — 每周健康检查</p></li></ol>
 <h2>快速开始</h2>
-</p>
-<pre><code># 1. 克隆框架
+<pre><code class="language-bash"># 1. 克隆框架
 git clone https://github.com/tomorrowpc-arch/100-year-projection.git
 cd 100-year-projection
 
@@ -67,14 +58,15 @@ mkdir -p ~/wiki/{raw/{articles,papers,transcripts,assets,videos},entities,concep
 cp -r docs/* ~/wiki/
 cp -r templates/* ~/wiki/
 
-# 3. 根据你的领域定制 ~/wiki/docs/SCHEMA.md
+# 3. 根据你的领域定制 ~/wiki/SCHEMA.md
+#    （第 2 步已把 docs/* 复制到 ~/wiki/，所以 SCHEMA.md 在 wiki 根目录）
 
 # 4. 摄取你的第一个源 — 见 docs/INTAKE_GUIDE.zh-CN.md
 
 # 5. 见证你的 wiki 生长。</code></pre>
-</p>
+<h3>关于 <code>entities/</code> 与 <code>concepts/</code> 中的页面</h3>
+<p>本仓库是<strong>框架</strong>，但同时也附带了一个小型<strong>实战示例</strong>，让你能直接看到系统在运转，而不只是阅读关于它的说明。<code>entities/</code> 与 <code>concepts/</code> 中的页面就是这个示例：真实页面、真实格式、真实的交叉链接。它们展示的是 <code>ingest</code> 的产出长什么样，以及一个被维护的知识库如何自我引用。它们是格式的演示，而非本项目自身的研究内容。框架本身是<a href="docs_SCHEMA.zh-CN.html">分类法</a>、<a href="docs_INTAKE_GUIDE.zh-CN.html">摄取指南</a>、检查与快照任务以及完整的示例 wiki。</p>
 <h2>架构</h2>
-</p>
 <pre><code>~/wiki/
 ├── docs/SCHEMA.md       ← 规则、分类法、终身 KB 特殊字段
 ├── index.md             ← 分段目录
@@ -94,10 +86,8 @@ cp -r templates/* ~/wiki/
 │   └── people/
 ├── _meta/               ← MOC、主题地图
 └── _archive/            ← 已取代的页面</code></pre>
-</p>
-<p>完整架构与自生长规则见 <a href="docs/SCHEMA.zh-CN.md">docs/SCHEMA.zh-CN.md</a>。</p>
+<p>完整架构与自生长规则见 <a href="docs_SCHEMA.zh-CN.html">docs/SCHEMA.zh-CN.md</a>。</p>
 <h2>仓库结构</h2>
-</p>
 <p>本仓库仅包含<strong>框架</strong> — 不含任何个人内容。</p>
 <pre><code>100-year-projection/
 ├── README.md                  ← 本文件（英文）
@@ -131,22 +121,22 @@ cp -r templates/* ~/wiki/
 └── scripts/
     ├── README.md
     └── ingest-url.sh</code></pre>
-</p>
+<h3>构建静态站点</h3>
+<p><code>docs-site/</code> 由 <code>scripts/build-site.py</code> 从 markdown 生成。它不依赖任何第三方库， 只要有 Python 3 就能运行：</p>
+<pre><code class="language-bash">python3 scripts/build-site.py           # 重新构建 docs-site/
+python3 scripts/build-site.py --check   # 只报告差异，不写入</code></pre>
+<p>脚本会把所有相对 markdown 链接改写为对应的 <code>.html</code> 目标，并把 <code>[[wikilinks]]</code> 解析为真实链接（当目标页面存在时）。GitHub Actions 会在每次 push 时重新构建， 如果已提交的 <code>docs-site/</code> 与源文件不一致，构建会失败。</p>
+<h2>示例</h2>
+<ul><li><p>examples/entities/example-person.md — 规范的实体页面</p></li><li><p>examples/entities/example-product.md — 产品实体页面</p></li><li><p>examples/concepts/example-idea.md — 概念页面</p></li><li><p>examples/workflows/example-setup.md — 完整的搭建流程</p></li></ul>
 <h2>贡献</h2>
-</p>
-<p>详见 <a href="CONTRIBUTING.zh-CN.md">CONTRIBUTING.zh-CN.md</a>，了解如何：</p>
-<li>提出新领域</li>
-<li>建议新检查规则</li>
-<li>改进翻译</li>
-<li>分享示例页面</li>
-<li>报告问题</li>
-</p>
+<p>详见 <a href="CONTRIBUTING.zh-CN.html">CONTRIBUTING.zh-CN.md</a>，了解如何：</p>
+<ul><li><p>提出新领域</p></li><li><p>建议新检查规则</p></li><li><p>改进翻译</p></li><li><p>分享示例页面</p></li><li><p>报告问题</p></li></ul>
 <h2>许可证</h2>
-</p>
-<p>MIT — 见 <a href="LICENSE">LICENSE</a>。</p>
+<p>MIT — 见 LICENSE。</p>
 <h2>致谢</h2>
-</p>
 <p>灵感来自 <a href="https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f">Andrej Karpathy 的 LLM Wiki 模式</a>。</p>
 <hr>
-</p>
-<p><em>为下一个世纪而建。由人类与 AI 共同维护。</em></p></div></body></html>
+<p><em>为下一个世纪而建。由人类与 AI 共同维护。</em></p>
+</div>
+</body>
+</html>

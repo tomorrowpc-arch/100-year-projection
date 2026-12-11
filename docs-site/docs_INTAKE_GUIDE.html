@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Intake Guide — How to Feed the Wiki — 100-Year Projection</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<p class="crumbs"><a href="index.html">100-Year Projection</a> / docs/INTAKE_GUIDE.md</p>
+<h1>Intake Guide — How to Feed the Wiki</h1>
+<blockquote><p><a href="docs_INTAKE_GUIDE.html">English</a> · <a href="docs_INTAKE_GUIDE.zh-CN.html">简体中文</a> · <a href="docs_INTAKE_GUIDE.zh-TW.html">繁體中文</a></p></blockquote>
+<blockquote><p>All the ways you can save knowledge into your wiki. Pick the one that matches what you have.</p></blockquote>
+<h2>📺 YouTube video</h2>
+<p><strong>You</strong>: paste the YouTube URL (full URL or just the ID). <strong>The pipeline will</strong>:</p>
+<ol><li><p>Fetch metadata (title, channel, duration, upload date)</p></li><li><p>Get auto-generated or human transcript</p></li><li><p>Save to <code>raw/videos/YYYY-MM-DD-{video-slug}.md</code> (metadata + transcript)</p></li><li><p>Identify key entities and concepts</p></li><li><p>Update or create entity/concept pages</p></li><li><p>Add 2+ wikilinks, update <code>index.md</code>, append to <code>log.md</code></p></li></ol>
+<pre><code class="language-bash"># Manual fast-path via yt-dlp (recommended for non-Captions videos)
+yt-dlp --write-auto-sub --sub-langs &quot;en.*,zh-Hant.*,zh-Hans.*&quot; \
+       --convert-subs srt &quot;&lt;VIDEO_URL&gt;&quot; -o &quot;/tmp/video.%(ext)s&quot;
+# Then paste /tmp/video.en.srt to your AI agent for ingestion</code></pre>
+<h2>🌐 WeChat MP (公众号) article</h2>
+<p><strong>You</strong>: paste any <code>https://mp.weixin.qq.com/s/...</code> URL. <strong>The pipeline will</strong>:</p>
+<ol><li><p>Resolve short URL via curl with iPhone UA + Referer</p></li><li><p>Extract main content from <code>id=&quot;js_content&quot;</code> div</p></li><li><p>Strip HTML tags, preserve plain text</p></li><li><p>Save to <code>raw/articles/&lt;date&gt;-wechat-&lt;slug&gt;.md</code> (immutable source)</p></li><li><p>Identify entities + concepts (公众号 author, mentioned people/companies/tools)</p></li><li><p>Update or create pages, cross-link</p></li></ol>
+<pre><code class="language-bash"># Manual fast-path (also shipped as scripts/ingest-wechat.sh)
+PROXY=http://127.0.0.1:10808 \
+  curl -sL --max-time 20 \
+       -A &quot;Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15&quot; \
+       -H &quot;Referer: https://mp.weixin.qq.com/&quot; \
+       &quot;&lt;WECHAT_URL&gt;&quot; -o /tmp/wx.html
+
+# Then extract content from id=&quot;js_content&quot;
+python3 -c &quot;
+import re
+html = open(&#x27;/tmp/wx.html&#x27;, encoding=&#x27;utf-8&#x27;).read()
+m = re.search(r&#x27;id=\&quot;js_content\&quot;[^&gt;]*&gt;(.*?)&lt;/div&gt;\s*&lt;script&#x27;, html, re.DOTALL)
+if m:
+    text = re.sub(r&#x27;&lt;[^&gt;]+&gt;&#x27;, &#x27; &#x27;, m.group(1))
+    text = re.sub(r&#x27;&amp;nbsp;&#x27;, &#x27; &#x27;, text)
+    print(text.strip())
+&quot;</code></pre>
+<p><strong>Why this works</strong>: WeChat MP renders articles in HTML with the main content in <code>&lt;div id=&quot;js_content&quot;&gt;</code>. The iPhone User-Agent + correct Referer bypasses the basic anti-bot check.</p>
+<p><strong>When it fails</strong>:</p>
+<ul><li><p>Empty response → check proxy (<code>PROXY=http://127.0.0.1:10808</code> env var)</p></li><li><p>Anti-bot blocks → use <code>browser_navigate</code> tool to render the full page</p></li><li><p>Complex layout (images, code blocks) → browser is more reliable but slower</p></li></ul>
+<p><strong>Reusable script</strong>: <code>scripts/ingest-wechat.sh &lt;url&gt; [slug]</code></p>
+<h2>📄 Web article (generic)</h2>
+<p><strong>You</strong>: paste the URL. <strong>The pipeline will</strong>: same as YouTube flow, save to <code>raw/articles/</code>.</p>
+<pre><code class="language-bash"># Automated one-shot for any HTML article (works for most blogs, 知乎, 簡書, Medium, etc.)
+bash scripts/ingest-article.sh &quot;https://example.com/some-article&quot;
+PROXY=http://127.0.0.1:10808 bash scripts/ingest-article.sh &quot;https://example.com/article&quot;  # if blocked</code></pre>
+<p><strong>What the script does</strong>: fetches HTML → extracts content via site-specific regex (article/main/div[class*=&quot;content&quot;]) → prints plain text + metadata. You copy the output into <code>raw/articles/YYYY-MM-DD-{slug}.md</code> with frontmatter, then ask the agent to extract entities/concepts.</p>
+<h2>📱 WeChat 公众号 article</h2>
+<p><strong>You</strong>: paste the WeChat 公众号 URL (<code>https://mp.weixin.qq.com/s/...</code>). <strong>The pipeline will</strong>: same as generic web article, save to <code>raw/articles/</code>.</p>
+<pre><code class="language-bash"># WeChat is the most common case — uses a dedicated extractor for js_content div
+PROXY=http://127.0.0.1:10808 bash scripts/ingest-article.sh &quot;https://mp.weixin.qq.com/s/uQgLUbFNLXmrVyUC89dDRw&quot;</code></pre>
+<p><strong>Why WeChat needs special handling</strong>:</p>
+<ul><li><p><code>mp.weixin.qq.com</code> blocks direct curl from most server IPs — <strong>must use a proxy</strong> (e.g. <code>127.0.0.1:10808</code>).</p></li><li><p>Content lives inside <code>&lt;div id=&quot;js_content&quot;&gt;</code> — the script auto-detects this.</p></li><li><p>Mobile UA is recommended to avoid desktop-specific anti-bot.</p></li><li><p>The script extracts the title, author, and description from <code>&lt;meta property=&quot;og:*&quot;&gt;</code> tags.</p></li></ul>
+<p><strong>Custom selector fallback</strong>: if a site doesn&#x27;t match the built-in extractors, edit <code>scripts/ingest-article.sh</code> and add a new regex pattern to the fallback list (around line 65).</p>
+<h2>🎙️ Voice memo</h2>
+<p><strong>You</strong>: send an audio file (mp3, m4a, wav, ogg). <strong>The pipeline will</strong>: speech-to-text → save transcript → extract takeaways.</p>
+<h2>📸 Screenshot / image</h2>
+<p><strong>You</strong>: send the image. <strong>The pipeline will</strong>: OCR + describe → save to <code>raw/assets/</code> → create/update related page.</p>
+<h2>💡 Spontaneous thought</h2>
+<p><strong>You</strong>: tell the agent in chat. <strong>The pipeline will</strong>: classify → file to <code>concepts/</code>, <code>meta/</code>, or <code>life-events/</code>.</p>
+<h2>🔗 Just a URL (no context)</h2>
+<p><strong>You</strong>: paste URL. <strong>The pipeline will</strong>: fetch the content, summarise, ask if you want to add personal context.</p>
+<h2>📚 PDF / arXiv paper</h2>
+<p><strong>You</strong>: send the file or paste the arXiv URL. <strong>The pipeline will</strong>: extract text → summarise → key concepts → cross-link.</p>
+<h2>🤝 Meeting / interview transcript</h2>
+<p><strong>You</strong>: send a text file or paste. <strong>The pipeline will</strong>: identify people mentioned → create/update <code>entities/people/</code> → extract decisions → flag as <code>life-events/milestones/</code> if significant.</p>
+<h2>🚫 When NOT to create a page</h2>
+<p>If your input is:</p>
+<ul><li><p>A single passing mention (&quot;X company is small&quot;)</p></li><li><p>Pure trivia without 2+ sources</p></li><li><p>A one-time question with no value to recall</p></li></ul>
+<p>Just ask the question; don&#x27;t file it.</p>
+<h2>🏷️ Tagging rules (automatic)</h2>
+<ul><li><p>Domain tag is <strong>required</strong> (one of 9 from SCHEMA.md)</p></li><li><p>Sub-tag optional but encouraged</p></li><li><p>New tags are added to SCHEMA.md first</p></li></ul>
+<h2>🔁 Re-ingest (drift detection)</h2>
+<p>If a URL changes or you want to re-process a source:</p>
+<ul><li><p>Recompute SHA256 of <code>raw/</code> content</p></li><li><p>If unchanged → skip (idempotent)</p></li><li><p>If changed → flag drift, ask how to update wiki</p></li></ul>
+<h2>🎯 Priority rules</h2>
+<p>When ingesting, the agent will:</p>
+<ol><li><p>First update <code>index.md</code> / <code>log.md</code> (navigational backbone)</p></li><li><p>Then create <code>entity/</code> pages for new people/orgs/products</p></li><li><p>Then create <code>concept/</code> pages for new ideas</p></li><li><p>Then create <code>comparison/</code> pages only if 2+ things are explicitly compared</p></li><li><p>Create <code>query/</code> pages only for substantial answers</p></li><li><p>File as <code>meta/</code> for raw ideas/quotes/observations</p></li></ol>
+<p>If more than 10 pages would be touched, the agent will <strong>ask first</strong> before bulk-updating.</p>
+<h2>🔌 Recommended tooling</h2>
+<ul><li><p><strong>yt-dlp</strong> + <strong>faster-whisper</strong> for video → transcript</p></li><li><p><strong>pandoc</strong> for PDF → markdown</p></li><li><p><strong>surya-ocr</strong> or <strong>tesseract</strong> for image → text</p></li><li><p><strong>rclone</strong> for OneDrive backup</p></li></ul>
+<p>See <a href="docs_BACKUP.html">BACKUP.md</a> for backup strategy and <a href="docs_OBSIDIAN_SETUP.html">OBSIDIAN_SETUP.md</a> for Obsidian connection.</p>
+</div>
+</body>
+</html>

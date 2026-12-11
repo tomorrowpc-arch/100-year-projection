@@ -1,70 +1,38 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>concepts/agent-frameworks-landscape.md — 100-Year Projection</title>
-<link rel="stylesheet" href="style.css"></head><body><div class="wrap">
-<h1>concepts/agent-frameworks-landscape.md</h1>
-<p class="meta"><a href="index.html">← 返回索引</a> · source: concepts/agent-frameworks-landscape.md</p>
+<title>Agent Frameworks Landscape (AI Native vs Software Engineering Agents) — 100-Year Projection</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<p class="crumbs"><a href="index.html">100-Year Projection</a> / concepts/agent-frameworks-landscape.md</p>
 <h1>Agent Frameworks Landscape (AI Native vs Software Engineering Agents)</h1>
-</p>
-<h2>The two camps (per <a href="../entities/hello-agents.md">Hello-Agents (Datawhale Agent Book)</a>)</h2>
-</p>
-<tr><td></td><td><strong>Software Engineering Agents</strong></td><td><strong>AI Native Agents</strong></td></tr>
-<tr><td><strong>Examples</strong></td><td>Dify, Coze, n8n, Flowise</td><td>AutoGen, AgentScope, LangGraph, custom</td></tr>
-<tr><td><strong>Paradigm</strong></td><td>Flow-driven development, LLM as backend</td><td>Truly AI-driven, agent as first-class citizen</td></tr>
-<tr><td><strong>Strength</strong></td><td>Visual workflows, low-code, easy to start</td><td>Flexible, novel-situation handling, emergent behaviour</td></tr>
-<tr><td><strong>Weakness</strong></td><td>Limited to predefined flows</td><td>Harder to debug, more complex, higher cost</td></tr>
-<tr><td><strong>Best for</strong></td><td>Standard business workflows, automation</td><td>Research, creative, complex multi-step tasks</td></tr>
-<tr><td><strong>Build effort</strong></td><td>Low (drag-and-drop)</td><td>High (custom code)</td></tr>
-</p>
+<h2>The two camps (per Hello-Agents (Datawhale Agent Book))</h2>
+<table><thead><tr><th></th><th><strong>Software Engineering Agents</strong></th><th><strong>AI Native Agents</strong></th></tr></thead><tbody><tr><td><strong>Examples</strong></td><td>Dify, Coze, n8n, Flowise</td><td>AutoGen, AgentScope, LangGraph, custom</td></tr><tr><td><strong>Paradigm</strong></td><td>Flow-driven development, LLM as backend</td><td>Truly AI-driven, agent as first-class citizen</td></tr><tr><td><strong>Strength</strong></td><td>Visual workflows, low-code, easy to start</td><td>Flexible, novel-situation handling, emergent behaviour</td></tr><tr><td><strong>Weakness</strong></td><td>Limited to predefined flows</td><td>Harder to debug, more complex, higher cost</td></tr><tr><td><strong>Best for</strong></td><td>Standard business workflows, automation</td><td>Research, creative, complex multi-step tasks</td></tr><tr><td><strong>Build effort</strong></td><td>Low (drag-and-drop)</td><td>High (custom code)</td></tr></tbody></table>
 <p>The Hello-Agents book <strong>explicitly focuses on AI Native Agents</strong> (not flow-driven).</p>
-<h2>The full landscape (per the book + the wiki owner&#x27;s view)</h2>
-</p>
+<h2>The full landscape (per the book + the curator&#x27;s view)</h2>
 <h3>Tier 1: Low-code platforms (Software Engineering Agents)</h3>
-<li><strong>Dify</strong> — open-source LLM app platform, visual workflows</li>
-<li><strong>Coze</strong> — ByteDance&#x27;s agent platform</li>
-<li><strong>n8n</strong> — workflow automation with AI integrations</li>
-<li><strong>Flowise</strong> — Dify-like but JS-based</li>
-</p>
+<ul><li><p><strong>Dify</strong> — open-source LLM app platform, visual workflows</p></li><li><p><strong>Coze</strong> — ByteDance&#x27;s agent platform</p></li><li><p><strong>n8n</strong> — workflow automation with AI integrations</p></li><li><p><strong>Flowise</strong> — Dify-like but JS-based</p></li></ul>
 <h3>Tier 2: Code frameworks (AI Native Agents)</h3>
-<li><strong>AutoGen</strong> (Microsoft) — multi-agent conversation framework</li>
-<li><strong>AgentScope</strong> (Alibaba) — production-grade agent framework</li>
-<li><strong>LangGraph</strong> (LangChain) — graph-based agent workflows</li>
-<li><strong>CrewAI</strong> — role-based multi-agent</li>
-<li><strong>HelloAgents</strong> (jjyaoao) — OpenAI-native minimal agent framework (companion to Hello-Agents book)</li>
-</p>
+<ul><li><p><strong>AutoGen</strong> (Microsoft) — multi-agent conversation framework</p></li><li><p><strong>AgentScope</strong> (Alibaba) — production-grade agent framework</p></li><li><p><strong>LangGraph</strong> (LangChain) — graph-based agent workflows</p></li><li><p><strong>CrewAI</strong> — role-based multi-agent</p></li><li><p><strong>HelloAgents</strong> (jjyaoao) — OpenAI-native minimal agent framework (companion to Hello-Agents book)</p></li></ul>
 <h3>Tier 3: Open-ended agents</h3>
-<li><strong>Hermes Agent</strong> — general-purpose AI agent with skills, MCP, kanban</li>
-<li><strong>Open Interpreter</strong> — code execution for any LLM</li>
-<li><strong>Devin</strong> — autonomous SWE agent</li>
-<li><strong>OpenClaw</strong> — wiki owner&#x27;s flagship product (local-first AI agent)</li>
-</p>
+<ul><li><p><strong>Hermes Agent</strong> — general-purpose AI agent with skills, MCP, kanban</p></li><li><p><strong>Open Interpreter</strong> — code execution for any LLM</p></li><li><p><strong>Devin</strong> — autonomous SWE agent</p></li><li><p><strong>OpenClaw</strong> — a local-first AI agent</p></li></ul>
 <h3>Tier 3.5: Agent-as-Researcher（2026 新增一類）</h3>
-<li><strong>karpathy/autoresearch</strong>（2026-03-06）— AI agents 自動跑單 GPU 訓練實驗</li>
-<li><strong>karpathy/nanochat</strong>（2025-10）— 最小可駁 LLM 訓練 harness，agent 個 harness</li>
-</p>
-<p>呢類唔係「畀 agent 幫你做任務」，而係<strong>畀 agent 幫你做研究</strong>。同 [[andrej-karpathy]] 同 [[llm-wiki]] 嘅 self-growing 思路同源，但推力高咗一個層級。</p>
+<ul><li><p><strong>karpathy/autoresearch</strong>（2026-03-06）— AI agents 自動跑單 GPU 訓練實驗</p></li><li><p><strong>karpathy/nanochat</strong>（2025-10）— 最小可駁 LLM 訓練 harness，agent 個 harness</p></li></ul>
+<p>呢類唔係「畀 agent 幫你做任務」，而係<strong>畀 agent 幫你做研究</strong>。同 <a href="entities_andrej-karpathy.html">andrej-karpathy</a> 同 <a href="entities_llm-wiki.html">llm-wiki</a> 嘅 self-growing 思路同源，但推力高咗一個層級。</p>
 <h3>Tier 4: Conversational AI (not really &quot;agents&quot; but related)</h3>
-<li><strong>ChatGPT, Claude, Gemini</strong> — chat-based, no persistent agency</li>
-<li><strong>Cursor, Copilot</strong> — IDE-bound agent variants</li>
-</p>
+<ul><li><p><strong>ChatGPT, Claude, Gemini</strong> — chat-based, no persistent agency</p></li><li><p><strong>Cursor, Copilot</strong> — IDE-bound agent variants</p></li></ul>
 <h2>How to choose</h2>
-</p>
-<tr><td>Need</td><td>Choose</td></tr>
-<tr><td>Build a customer service chatbot quickly</td><td>Tier 1 (Dify/Coze)</td></tr>
-<tr><td>Build a custom agent with novel behaviour</td><td>Tier 2 (AutoGen/HelloAgents)</td></tr>
-<tr><td>Build a personal AI assistant that knows your workflow</td><td>Tier 3 (Hermes/OpenClaw)</td></tr>
-<tr><td>Just want to chat better with AI</td><td>Tier 4</td></tr>
-</p>
+<table><thead><tr><th>Need</th><th>Choose</th></tr></thead><tbody><tr><td>Build a customer service chatbot quickly</td><td>Tier 1 (Dify/Coze)</td></tr><tr><td>Build a custom agent with novel behaviour</td><td>Tier 2 (AutoGen/HelloAgents)</td></tr><tr><td>Build a personal AI assistant that knows your workflow</td><td>Tier 3 (Hermes/OpenClaw)</td></tr><tr><td>Just want to chat better with AI</td><td>Tier 4</td></tr></tbody></table>
 <h2>Wiki owner&#x27;s stance</h2>
-<li>Local-first persistent agents are in Tier 3 — they run on the user&#x27;s own machine and know their workflow</li>
-<li>This wiki ([[LLM Wiki]]) is the long-term memory complement to a persistent agent&#x27;s loop</li>
-<li>Cross-link: see [[hermes-personalisation]] for the SOUL.md pattern</li>
-</p>
+<ul><li><p>Local-first persistent agents are in Tier 3 — they run on the user&#x27;s own machine and know their workflow</p></li><li><p>This wiki (<span class="wikilink-missing">LLM Wiki</span>) is the long-term memory complement to a persistent agent&#x27;s loop</p></li><li><p>Cross-link: see <a href="concepts_hermes-personalisation.html">hermes-personalisation</a> for the SOUL.md pattern</p></li></ul>
 <h2>2026-11-27 複核：Hermes 已經係 multi-agent runtime</h2>
-<p>書裡嘅分類仍然係最好嘅框架，但要加一句現況：<strong>Hermes 唔再係 Tier 3 嘅單一 agent，而係一個 multi-agent runtime</strong> — 每個 profile 有獨立 SOUL.md / Skills / memory / cron / Feishu bot，同 profile 之間靠共享知識層（wiki）協作。呢個「一個框架 × 多個身份」嘅架構係書裡冇講嘅延伸。詳見 [[hermes-agent]]。</p>
+<p>書裡嘅分類仍然係最好嘅框架，但要加一句現況：<strong>Hermes 唔再係 Tier 3 嘅單一 agent，而係一個 multi-agent runtime</strong> — 每個 profile 有獨立 SOUL.md / Skills / memory / cron / Feishu bot，同 profile 之間靠共享知識層（wiki）協作。呢個「一個框架 × 多個身份」嘅架構係書裡冇講嘅延伸。詳見 <a href="entities_hermes-agent.html">hermes-agent</a>。</p>
 <h2>Related</h2>
-<li>[[hermes-personalisation]] — how to make any agent feel personal</li>
-<li>[[hermes-agent]] — Hermes 本身（multi-profile runtime）</li>
-<li>[[andrej-karpathy]] — nanochat / autoresearch（Tier 3.5 嘅源頭）</li>
-<li>[[LLM Wiki]] — the memory pattern</li>
-</p></div></body></html>
+<ul><li><p><a href="concepts_hermes-personalisation.html">hermes-personalisation</a> — how to make any agent feel personal</p></li><li><p><a href="entities_hermes-agent.html">hermes-agent</a> — Hermes 本身（multi-profile runtime）</p></li><li><p><a href="entities_andrej-karpathy.html">andrej-karpathy</a> — nanochat / autoresearch（Tier 3.5 嘅源頭）</p></li><li><p><span class="wikilink-missing">LLM Wiki</span> — the memory pattern</p></li></ul>
+</div>
+</body>
+</html>

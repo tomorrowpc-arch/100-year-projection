@@ -1,32 +1,27 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>concepts/llm-as-zip-file.md — 100-Year Projection</title>
-<link rel="stylesheet" href="style.css"></head><body><div class="wrap">
-<h1>concepts/llm-as-zip-file.md</h1>
-<p class="meta"><a href="index.html">← 返回索引</a> · source: concepts/llm-as-zip-file.md</p>
+<title>LLMs as ZIP Files — 100-Year Projection</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<p class="crumbs"><a href="index.html">100-Year Projection</a> / concepts/llm-as-zip-file.md</p>
 <h1>LLMs as ZIP Files</h1>
-</p>
 <h2>What it is</h2>
 <p>Andrej Karpathy&#x27;s metaphor ([source: mD1EqsV3uiE]): <strong>an LLM is essentially a compressed view of the entire internet&#x27;s text</strong>. The model is a lossy compression of all human knowledge it was trained on, and inference is decompression.</p>
-<blockquote>&quot;他们会通过预训练海量的互联网数据，所以 AI 的信息是之后的，而且可能存在幻覺。&quot;</blockquote>
-<blockquote>— Achao summarising Karpathy ([source: mD1EqsV3uiE])</blockquote>
-</p>
+<blockquote><p>&quot;他们会通过预训练海量的互联网数据，所以 AI 的信息是之后的，而且可能存在幻覺。&quot; — Achao summarising Karpathy ([source: mD1EqsV3uiE])</p></blockquote>
 <h2>Why it matters</h2>
 <p>This single metaphor explains three things at once:</p>
-<li><strong>Why LLMs know what they know</strong> — they&#x27;ve seen it during pre-training</li>
-<li><strong>Why hallucinations happen</strong> — the compression is lossy; the model fills in plausible but wrong details when the decompression is uncertain</li>
-<li><strong>Why you should verify facts</strong> — the model is a ZIP file, not a database; you can&#x27;t query it perfectly</li>
-</p>
+<ul><li><p><strong>Why LLMs know what they know</strong> — they&#x27;ve seen it during pre-training</p></li><li><p><strong>Why hallucinations happen</strong> — the compression is lossy; the model fills in plausible but wrong details when the decompression is uncertain</p></li><li><p><strong>Why you should verify facts</strong> — the model is a ZIP file, not a database; you can&#x27;t query it perfectly</p></li></ul>
 <h2>Practical implications</h2>
-<li>Treat LLM output as <strong>imprecise recall</strong>, not lookup</li>
-<li>Cross-verify important claims — see [[cross-model-verification]]</li>
-<li>For personal knowledge bases ([[LLM Wiki]]): use the LLM as a <em>summariser and connector</em>, not a primary source of truth — always keep [[raw/]] sources</li>
-</p>
+<ul><li><p>Treat LLM output as <strong>imprecise recall</strong>, not lookup</p></li><li><p>Cross-verify important claims — see <a href="concepts_cross-model-verification.html">cross-model-verification</a></p></li><li><p>For personal knowledge bases (<span class="wikilink-missing">LLM Wiki</span>): use the LLM as a <em>summariser and connector</em>, not a primary source of truth — always keep <span class="wikilink-missing">raw/</span> sources</p></li></ul>
 <h2>Origin</h2>
 <p>Karpathy himself explained this in his 2-hour &quot;How I Use LLMs&quot; video, referenced by Chinese commentator Achao in mD1EqsV3uiE.</p>
 <h2>Related</h2>
-<li>[[Andrej Karpathy]]</li>
-<li>[[LLM Wiki]]</li>
-<li>[[cross-model-verification]]</li>
-<li>[[topic-switching-new-chat]]</li>
-</p></div></body></html>
+<ul><li><p><span class="wikilink-missing">Andrej Karpathy</span></p></li><li><p><span class="wikilink-missing">LLM Wiki</span></p></li><li><p><a href="concepts_cross-model-verification.html">cross-model-verification</a></p></li><li><p><a href="concepts_topic-switching-new-chat.html">topic-switching-new-chat</a></p></li></ul>
+</div>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>100-Year Projection — Maintenance — 100-Year Projection</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<p class="crumbs"><a href="index.html">100-Year Projection</a> / docs/MAINTENANCE.md</p>
+<h1>100-Year Projection — Maintenance</h1>
+<blockquote><p>Daily operations, lint policy, and prune policy. The framework runs itself for ~95% of the time — the rest is human review.</p></blockquote>
+<h2>Daily use</h2>
+<table><thead><tr><th>You want to...</th><th>Do this</th></tr></thead><tbody><tr><td>Save a YouTube video</td><td>Paste URL into chat with your LLM agent. Say &quot;ingest this&quot;.</td></tr><tr><td>Save an article</td><td>Paste URL. Same.</td></tr><tr><td>Save a thought / idea</td><td>&quot;new idea: ...&quot; — gets filed in <code>concepts/</code> or <code>meta/</code></td></tr><tr><td>Save a screenshot / photo</td><td>Send image. OCR + context.</td></tr><tr><td>Save a voice memo</td><td>Send audio file. Auto-transcript.</td></tr><tr><td>Recall something</td><td>Ask your agent: &quot;do I know anything about X?&quot; — semantic search.</td></tr><tr><td>Reflect / change your mind</td><td>&quot;I no longer think X, now I think Y.&quot; Updates the page + flags <code>contested</code>.</td></tr><tr><td>Mark something important forever</td><td>Agent sets <code>importance: high</code>.</td></tr></tbody></table>
+<h2>Periodic tasks (mostly automated)</h2>
+<table><thead><tr><th>Cadence</th><th>Task</th><th>How</th></tr></thead><tbody><tr><td><strong>Weekly (Sunday 22:00)</strong></td><td>Auto <strong>lint</strong> — orphan / broken / stale / frontmatter / tag audit</td><td><code>.cron/lint-weekly.sh</code></td></tr><tr><td><strong>Weekly (Sunday 23:00)</strong></td><td>Auto git commit</td><td><code>.cron/weekly-snapshot.sh</code></td></tr><tr><td><strong>Monthly</strong></td><td>Review lint findings</td><td><code>~/.hermes/logs/wiki-lint.log</code></td></tr><tr><td><strong>Quarterly</strong></td><td>Backup verification</td><td>Check rclone to OneDrive is current</td></tr><tr><td><strong>Yearly (Jan 1)</strong></td><td>Rotate <code>log.md</code> if &gt;500 entries</td><td>Manual or scripted</td></tr><tr><td><strong>Every 5 years</strong></td><td>Format migration check</td><td>Read docs/SCHEMA.md, confirm plain-text still readable</td></tr><tr><td><strong>On demand</strong></td><td><code>/lint</code> in your agent</td><td>Full health check (also auto-runs weekly)</td></tr><tr><td><strong>On demand</strong></td><td><code>/prune</code> in your agent</td><td>Archive stale <code>importance: low</code> pages</td></tr></tbody></table>
+<h2>Lint policy (auto weekly)</h2>
+<p><code>.cron/lint-weekly.sh</code> scans all <code>entities/</code>, <code>concepts/</code>, <code>comparisons/</code>, <code>queries/</code>, <code>life-events/</code> pages and reports:</p>
+<table><thead><tr><th>Issue</th><th>Severity</th><th>Auto-fix?</th></tr></thead><tbody><tr><td>Orphan page (no inbound <code>[[wikilink]]</code>)</td><td>medium</td><td>no — human review</td></tr><tr><td>Broken <code>[[wikilink]]</code> (target page missing)</td><td>high</td><td>no</td></tr><tr><td>Missing frontmatter field</td><td>high</td><td>no</td></tr><tr><td>Tag not in docs/SCHEMA.md taxonomy</td><td>medium</td><td>no</td></tr><tr><td>Stale &gt; 180 days + <code>importance: low\|medium</code></td><td>low</td><td>auto-archive candidate</td></tr><tr><td>Page &gt; 200 lines</td><td>medium</td><td>split into sub-topics</td></tr><tr><td><code>contested: true</code> or <code>confidence: low</code></td><td>review</td><td>human review queue</td></tr></tbody></table>
+<h2>Prune policy (auto monthly, when <code>/prune</code> is called)</h2>
+<p>Pages meeting <strong>all</strong> of these are moved to <code>_archive/</code>:</p>
+<ul><li><p><code>importance: low</code> or <code>importance: medium</code> (never <code>high</code>)</p></li><li><p><code>updated</code> date &gt; 180 days ago</p></li><li><p>Not referenced by any inbound <code>[[wikilink]]</code> (orphan)</p></li></ul>
+<p><code>importance: high</code> pages are <strong>never auto-archived</strong> even if stale.</p>
+<h2>Manual operations (rare)</h2>
+<table><thead><tr><th>You want to...</th><th>Edit</th></tr></thead><tbody><tr><td>Add a new tag</td><td><code>docs/SCHEMA.md</code> — domain taxonomy table. Add FIRST, then use.</td></tr><tr><td>Add a new domain</td><td><code>docs/SCHEMA.md</code> — add a row to domain taxonomy.</td></tr><tr><td>Archive a stale page</td><td>Move to <code>_archive/</code>. Remove from <code>index.md</code>. Update links. Log it.</td></tr><tr><td>Split a long page</td><td>Create sub-topic page, move 50% of content, cross-link.</td></tr><tr><td>Update docs/SCHEMA.md rules</td><td>Edit rules, then bump &quot;Last revised&quot; date.</td></tr></tbody></table>
+<h2>Emergency recovery</h2>
+<table><thead><tr><th>Disaster</th><th>Recovery</th></tr></thead><tbody><tr><td>Accidentally edited <code>raw/</code></td><td><code>git checkout HEAD -- raw/...</code></td></tr><tr><td>Lost local copy</td><td>Pull from OneDrive mirror</td></tr><tr><td>Lost OneDrive mirror</td><td>Pull from git remote (or last external HDD backup)</td></tr><tr><td>Wiki is corrupted</td><td><code>git log</code> to find last good state, then <code>git reset --hard &lt;commit&gt;</code></td></tr><tr><td>Schema rules out of date</td><td>Read <code>docs/SCHEMA.md</code> and update. The wiki does NOT enforce rules — you/your agent do.</td></tr></tbody></table>
+<h2>File-system layout (one-page reference)</h2>
+<pre><code>~/wiki/
+├── docs/SCHEMA.md           ← rules (read first)
+├── index.md            ← all pages catalog
+├── log.md              ← chronological action log
+├── MAINTENANCE.md      ← this file
+├── docs/INTAKE_GUIDE.md     ← how to ingest sources
+├── BACKUP.md           ← OneDrive + git backup strategy
+├── MOC.md              ← map of content (master index)
+├── raw/                ← Layer 1: immutable sources
+│   ├── articles/
+│   ├── papers/
+│   ├── transcripts/
+│   ├── assets/
+│   └── videos/
+├── entities/           ← Layer 2: people, orgs, products, places
+├── concepts/           ← Layer 2: ideas, techniques, methods
+├── comparisons/        ← Layer 2: side-by-side analyses
+├── queries/            ← Layer 2: substantial answers
+├── life-events/
+│   ├── milestones/
+│   └── people/
+├── _meta/              ← MOCs, topic maps
+├── _archive/           ← superseded pages (never deleted)
+├── .cron/              ← automated scripts
+└── scripts/            ← one-shot tools</code></pre>
+</div>
+</body>
+</html>

@@ -1,64 +1,55 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>README.md — 100-Year Projection</title>
-<link rel="stylesheet" href="style.css"></head><body><div class="wrap">
-<h1>README.md</h1>
-<p class="meta"><a href="index.html">← 返回索引</a> · source: README.md</p>
+<title>100-Year Projection — 100-Year Projection</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<p class="crumbs"><a href="index.html">100-Year Projection</a> / README.md</p>
 <h1>100-Year Projection</h1>
-</p>
-<blockquote><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a></blockquote>
-</p>
+<p><a href="https://github.com/tomorrowpc-arch/100-year-projection/actions/workflows/pages.yml/badge.svg">![Pages</a>](https://tomorrowpc-arch.github.io/100-year-projection/) <a href="https://github.com/tomorrowpc-arch/100-year-projection/actions/workflows/lint.yml/badge.svg">![Lint</a>](https://github.com/tomorrowpc-arch/100-year-projection/actions/workflows/lint.yml)</p>
+<blockquote><p><a href="README.html">English</a> · <a href="README.zh-CN.html">简体中文</a> · <a href="README.zh-TW.html">繁體中文</a></p></blockquote>
 <hr>
-</p>
-<blockquote>## An AI-assisted open knowledge system for long-horizon thinking.</blockquote>
-</p>
+<blockquote><h2>An AI-assisted open knowledge system for long-horizon thinking.</h2></blockquote>
 <p><strong>100-Year Projection</strong> is an open-source knowledge infrastructure project designed to collect, organize, review, and preserve signals that may shape the next 100 years.</p>
 <p>This project explores how AI can help maintain public knowledge systems: assisting with ingestion, summarization, taxonomy management, cross-linking, consistency checks, and long-term maintenance.</p>
 <p>The goal is not to predict the future with certainty. The goal is to build a <strong>transparent, extensible, and community-maintained framework</strong> that helps humans think better about the future.</p>
-<blockquote><strong>AI helps maintain the system. Humans remain responsible for judgment, ethics, and meaning.</strong></blockquote>
-</p>
-<p><a href="#why-100-years">Why 100 years?</a> · <a href="#philosophy">Philosophy</a> · <a href="#quick-start">Quick Start</a> · <a href="#architecture">Architecture</a> · <a href="CONTRIBUTING.md">Contributing</a> · <a href="LICENSE">License</a></p>
+<blockquote><p><strong>AI helps maintain the system. Humans remain responsible for judgment, ethics, and meaning.</strong></p></blockquote>
 <hr>
-</p>
+<h2>What you actually do</h2>
+<p>You talk to an AI agent. The agent maintains the wiki. Three commands are the entire interface:</p>
+<table><thead><tr><th>You say</th><th>The agent does</th></tr></thead><tbody><tr><td><code>ingest &lt;url \| file \| transcript&gt;</code></td><td>Saves the source to <code>raw/</code> (immutable), then derives the pages it deserves and cross-links them</td></tr><tr><td><code>do I know about X?</code></td><td>Searches <code>index.md</code> → <code>MOC.md</code> → page content, then answers — writing nothing unless asked</td></tr><tr><td><code>new idea: &lt;thought&gt;</code></td><td>Files a spontaneous thought into <code>concepts/</code>, <code>meta/</code> or <code>life-events/</code></td></tr></tbody></table>
+<p>A real session looks like this:</p>
+<pre><code>you&gt; ingest https://example.com/urban-forecasting
+     ✓ raw/articles/2026-12-11-urban-forecasting.md
+     ✓ 3 concepts created, 1 entity updated, 7 cross-links added
+     ✓ index.md and log.md updated
+
+you&gt; do I know about anything on transit-induced city growth?
+     ↳ recalls 2 pages, answers from them, writes nothing
+
+you&gt; new idea: a city that spends 1% of its transport budget on walking
+     ✓ concepts/transit-budget-as-growth-lever.md</code></pre>
+<p>Everything the agent writes is plain markdown — open it in <code>vim</code>, edit it, delete it. The agent proposes; you decide.</p>
+<p>Why 100 years? · What you actually do · Philosophy · Quick Start · Architecture · <a href="CONTRIBUTING.html">Contributing</a> · License</p>
+<hr>
 <h2>Why 100 years?</h2>
-</p>
 <p>Most software has a half-life of 5–10 years. Most knowledge work has a half-life of 20. A knowledge base designed to <strong>last a century</strong> must therefore be:</p>
-<li><strong>Format-stable</strong> — pure markdown, plain text, no proprietary formats</li>
-<li><strong>Vendor-agnostic</strong> — works in <code>cat</code>, <code>vim</code>, <code>nano</code>, anything text-based</li>
-<li><strong>Self-maintaining</strong> — AI agents assist the human curator over time</li>
-<li><strong>Community-extensible</strong> — anyone can fork, improve, and merge back</li>
-<li><strong>Backup-redundant</strong> — git + cloud + offline mirror, never one source of truth</li>
-</p>
+<ul><li><p><strong>Format-stable</strong> — pure markdown, plain text, no proprietary formats</p></li><li><p><strong>Vendor-agnostic</strong> — works in <code>cat</code>, <code>vim</code>, <code>nano</code>, anything text-based</p></li><li><p><strong>Self-maintaining</strong> — AI agents assist the human curator over time</p></li><li><p><strong>Community-extensible</strong> — anyone can fork, improve, and merge back</p></li><li><p><strong>Backup-redundant</strong> — git + cloud + offline mirror, never one source of truth</p></li></ul>
 <p>A wiki file written today should still be readable — and useful — in <strong>2126</strong>.</p>
 <h2>Philosophy</h2>
-</p>
 <h3>The Compounding Effect</h3>
 <p>One well-ingested source → 5–15 wiki pages auto-generated → 1+ new entities, 2+ new concepts, 3+ cross-links, 1+ log entry. Over years, the wiki grows faster than any single human could maintain.</p>
 <h3>The Division of Labor</h3>
-</p>
-<tr><td></td><td>Human</td><td>AI</td></tr>
-<tr><td><strong>Curation</strong></td><td>Selects sources, judges importance</td><td>—</td></tr>
-<tr><td><strong>Direction</strong></td><td>Sets goals, asks questions</td><td>—</td></tr>
-<tr><td><strong>Ingestion</strong></td><td>Approves</td><td>Extracts, summarises</td></tr>
-<tr><td><strong>Cross-linking</strong></td><td>Reviews</td><td>Suggests, drafts</td></tr>
-<tr><td><strong>Taxonomy</strong></td><td>Defines</td><td>Maintains, flags drift</td></tr>
-<tr><td><strong>Consistency</strong></td><td>Final arbiter</td><td>Detects conflicts</td></tr>
-<tr><td><strong>Archival</strong></td><td>Final arbiter</td><td>Suggests candidates</td></tr>
-</p>
+<table><thead><tr><th></th><th>Human</th><th>AI</th></tr></thead><tbody><tr><td><strong>Curation</strong></td><td>Selects sources, judges importance</td><td>—</td></tr><tr><td><strong>Direction</strong></td><td>Sets goals, asks questions</td><td>—</td></tr><tr><td><strong>Ingestion</strong></td><td>Approves</td><td>Extracts, summarises</td></tr><tr><td><strong>Cross-linking</strong></td><td>Reviews</td><td>Suggests, drafts</td></tr><tr><td><strong>Taxonomy</strong></td><td>Defines</td><td>Maintains, flags drift</td></tr><tr><td><strong>Consistency</strong></td><td>Final arbiter</td><td>Detects conflicts</td></tr><tr><td><strong>Archival</strong></td><td>Final arbiter</td><td>Suggests candidates</td></tr></tbody></table>
 <h3>The 8 Self-Grow Rules</h3>
-<p>See <a href="docs/SCHEMA.md">docs/SCHEMA.md</a> for the full ruleset:</p>
-<li><strong>Ingest trigger</strong> — sources → <code>raw/</code></li>
-<li><strong>Page threshold</strong> — 2+ sources OR central to 1</li>
-<li><strong>Cross-link</strong> — every page needs 2+ outbound <code>[[wikilinks]]</code></li>
-<li><strong>Tag taxonomy</strong> — locked in <a href="docs/SCHEMA.md">docs/SCHEMA.md</a></li>
-<li><strong>Update policy</strong> — note both positions, mark <code>contested: true</code></li>
-<li><strong>Frontmatter</strong> — required for every page</li>
-<li><strong>Page size</strong> — 200 lines max, split if longer</li>
-<li><strong>Lint</strong> — weekly health check</li>
-</p>
+<p>See <a href="docs_SCHEMA.html">docs/SCHEMA.md</a> for the full ruleset:</p>
+<ol><li><p><strong>Ingest trigger</strong> — sources → <code>raw/</code></p></li><li><p><strong>Page threshold</strong> — 2+ sources OR central to 1</p></li><li><p><strong>Cross-link</strong> — every page needs 2+ outbound <code>[[wikilinks]]</code></p></li><li><p><strong>Tag taxonomy</strong> — locked in <a href="docs_SCHEMA.html">docs/SCHEMA.md</a></p></li><li><p><strong>Update policy</strong> — note both positions, mark <code>contested: true</code></p></li><li><p><strong>Frontmatter</strong> — required for every page</p></li><li><p><strong>Page size</strong> — 200 lines max, split if longer</p></li><li><p><strong>Lint</strong> — weekly health check</p></li></ol>
 <h2>Quick Start</h2>
-</p>
-<pre><code># 1. Clone the framework
+<pre><code class="language-bash"># 1. Clone the framework
 git clone https://github.com/tomorrowpc-arch/100-year-projection.git
 cd 100-year-projection
 
@@ -67,14 +58,15 @@ mkdir -p ~/wiki/{raw/{articles,papers,transcripts,assets,videos},entities,concep
 cp -r docs/* ~/wiki/
 cp -r templates/* ~/wiki/
 
-# 3. Customise ~/wiki/docs/SCHEMA.md for your domain
+# 3. Customise ~/wiki/SCHEMA.md for your domain
+#    (step 2 copies docs/* into ~/wiki/, so SCHEMA.md lands at the wiki root)
 
 # 4. Ingest your first source — see docs/INTAKE_GUIDE.md
 
 # 5. Watch your wiki grow.</code></pre>
-</p>
+<h3>About the pages in <code>entities/</code> and <code>concepts/</code></h3>
+<p>This repository is the <strong>framework</strong>, but it also ships a small <strong>worked example</strong> so you can see the system running rather than only reading about it. The pages in <code>entities/</code> and <code>concepts/</code> are that example: real pages, in the real format, with real cross-links. They show what the output of <code>ingest</code> looks like and how a maintained wiki references itself. They are a demonstration of the format, not the project&#x27;s own research. The framework itself is the <a href="docs_SCHEMA.html">schema</a>, the <a href="docs_INTAKE_GUIDE.html">intake guide</a>, the lint and snapshot jobs, and the worked sample wiki.</p>
 <h2>Architecture</h2>
-</p>
 <pre><code>~/wiki/
 ├── docs/SCHEMA.md       ← rules, taxonomy, lifetime-KB special fields
 ├── index.md             ← sectioned catalog
@@ -94,10 +86,8 @@ cp -r templates/* ~/wiki/
 │   └── people/
 ├── _meta/               ← MOCs, topic maps
 └── _archive/            ← superseded pages</code></pre>
-</p>
-<p>See <a href="docs/SCHEMA.md">docs/SCHEMA.md</a> for the full architecture and self-grow rules.</p>
+<p>See <a href="docs_SCHEMA.html">docs/SCHEMA.md</a> for the full architecture and self-grow rules.</p>
 <h2>Repository Structure</h2>
-</p>
 <p>This repository contains the <strong>framework only</strong> — no personal content.</p>
 <pre><code>100-year-projection/
 ├── README.md                  ← this file (English)
@@ -131,29 +121,22 @@ cp -r templates/* ~/wiki/
 └── scripts/
     ├── README.md
     └── ingest-url.sh</code></pre>
-</p>
+<h3>Building the static site</h3>
+<p><code>docs-site/</code> is generated from the markdown by <code>scripts/build-site.py</code>. It has no third-party dependencies, so it runs anywhere Python 3 does:</p>
+<pre><code class="language-bash">python3 scripts/build-site.py           # rebuild docs-site/
+python3 scripts/build-site.py --check   # report drift without writing</code></pre>
+<p>The script rewrites every relative markdown link to its <code>.html</code> target and resolves <code>[[wikilinks]]</code> to real links when the target page exists. GitHub Actions rebuilds the site on every push and fails the build if the committed <code>docs-site/</code> no longer matches the sources.</p>
 <h2>Examples</h2>
-</p>
-<li><a href="examples/entities/example-person.md">examples/entities/example-person.md</a> — a well-formed entity page</li>
-<li><a href="examples/entities/example-product.md">examples/entities/example-product.md</a> — a product entity page</li>
-<li><a href="examples/concepts/example-idea.md">examples/concepts/example-idea.md</a> — a concept page</li>
-<li><a href="examples/workflows/example-setup.md">examples/workflows/example-setup.md</a> — a real setup walk-through</li>
-</p>
+<ul><li><p>examples/entities/example-person.md — a well-formed entity page</p></li><li><p>examples/entities/example-product.md — a product entity page</p></li><li><p>examples/concepts/example-idea.md — a concept page</p></li><li><p>examples/workflows/example-setup.md — a real setup walk-through</p></li></ul>
 <h2>Contributing</h2>
-</p>
-<p>See <a href="CONTRIBUTING.md">CONTRIBUTING.md</a> for how to:</p>
-<li>Propose a new domain</li>
-<li>Suggest new lint rules</li>
-<li>Improve translations</li>
-<li>Share example pages</li>
-<li>Report issues</li>
-</p>
+<p>See <a href="CONTRIBUTING.html">CONTRIBUTING.md</a> for how to:</p>
+<ul><li><p>Propose a new domain</p></li><li><p>Suggest new lint rules</p></li><li><p>Improve translations</p></li><li><p>Share example pages</p></li><li><p>Report issues</p></li></ul>
 <h2>License</h2>
-</p>
-<p>MIT — see <a href="LICENSE">LICENSE</a>.</p>
+<p>MIT — see LICENSE.</p>
 <h2>Acknowledgments</h2>
-</p>
-<p>Inspired by <a href="https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f">Andrej Karpathy&#x27;s LLM Wiki pattern</a>.</p>
+<p>Inspired by <a href="https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f">Andrej Karpathy&amp;#x27;s LLM Wiki pattern</a>.</p>
 <hr>
-</p>
-<p><em>Built for the next century. Maintained by humans and AI together.</em></p></div></body></html>
+<p><em>Built for the next century. Maintained by humans and AI together.</em></p>
+</div>
+</body>
+</html>

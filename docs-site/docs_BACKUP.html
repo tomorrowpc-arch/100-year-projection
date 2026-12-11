@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>100-Year Projection — Backup Strategy — 100-Year Projection</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<p class="crumbs"><a href="index.html">100-Year Projection</a> / docs/BACKUP.md</p>
+<h1>100-Year Projection — Backup Strategy</h1>
+<blockquote><p>This wiki must survive hardware failure, cloud disasters, and format obsolescence. Multi-layer backup. Cost: $0 (uses your existing OneDrive).</p></blockquote>
+<h2>Layer 1: Git (version history) — Local</h2>
+<p><strong>What</strong>: every change is committed to a local git repo. <strong>Why</strong>: complete history, atomic snapshots, free, local. <strong>Cost</strong>: $0 <strong>Frequency</strong>: on every significant change (auto via cron) + manual for big edits.</p>
+<pre><code class="language-bash">cd ~/wiki
+git init
+git add -A
+git commit -m &quot;auto: weekly snapshot $(date +%Y-%m-%d)&quot;</code></pre>
+<p><strong>Cron</strong> (set up via your LLM agent&#x27;s cron interface): every Sunday 23:00.</p>
+<h2>Layer 2: OneDrive (offsite cloud) — Primary offsite</h2>
+<p><strong>What</strong>: <code>~/wiki/</code> is mirrored to OneDrive via <code>rclone</code>. <strong>Why</strong>: hardware loss, ransomware, local disk failure → recoverable. <strong>Cost</strong>: $0 (uses your existing OneDrive subscription). <strong>Frequency</strong>: every 6 hours (configurable).</p>
+<h3>Setup</h3>
+<ol><li><p>Install rclone: <code>sudo apt install rclone</code> (Linux) / <code>brew install rclone</code> (Mac)</p></li><li><p>Configure OneDrive remote: ``<code>bash rclone config # → New remote # → name: onedrive # → type: onedrive # → follow OAuth flow in browser </code>``</p></li><li><p>Test: ``<code>bash rclone ls onedrive: --max-depth 1 </code>``</p></li><li><p>Mirror (one-direction): ``<code>bash rclone sync ~/wiki onedrive:100-year-projection --exclude &quot;.git/**&quot; -v </code>`<code> &gt; Exclude </code>.git/` to keep OneDrive clean — git handles version history.</p></li></ol>
+<h3>Cron (every 6 hours)</h3>
+<pre><code class="language-cron">0 */6 * * * rclone sync ~/wiki onedrive:100-year-projection --exclude &quot;.git/**&quot; -v &gt;&gt; ~/.hermes/logs/onedrive-sync.log 2&gt;&amp;1</code></pre>
+<h2>Layer 3: External HDD (offline, cold storage) — Disaster recovery</h2>
+<p><strong>What</strong>: yearly copy to an external HDD kept offline. <strong>Why</strong>: ransomware, cloud account compromise → only the offline copy survives. <strong>Cost</strong>: $0 (one-time HDD purchase). <strong>Frequency</strong>: every 6 months or yearly.</p>
+<pre><code class="language-bash">rsync -avh --delete ~/wiki /media/BACKUP-HDD/wiki-$(date +%Y-%m-%d)/
+# Disconnect and store in safe / drawer / 安全地方</code></pre>
+<h2>Layer 4: Encrypted sensitive sub-folder</h2>
+<p><strong>What</strong>: pages marked <code>sensitivity: private</code> get extra encryption. <strong>Why</strong>: health / finance / relationships shouldn&#x27;t leak if OneDrive is compromised. <strong>Implementation</strong>: split sensitive pages into <code>~/wiki/_sensitive/</code> and encrypt that folder.</p>
+<pre><code class="language-bash"># Encrypt before sync
+tar czf - ~/wiki/_sensitive/ | gpg --symmetric --cipher-algo AES256 &gt; ~/wiki/_sensitive.tar.gz.gpg
+rm -rf ~/wiki/_sensitive/
+
+# Decrypt when needed
+gpg -d ~/wiki/_sensitive.tar.gz.gpg | tar xzf - -C ~/</code></pre>
+<p><strong>Alternative</strong> (simpler): use <code>rclone crypt</code> overlay.</p>
+<h2>Recovery procedures</h2>
+<table><thead><tr><th>Scenario</th><th>Recovery</th></tr></thead><tbody><tr><td>Local disk dies</td><td><code>rclone sync onedrive:100-year-projection ~/wiki</code></td></tr><tr><td>OneDrive account locked</td><td>Pull from git history or external HDD</td></tr><tr><td>Ransomware encrypts <code>~/wiki</code></td><td>Pull from OneDrive mirror (OneDrive has version history)</td></tr><tr><td>Accidentally delete a page</td><td><code>git checkout HEAD -- path/to/file.md</code> (if git intact)</td></tr><tr><td>Want to roll back entire wiki to a date</td><td><code>git log --until=&quot;2026-01-01&quot;</code> → find commit → <code>git reset --hard</code></td></tr><tr><td>All digital copies lost</td><td>External HDD in 安全地方</td></tr></tbody></table>
+<h2>Verification (do quarterly)</h2>
+<pre><code class="language-bash"># 1. Check OneDrive is current
+rclone ls onedrive:100-year-projection --max-depth 1 | wc -l
+ls ~/wiki/ | wc -l
+# Should be roughly equal
+
+# 2. Check git history is healthy
+cd ~/wiki &amp;&amp; git log --oneline | head -20
+
+# 3. Check files are readable
+for f in ~/wiki/entities/*.md; do head -1 &quot;$f&quot; &gt; /dev/null || echo &quot;CORRUPT: $f&quot;; done</code></pre>
+<h2>Century longevity notes</h2>
+<ul><li><p><strong>Markdown + YAML</strong> is the safest text format ever invented. Readable in 2126.</p></li><li><p><strong>Git</strong> is the de-facto version control standard. Will exist as long as software engineering does.</p></li><li><p><strong>rclone</strong> is a stable, well-maintained open-source project.</p></li><li><p><strong>OneDrive</strong> has been continuously operating since 2007.</p></li></ul>
+<p>The combination: <strong>plain text + git + rclone + OneDrive</strong> = robust to vendor death, format death, hardware death.</p>
+</div>
+</body>
+</html>

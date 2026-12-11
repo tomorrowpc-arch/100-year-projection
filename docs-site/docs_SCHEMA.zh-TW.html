@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wiki 模式 — 100-Year Projection</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<p class="crumbs"><a href="index.html">100-Year Projection</a> / docs/SCHEMA.zh-TW.md</p>
+<h1>Wiki 模式</h1>
+<blockquote><p><a href="docs_SCHEMA.html">English</a> · <a href="docs_SCHEMA.zh-CN.html">简体中文</a> · <a href="docs_SCHEMA.zh-TW.html">繁體中文</a></p></blockquote>
+<blockquote><p>自生長 wiki 的約定、結構和規則。 最後修訂：2026-06-14</p></blockquote>
+<h2>領域</h2>
+<p>本 wiki 是一個覆蓋 9 個生活領域的<strong>個人終身知識庫</strong>。每個條目應能在幾秒內通過以下方式找到：</p>
+<ol><li><p>直接檔名查找</p></li><li><p>Wikilink 導航</p></li><li><p>標籤篩選</p></li><li><p>全文搜尋</p></li><li><p>（未來）透過本地 LLM 的語意 RAG</p></li></ol>
+<h2>9 領域分類體系</h2>
+<p><strong>規則</strong>：頁面上的每個標籤都必須出現在此分類體系中。需要新標籤時，先在此新增，然後使用。</p>
+<h2>前置元資料規範</h2>
+<p>每個 wiki 頁面必須以 YAML 前置元資料開頭：</p>
+<pre><code class="language-yaml">---
+title: 頁面標題
+created: YYYY-MM-DD
+updated: YYYY-MM-DD
+type: entity | concept | comparison | query | summary | life-event
+tags: [from taxonomy]
+sources: [raw/articles/source-name.md]
+
+# === 終身 KB 特殊欄位 ===
+encountered_on: YYYY-MM-DD          # 第一次知道這個的時間
+last_reflected_on: YYYY-MM-DD       # 上次思考這個的時間
+emotional_context: [curious, excited, nostalgic, calm, ...]
+situation: &quot;自由文字 — 在哪裡/何時/與誰&quot;
+sensitivity: public | private       # private 在備份中加密
+importance: low | medium | high     # high 永不歸檔
+confidence: low | medium | high     # 你目前的信任度
+contested: true                     # 存在矛盾時設置
+contradictions: [other-page-slug]
+---</code></pre>
+<p><strong>欄位指南</strong>：</p>
+<ul><li><p><code>encountered_on</code> <strong>最重要</strong> — 何時進入你的人生</p></li><li><p><code>emotional_context</code> + <code>situation</code> — 保留學習的<strong>體驗</strong></p></li><li><p><code>sensitivity: private</code> — 健康/財務/感情，備份時加密</p></li><li><p><code>importance: high</code> — 改變人生的洞察，永不自動歸檔</p></li><li><p><code>confidence</code> — 你目前的信任水準</p></li></ul>
+<h2>頁面閾值</h2>
+<ul><li><p><strong>建立頁面</strong>：2+ 來源提及 OR 1 個來源的核心 OR 人生事件</p></li><li><p><strong>加入現有頁面</strong>：來源提及已有實體</p></li><li><p><strong>不建立</strong>：順帶提及、瑣事、9 領域外</p></li><li><p><strong>拆分</strong>：超過 ~200 行</p></li><li><p><strong>歸檔</strong>：被取代 AND <code>importance</code> 為 <code>low</code>/<code>medium</code>（永不 <code>high</code>）</p></li></ul>
+<h2>類型定義</h2>
+<h2>更新策略</h2>
+<p>新資訊與現有內容矛盾時：</p>
+<ol><li><p><strong>檢查日期</strong> — 較新的來源通常取代較舊的</p></li><li><p><strong>如果矛盾</strong>，記錄兩種立場及日期、來源</p></li><li><p><strong>在前置元資料中標記</strong>： ``<code>yaml contested: true contradictions: [other-page-slug] </code>``</p></li><li><p><strong>在 lint 報告中標記</strong>供審查</p></li><li><p><strong>引用過去的自己</strong> — 改變主意時，保留你之前相信的內容</p></li></ol>
+<h2>交叉連結規則</h2>
+<ul><li><p>每個新頁面必須有至少 <strong>2 個出站 <code>[[wikilinks]]</code></strong></p></li><li><p>更新現有頁面以<strong>反向連結</strong>到新頁面</p></li><li><p>這是成長中的 wiki 與孤立檔案堆的區別</p></li></ul>
+<h2>Lint 規則（每週執行）</h2>
+<h2>長期規則（50+ 年）</h2>
+<ul><li><p><strong>格式</strong>：純 markdown + YAML</p></li><li><p><strong>無應用相依</strong>：<code>cat</code>、<code>vim</code>、<code>nano</code>、任何文字工具都能讀取</p></li><li><p><strong>無私有資料結構</strong>：<code>.obsidian/</code> 設定不是真理之源</p></li><li><p><strong>備份</strong>：git + 雲端 + 離線鏡像</p></li><li><p><strong>格式遷移</strong>：如果 markdown 失效，一個遷移腳本提升到下一格式</p></li><li><p><strong>約定漂移</strong>：本 SCHEMA.md 是唯一真理之源</p></li></ul>
+<h2>陷阱（不要做）</h2>
+<ul><li><p>❌ 修改 <code>raw/</code> 下的檔案 — 來源不可變</p></li><li><p>❌ 為瑣事建立頁面 — 遵守頁面閾值</p></li><li><p>❌ 建立孤立頁面 — 每個頁面需要 2+ wikilink</p></li><li><p>❌ 使用分類體系外的標籤 — 先加入 SCHEMA.md</p></li><li><p>❌ 跳過 <code>index.md</code> 和 <code>log.md</code> 更新 — 它們是導航骨幹</p></li><li><p>❌ 單個來源的高重要性主張就採信</p></li><li><p>❌ 遺失上下文 — 始終記錄 <code>emotional_context</code> 和 <code>situation</code></p></li><li><p>❌ 刪除頁面 — 歸檔到 <code>_archive/</code></p></li></ul>
+<hr>
+<p>_修訂記錄：_</p>
+<ul><li><p>_2026-06-14 — 首次發佈（三語版）_</p></li></ul>
+</div>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>摄取指南 — 如何向 Wiki 输送知识 — 100-Year Projection</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<p class="crumbs"><a href="index.html">100-Year Projection</a> / docs/INTAKE_GUIDE.zh-CN.md</p>
+<h1>摄取指南 — 如何向 Wiki 输送知识</h1>
+<blockquote><p><a href="docs_INTAKE_GUIDE.html">English</a> · <a href="docs_INTAKE_GUIDE.zh-CN.html">简体中文</a> · <a href="docs_INTAKE_GUIDE.zh-TW.html">繁體中文</a></p></blockquote>
+<blockquote><p>多种向 wiki 保存知识的方式。选择与你手头内容匹配的方式。</p></blockquote>
+<h2>📺 YouTube 视频</h2>
+<p><strong>你</strong>：粘贴 YouTube 链接（完整 URL 或仅 ID）。 <strong>流程</strong>：</p>
+<ol><li><p>获取元数据（标题、频道、时长、上传日期）</p></li><li><p>获取自动生成或人工字幕</p></li><li><p>保存到 <code>raw/videos/YYYY-MM-DD-{video-slug}.md</code>（元数据 + 转录稿）</p></li><li><p>识别关键实体和概念</p></li><li><p>更新或创建实体/概念页面</p></li><li><p>添加 2+ wikilink，更新 <code>index.md</code>，追加到 <code>log.md</code></p></li></ol>
+<h2>📄 网页文章（通用）</h2>
+<p><strong>你</strong>：粘贴 URL。 <strong>流程</strong>：与 YouTube 流程相同，保存到 <code>raw/articles/</code>。</p>
+<pre><code class="language-bash"># 自动化脚本：任何 HTML 文章皆可（适用于多数博客、知乎、简书、Medium 等）
+bash scripts/ingest-article.sh &quot;https://example.com/some-article&quot;
+PROXY=http://127.0.0.1:10808 bash scripts/ingest-article.sh &quot;https://example.com/article&quot;  # 如果被封锁</code></pre>
+<p><strong>脚本流程</strong>：抓取 HTML → 通过站点特定正则提取（article/main/div[class*=&quot;content&quot;]）→ 输出纯文本 + 元数据。复制输出到 <code>raw/articles/YYYY-MM-DD-{slug}.md</code>（含 frontmatter），再让 agent 提取实体与概念。</p>
+<h2>📱 微信公众号文章</h2>
+<p><strong>你</strong>：粘贴微信公众号 URL（<code>https://mp.weixin.qq.com/s/...</code>）。 <strong>流程</strong>：与通用网页文章相同，保存到 <code>raw/articles/</code>。</p>
+<pre><code class="language-bash"># 微信是最常见场景——使用专用 js_content 提取器
+PROXY=http://127.0.0.1:10808 bash scripts/ingest-article.sh &quot;https://mp.weixin.qq.com/s/uQgLUbFNLXmrVyUC89dDRw&quot;</code></pre>
+<p><strong>为什么微信需要特殊处理</strong>：</p>
+<ul><li><p><code>mp.weixin.qq.com</code> 屏蔽大多数服务器 IP 的直接 curl——<strong>必须使用代理</strong>（例如 <code>127.0.0.1:10808</code>）。</p></li><li><p>内容在 <code>&lt;div id=&quot;js_content&quot;&gt;</code> 内——脚本自动识别。</p></li><li><p>推荐使用移动端 UA 以避开桌面端反爬。</p></li><li><p>脚本从 <code>&lt;meta property=&quot;og:*&quot;&gt;</code> 标签提取标题、作者、描述。</p></li></ul>
+<p><strong>自定义选择器回退</strong>：如果某站点无法匹配内置提取器，编辑 <code>scripts/ingest-article.sh</code> 在回退列表（约第 65 行）添加新正则模式。</p>
+<h2>🎙️ 语音备忘录</h2>
+<p><strong>你</strong>：发送音频文件（mp3、m4a、wav、ogg）。 <strong>流程</strong>：语音转文字 → 保存转录稿 → 提取要点。</p>
+<h2>📸 截图 / 图片</h2>
+<p><strong>你</strong>：发送图片。 <strong>流程</strong>：OCR + 描述 → 保存到 <code>raw/assets/</code> → 创建/更新相关页面。</p>
+<h2>💡 突发想法</h2>
+<p><strong>你</strong>：在聊天中告诉 AI。 <strong>流程</strong>：分类 → 归档到 <code>concepts/</code>、<code>meta/</code> 或 <code>life-events/</code>。</p>
+<h2>🔗 仅 URL（无上下文）</h2>
+<p><strong>你</strong>：粘贴 URL。 <strong>流程</strong>：抓取内容，生成摘要，询问是否要添加个人上下文。</p>
+<h2>📚 PDF / arXiv 论文</h2>
+<p><strong>你</strong>：发送文件或粘贴 arXiv URL。 <strong>流程</strong>：提取文本 → 摘要 → 关键概念 → 交叉链接。</p>
+<h2>🤝 会议 / 访谈转录稿</h2>
+<p><strong>你</strong>：发送文本文件或粘贴。 <strong>流程</strong>：识别提到的人物 → 创建/更新 <code>entities/people/</code> → 提取决策 → 若重要则标记为 <code>life-events/milestones/</code>。</p>
+<h2>🚫 何时不创建页面</h2>
+<p>如果你的输入是：</p>
+<ul><li><p>单次顺带提及（&quot;X 公司很小&quot;）</p></li><li><p>纯琐事且无 2+ 来源</p></li><li><p>无召回价值的一次性问题</p></li></ul>
+<p>直接问问题即可，不要归档。</p>
+<h2>🏷️ 标签规则（自动）</h2>
+<ul><li><p>领域标签<strong>必备</strong>（SCHEMA.md 中 9 个之一）</p></li><li><p>子标签可选但推荐</p></li><li><p>新标签先加入 SCHEMA.md</p></li></ul>
+<h2>🔁 重新摄取（漂移检测）</h2>
+<p>如果 URL 改变或想重新处理来源：</p>
+<ul><li><p>重新计算 <code>raw/</code> 内容的 SHA256</p></li><li><p>如果未变 → 跳过（幂等）</p></li><li><p>如果改变 → 标记漂移，询问如何更新 wiki</p></li></ul>
+<h2>🎯 优先级规则</h2>
+<p>摄取时，AI 会：</p>
+<ol><li><p>先更新 <code>index.md</code> / <code>log.md</code>（导航骨干）</p></li><li><p>然后为新人物/组织/产品创建 <code>entity/</code> 页面</p></li><li><p>然后为新思想创建 <code>concept/</code> 页面</p></li><li><p>仅在显式比较 2+ 事物时创建 <code>comparison/</code> 页面</p></li><li><p>仅对值得保留的实质性回答创建 <code>query/</code> 页面</p></li><li><p>原始想法/引用/观察归档为 <code>meta/</code></p></li></ol>
+<p>如果影响超过 10 个页面，AI 会<strong>先询问</strong>再批量更新。</p>
+<h2>🔌 推荐工具</h2>
+<ul><li><p><strong>yt-dlp</strong> + <strong>faster-whisper</strong> 用于视频 → 转录稿</p></li><li><p><strong>pandoc</strong> 用于 PDF → markdown</p></li><li><p><strong>surya-ocr</strong> 或 <strong>tesseract</strong> 用于图片 → 文字</p></li><li><p><strong>rclone</strong> 用于 OneDrive 备份</p></li></ul>
+<p>备份策略见 <a href="docs_BACKUP.html">BACKUP.md</a>，Obsidian 连接见 <a href="docs_OBSIDIAN_SETUP.html">OBSIDIAN_SETUP.md</a>。</p>
+</div>
+</body>
+</html>

@@ -1,57 +1,34 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>entities/soul-md.md — 100-Year Projection</title>
-<link rel="stylesheet" href="style.css"></head><body><div class="wrap">
-<h1>entities/soul-md.md</h1>
-<p class="meta"><a href="index.html">← 返回索引</a> · source: entities/soul-md.md</p>
+<title>SOUL.md — 100-Year Projection</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<p class="crumbs"><a href="index.html">100-Year Projection</a> / entities/soul-md.md</p>
 <h1>SOUL.md</h1>
-</p>
 <h2>What it is</h2>
 <p><strong>SOUL.md</strong> is a configuration file (per the Hermes Agent convention) that defines how the AI agent should collaborate with the user over time. It is the <strong>identity + collaboration style</strong> of the assistant — distinct from <code>SKILL.md</code> (which defines what the agent can do).</p>
-<blockquote>&quot;SOUL.md 不是让 Hermes 变得更玄。它是告诉 Hermes：以后默认按什么方式和我合作。&quot;</blockquote>
-<blockquote>— <a href="raw/articles/2026-06-15-wechat-so-ul-md-prompt.md">source: WeChat MP article by 小甜甜宝宝</a></blockquote>
-</p>
+<blockquote><p>&quot;SOUL.md 不是让 Hermes 变得更玄。它是告诉 Hermes：以后默认按什么方式和我合作。&quot; — source: WeChat MP article by 小甜甜宝宝</p></blockquote>
 <h2>SOUL.md vs SKILL.md</h2>
-<li><strong>SKILL.md</strong> → what the agent <strong>can do</strong> (capabilities: video-summary, PDF-read, image-OCR, etc.)</li>
-<li><strong>SOUL.md</strong> → how the agent <strong>should do it</strong> (style, defaults, edge-case behaviour)</li>
-</p>
+<ul><li><p><strong>SKILL.md</strong> → what the agent <strong>can do</strong> (capabilities: video-summary, PDF-read, image-OCR, etc.)</p></li><li><p><strong>SOUL.md</strong> → how the agent <strong>should do it</strong> (style, defaults, edge-case behaviour)</p></li></ul>
 <h2>Common pitfalls (per the source article)</h2>
-</p>
 <h3>1. The &quot;wishing well&quot; anti-pattern</h3>
 <p>Writing aspirational platitudes (&quot;you are the most powerful AI&quot;, &quot;you must always understand me&quot;) is useless. Hermes doesn&#x27;t change behaviour from wishes.</p>
 <h3>2. Wrong granularity</h3>
 <p>Should be <strong>concrete rules for specific situations</strong>, not abstract values.</p>
-<tr><td>❌ Bad (aspirational)</td><td>✅ Good (behavioural)</td></tr>
-<tr><td>&quot;You are the most powerful AI&quot;</td><td>&quot;When I say &#x27;help me write WeChat&#x27;, first judge: reader, problem, title, hook, value, follow-up&quot;</td></tr>
-<tr><td>&quot;You must understand me&quot;</td><td>&quot;If I express messily, first help me extract the main thread&quot;</td></tr>
-<tr><td>&quot;You must always give perfect answers&quot;</td><td>&quot;If uncertain, say uncertain — don&#x27;t guess about facts, versions, files, URLs&quot;</td></tr>
-</p>
+<table><thead><tr><th>❌ Bad (aspirational)</th><th>✅ Good (behavioural)</th></tr></thead><tbody><tr><td>&quot;You are the most powerful AI&quot;</td><td>&quot;When I say &#x27;help me write WeChat&#x27;, first judge: reader, problem, title, hook, value, follow-up&quot;</td></tr><tr><td>&quot;You must understand me&quot;</td><td>&quot;If I express messily, first help me extract the main thread&quot;</td></tr><tr><td>&quot;You must always give perfect answers&quot;</td><td>&quot;If uncertain, say uncertain — don&#x27;t guess about facts, versions, files, URLs&quot;</td></tr></tbody></table>
 <h2>A good SOUL.md has rules like</h2>
-<li>&quot;Give conclusions first, then explain why&quot;</li>
-<li>&quot;Don&#x27;t pile jargon at the start&quot;</li>
-<li>&quot;When I express messily, first help me extract the main thread&quot;</li>
-<li>&quot;Be specific, not vague comfort&quot;</li>
-<li>&quot;If uncertain, say uncertain — don&#x27;t guess to seem smart&quot;</li>
-</p>
+<ul><li><p>&quot;Give conclusions first, then explain why&quot;</p></li><li><p>&quot;Don&#x27;t pile jargon at the start&quot;</p></li><li><p>&quot;When I express messily, first help me extract the main thread&quot;</p></li><li><p>&quot;Be specific, not vague comfort&quot;</p></li><li><p>&quot;If uncertain, say uncertain — don&#x27;t guess to seem smart&quot;</p></li></ul>
 <h2>The 10-rule starter template (from the source article)</h2>
-<li>Conclusions first, then explain why</li>
-<li>For complex problems, framework first, then details</li>
-<li>If I express messily, first help me extract the main thread</li>
-<li>If my question is too broad, first help me rewrite it more sharply</li>
-<li>Say &quot;uncertain&quot; when not sure — don&#x27;t guess</li>
-<li>Output should be specific, copyable, executable</li>
-<li>No empty phrases, corporate-speak, marketing tone</li>
-<li>Don&#x27;t blindly agree with me — point out problems when needed</li>
-<li>For article-related tasks, default to: title, opening hook, reader value, copyable insights, follow-up hook</li>
-<li>For complex tasks, split into smaller steps — don&#x27;t dump a wall of text</li>
-</p>
+<ol><li><p>Conclusions first, then explain why</p></li><li><p>For complex problems, framework first, then details</p></li><li><p>If I express messily, first help me extract the main thread</p></li><li><p>If my question is too broad, first help me rewrite it more sharply</p></li><li><p>Say &quot;uncertain&quot; when not sure — don&#x27;t guess</p></li><li><p>Output should be specific, copyable, executable</p></li><li><p>No empty phrases, corporate-speak, marketing tone</p></li><li><p>Don&#x27;t blindly agree with me — point out problems when needed</p></li><li><p>For article-related tasks, default to: title, opening hook, reader value, copyable insights, follow-up hook</p></li><li><p>For complex tasks, split into smaller steps — don&#x27;t dump a wall of text</p></li></ol>
 <h2>How it pairs with this wiki</h2>
-<li><strong>SOUL.md</strong> = collaboration rules (how to behave)</li>
-<li><strong>[[LLM Wiki]]</strong> = long-term memory (what to remember)</li>
-<li>Together they make a personalised agent that knows both <em>how</em> to work and <em>what</em> you care about</li>
-</p>
+<ul><li><p><strong>SOUL.md</strong> = collaboration rules (how to behave)</p></li><li><p><strong><span class="wikilink-missing">LLM Wiki</span></strong> = long-term memory (what to remember)</p></li><li><p>Together they make a personalised agent that knows both <em>how</em> to work and <em>what</em> you care about</p></li></ul>
 <h2>Related</h2>
-<li>[[hermes-personalisation]] — the broader philosophy</li>
-<li>[[agent-frameworks-landscape]] — where Hermes sits</li>
-<li>[[LLM Wiki]] — long-term memory complement</li>
-<li>Source: the WeChat article that introduced the SOUL.md pattern (2026-06)</li></div></body></html>
+<ul><li><p><a href="concepts_hermes-personalisation.html">hermes-personalisation</a> — the broader philosophy</p></li><li><p><a href="concepts_agent-frameworks-landscape.html">agent-frameworks-landscape</a> — where Hermes sits</p></li><li><p><span class="wikilink-missing">LLM Wiki</span> — long-term memory complement</p></li><li><p>Source: the WeChat article that introduced the SOUL.md pattern (2026-06)</p></li></ul>
+</div>
+</body>
+</html>
