@@ -28,45 +28,12 @@ concurrency:
   group: pages
   cancel-in-progress: true
 
+# The wiki lint has its own workflow (lint.yml); this one is only about
+# building and publishing the site.
 jobs:
-  lint:
-    name: Lint the wiki
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-
-      - name: Run wiki lint
-        env:
-          WIKI_PATH: ${{ github.workspace }}
-          HOME: ${{ github.workspace }}/.ci-home
-        run: bash .cron/lint-weekly.sh
-
-      - name: Collect report
-        if: always()
-        run: |
-          mkdir -p lint-report
-          cp -f "$HOME/.hermes/logs/wiki-lint.log" lint-report/wiki-lint.txt 2>/dev/null || true
-          {
-            echo "### Pages and issues"
-            cat lint-report/wiki-lint.txt 2>/dev/null || echo "(no log produced)"
-          } > lint-report/summary.md
-
-      - name: Upload lint report
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: wiki-lint-report
-          path: lint-report/
-          if-no-files-found: ignore
-
   build:
     name: Build the static site
     runs-on: ubuntu-latest
-    needs: lint
     steps:
       - uses: actions/checkout@v4
 

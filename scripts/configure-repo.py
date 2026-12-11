@@ -107,6 +107,15 @@ ISSUES = [
 ]
 
 
+# api.github.com is not reachable directly from this host; the chain proxy on
+# 10808 provides a US exit, which also keeps the request inside GitHub's
+# supported region list. Override with GITHUB_API_PROXY if the port differs.
+PROXY = os.environ.get("GITHUB_API_PROXY", "http://127.0.0.1:10808")
+_OPENER = urllib.request.build_opener(
+    urllib.request.ProxyHandler({"http": PROXY, "https": PROXY})
+)
+
+
 def request(method: str, url: str, token: str, payload: dict | None = None) -> tuple[int, str]:
     data = json.dumps(payload).encode() if payload is not None else None
     req = urllib.request.Request(
@@ -118,10 +127,11 @@ def request(method: str, url: str, token: str, payload: dict | None = None) -> t
             "Accept": "application/vnd.github+json",
             "X-GitHub-Api-Version": "2022-11-28",
             "User-Agent": "100yp-configure",
+            **({"Content-Type": "application/json"} if data else {}),
         },
     )
     try:
-        with urllib.request.urlopen(req, timeout=30) as r:
+        with _OPENER.open(req, timeout=30) as r:
             return r.status, r.read().decode("utf-8", "replace")
     except urllib.error.HTTPError as e:
         return e.code, e.read().decode("utf-8", "replace")
