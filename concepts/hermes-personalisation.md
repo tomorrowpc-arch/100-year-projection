@@ -4,12 +4,10 @@ created: 2026-06-15
 updated: 2026-11-29
 type: concept
 tags: [tech, ai, hermes, configuration, agent, ux, personalisation]
-sources: [raw/articles/2026-06-15-wechat-so-ul-md-prompt.md]
+sources: [https://github.com/NousResearch/hermes-agent]
 importance: high
 confidence: high
 encountered_on: 2026-06-15
-emotional_context: [frustrated, then validated]
-situation: The "Hermes 总像普通聊天" problem is universal; SOUL.md is the answer
 ---
 
 # Hermes Personalisation (Making Hermes Feel Like a Personal Assistant)
@@ -53,7 +51,7 @@ Avoid platitudes like "you are the most powerful AI", "you must always understan
 10. For complex tasks, split into smaller steps — don't dump a wall of text
 
 ## Personal take
-- This article validates the wiki owner's experience: pushing back ("你必需有能力...") is partly because Hermes wasn't told how to collaborate long-term
+- This article validates a common experience: pushing back ("你必需有能力...") is partly because Hermes wasn't told how to collaborate long-term
 - The wiki pattern ([[LLM Wiki]]) is essentially the **long-term memory** that complements SOUL.md's collaboration rules
 - Future iterations: pair SOUL.md with this wiki to give Hermes **identity (SOUL.md) + persistent memory (this wiki)**
 

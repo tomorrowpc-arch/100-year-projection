@@ -4,12 +4,10 @@ created: 2026-06-15
 updated: 2026-11-29
 type: entity
 tags: [tech, ai, hermes, configuration, agent, soul]
-sources: [raw/articles/2026-06-15-wechat-so-ul-md-prompt.md]
+sources: [https://hermes-agent.nousresearch.com/docs]
 importance: high
 confidence: high
 encountered_on: 2026-06-15
-emotional_context: [validated, insightful]
-situation: Reading 小甜甜宝宝's article on making Hermes feel like a personal assistant
 ---
 
 # SOUL.md

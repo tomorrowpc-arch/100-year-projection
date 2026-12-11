@@ -4,12 +4,10 @@ created: 2026-06-14
 updated: 2026-11-29
 type: concept
 tags: [ai, llm, knowledge-representation, philosophy, karpathy]
-sources: [raw/videos/2026-06-13-mD1EqsV3uiE.md]
+sources: [https://www.youtube.com/watch?v=EWvNQjAaOHw]
 importance: high
 confidence: high
 encountered_on: 2026-06-14
-emotional_context: [curious, mind-blown]
-situation: Watching Achao's commentary on Karpathy's "How I Use LLMs"
 ---
 
 # LLMs as ZIP Files

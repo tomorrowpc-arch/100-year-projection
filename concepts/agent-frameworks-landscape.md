@@ -4,12 +4,10 @@ created: 2026-06-15
 updated: 2026-11-29
 type: concept
 tags: [tech, ai, agent, framework, landscape]
-sources: [raw/articles/2026-06-15-github-hello-agents-readme.md]
+sources: [https://github.com/datawhalechina/hello-agents]
 importance: high
 confidence: high
 encountered_on: 2026-06-15
-emotional_context: [clarified, validated]
-situation: Hello-Agents book crystallised the two-camps framing
 ---
 
 # Agent Frameworks Landscape (AI Native vs Software Engineering Agents)
@@ -27,7 +25,7 @@ situation: Hello-Agents book crystallised the two-camps framing
 
 The Hello-Agents book **explicitly focuses on AI Native Agents** (not flow-driven).
 
-## The full landscape (per the book + the wiki owner's view)
+## The full landscape (per the book + the curator's view)
 
 ### Tier 1: Low-code platforms (Software Engineering Agents)
 - **Dify** — open-source LLM app platform, visual workflows
@@ -46,7 +44,7 @@ The Hello-Agents book **explicitly focuses on AI Native Agents** (not flow-drive
 - **Hermes Agent** — general-purpose AI agent with skills, MCP, kanban
 - **Open Interpreter** — code execution for any LLM
 - **Devin** — autonomous SWE agent
-- **OpenClaw** — wiki owner's flagship product (local-first AI agent)
+- **OpenClaw** — a local-first AI agent
 
 ### Tier 3.5: Agent-as-Researcher（2026 新增一類）
 - **karpathy/autoresearch**（2026-03-06）— AI agents 自動跑單 GPU 訓練實驗

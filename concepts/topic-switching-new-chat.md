@@ -4,12 +4,10 @@ created: 2026-06-14
 updated: 2026-11-29
 type: concept
 tags: [ai, llm, prompt-engineering, workflow, karpathy]
-sources: [raw/videos/2026-06-13-mD1EqsV3uiE.md]
+sources: [https://www.youtube.com/watch?v=EWvNQjAaOHw]
 importance: medium
 confidence: high
 encountered_on: 2026-06-14
-emotional_context: [pragmatic, useful]
-situation: Karpathy tips for LLM usage
 ---
 
 # Topic Switching — Open a New Chat
@@ -33,7 +31,7 @@ Karpathy's advice ([source: mD1EqsV3uiE]): **when you switch topics, start a fre
 - Whenever the chat has gone "off the rails"
 
 ## Personal note
-I (the wiki owner) already follow this practice — every Feishu conversation restart begins with a fresh `~/wiki` orientation read. This is what made the [[LLM Wiki]] setup self-consistent across days.
+A curator who runs this setup will follow this practice — every conversation restart begins with a fresh `~/wiki` orientation read. This is what makes the [[LLM Wiki]] setup self-consistent across days.
 
 ## Related
 - [[Andrej Karpathy]]

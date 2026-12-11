@@ -6,6 +6,16 @@
 
 ## How to use this wiki
 
+> **About the pages in this index.** This repository is the *framework*, but it
+> also ships a small **worked example** so you can see the system running rather
+> than only reading about it. The `entities/` and `concepts/` pages below are
+> that example: real pages, in the real format, with real cross-links — they
+> show what the output of `ingest` looks like, and how a maintained wiki
+> references itself. They are a demonstration of the format, not the project's
+> own research. The framework itself is the [schema](docs/SCHEMA.md), the
+> [intake guide](docs/INTAKE_GUIDE.md), the [lint and snapshot jobs](.cron/) and
+> the [worked sample wiki](examples/sample-wiki/).
+
 1. **Looking for something you half-remember?** Use `Ctrl+F` to search the
    index below.
 2. **Want to browse?** Each section is alphabetised. Total pages will grow

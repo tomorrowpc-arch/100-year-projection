@@ -4,8 +4,7 @@
 > you what the system is, how to operate it correctly, and what you must not do.
 > Read it completely before making any change.
 >
-> Companion files: [`CLAUDE.md`](CLAUDE.md) · [`GEMINI.md`](GEMINI.md) — same rules,
-> different agents.
+> Companion file: [`GEMINI.md`](GEMINI.md) — same rules, different agent.
 
 ---
 

@@ -108,6 +108,10 @@ cp -r templates/* ~/wiki/
 # 5. 見證你的 wiki 生長。
 ```
 
+### 關於 `entities/` 同 `concepts/` 入面嘅頁面
+
+本倉庫係**框架**，但同時附帶咗一個小型**實戰示例**，令你可以直接睇到系統喺度運轉，而唔淨係讀關於佢嘅說明。`entities/` 同 `concepts/` 入面嘅頁面就係呢個示例：真實頁面、真實格式、真實嘅交叉連結。佢哋展示嘅係 `ingest` 嘅產出係咩樣，同一個被維護嘅知識庫點樣自我引用。佢哋係格式嘅示範，而唔係本項目自身嘅研究內容。框架本身係[分類法](docs/SCHEMA.zh-TW.md)、[擷取指南](docs/INTAKE_GUIDE.zh-TW.md)、[檢查與快照任務](.cron/)以及[完整嘅示例 wiki](examples/sample-wiki/)。
+
 ## 架構
 
 ```

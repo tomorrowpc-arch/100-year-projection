@@ -108,6 +108,10 @@ cp -r templates/* ~/wiki/
 # 5. 见证你的 wiki 生长。
 ```
 
+### 关于 `entities/` 与 `concepts/` 中的页面
+
+本仓库是**框架**，但同时也附带了一个小型**实战示例**，让你能直接看到系统在运转，而不只是阅读关于它的说明。`entities/` 与 `concepts/` 中的页面就是这个示例：真实页面、真实格式、真实的交叉链接。它们展示的是 `ingest` 的产出长什么样，以及一个被维护的知识库如何自我引用。它们是格式的演示，而非本项目自身的研究内容。框架本身是[分类法](docs/SCHEMA.zh-CN.md)、[摄取指南](docs/INTAKE_GUIDE.zh-CN.md)、[检查与快照任务](.cron/)以及[完整的示例 wiki](examples/sample-wiki/)。
+
 ## 架构
 
 ```

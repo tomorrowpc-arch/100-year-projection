@@ -4,19 +4,17 @@ created: 2026-06-14
 updated: 2026-11-29
 type: entity
 tags: [tech, ai, agent, framework, hermes]
-sources: [raw/articles/2026-06-14-wechat-hermes-template.md]
+sources: [https://github.com/NousResearch/hermes-agent]
 importance: high
 confidence: high
 encountered_on: 2026-05-25
 last_reflected_on: 2026-06-14
-emotional_context: [familiar, daily-tool]
-situation: Daily-driver AI agent for the wiki owner; runs the entire personal assistant stack
 ---
 
 # Hermes Agent
 
 ## What it is
-**Hermes Agent** is the AI agent framework that runs the wiki owner's personal assistant stack. Built by [Nous Research](https://nousresearch.com).
+**Hermes Agent** is the AI agent framework that can run a personal assistant stack on top of a wiki like this one. Built by [Nous Research](https://nousresearch.com).
 
 - **Current version (2026-11-27)**: `v0.22.5+3370.g717447e.dirty` (build 2026.9.24, git install, commit `717447e`)
 - **GitHub**: https://github.com/NousResearch/hermes-agent

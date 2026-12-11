@@ -108,6 +108,17 @@ cp -r templates/* ~/wiki/
 # 5. Watch your wiki grow.
 ```
 
+### About the pages in `entities/` and `concepts/`
+
+This repository is the **framework**, but it also ships a small **worked example**
+so you can see the system running rather than only reading about it. The pages in
+`entities/` and `concepts/` are that example: real pages, in the real format,
+with real cross-links. They show what the output of `ingest` looks like and how a
+maintained wiki references itself. They are a demonstration of the format, not
+the project's own research. The framework itself is the [schema](docs/SCHEMA.md),
+the [intake guide](docs/INTAKE_GUIDE.md), the [lint and snapshot jobs](.cron/),
+and the [worked sample wiki](examples/sample-wiki/).
+
 ## Architecture
 
 ```

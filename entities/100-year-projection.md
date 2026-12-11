@@ -4,14 +4,14 @@ created: 2026-11-03
 updated: 2026-11-29
 type: entity
 tags: [tech, open-source, knowledge-base, framework, llm]
-sources: [wiki/entities/100-year-projection.md]
+sources: [https://github.com/tomorrowpc-arch/100-year-projection]
 encountered_on: 2026-06-14
 importance: high
 ---
 
 # 100-Year Projection
 
-**100-Year Projection** is an open-source knowledge infrastructure project — the framework extracted from this wiki, published for public use.
+**100-Year Projection** is an open-source knowledge infrastructure project — the framework extracted from a working personal wiki, published for public use. This page is part of the project's own worked example: it demonstrates the entity format rather than documenting a separate subject.
 
 ## What it is
 

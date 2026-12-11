@@ -4,12 +4,10 @@ created: 2026-06-14
 updated: 2026-11-29
 type: concept
 tags: [career, marketing, tech, ai, workflow, geo, automation]
-sources: [raw/videos/2026-06-14-douyin-GEO-7643471315740395889.md]
+sources: [https://github.com/tomorrowpc-arch/100-year-projection]
 importance: high
 confidence: high
 encountered_on: 2026-06-14
-emotional_context: [pragmatic, repeatable]
-situation: Douyin case study formalised a 4-step recipe that produced industry #1 in 2 days
 ---
 
 # Knowledge-Driven Content Pipeline (4-Step GEO Recipe)
@@ -70,8 +68,8 @@ Then publish on the **credit-worthy sites** that the target engine trusts as sou
 
 平台適配規格同對標數據見各平台嘅運營文檔。
 
-### 落地：TOMO AI 追蹤表
-Step 1–3 係「一篇文章點樣出嚟」，Step 4 產出嘅**母版 + 四平台改寫**喺實際營運入面入平台改寫追蹤表同母版規劃表。
+### 落地：母版 + 多平台改寫
+Step 1–3 係「一篇文章點樣出嚟」，Step 4 產出嘅**母版 + 多平台改寫**會入平台改寫追蹤表同母版規劃表。
 
 ## Why this works as a system
 

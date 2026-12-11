@@ -4,13 +4,11 @@ created: 2026-06-14
 updated: 2026-11-29
 type: entity
 tags: [knowledge-base, ai, karpathy, hermes-skill]
-sources: [raw/videos/2026-06-13-mD1EqsV3uiE.md]
+sources: [https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f]
 importance: high
 confidence: high
 encountered_on: 2026-05-25
 last_reflected_on: 2026-06-14
-emotional_context: [excited, eager, ownership]
-situation: Setting up ~/wiki/ as lifetime personal knowledge base
 ---
 
 # LLM Wiki (Self-Growing Knowledge Base)
